@@ -9,7 +9,9 @@ description: Use this to generate a concise, repo-aligned implementation plan fo
 - repo_map.md
 - docs/backlog.md
 
-After determining `feature_slug`, also read `docs/system/design-workflow.md` and `docs/design/<feature_slug>/approved-design.md` when a matching design workspace exists.
+After reconciling the canonical `feature_slug` with any associated brief, also read `docs/system/design-workflow.md` and `docs/design/<feature_slug>/approved-design.md` when a matching design workspace exists.
+
+Read the selected backlog item's linked feature brief and its relevant glossary/ADR references when present. Use the requirements handoff section of `docs/system/workflow.md` for this path.
 
 ## External documentation rule
 - If planning depends on third-party framework, library, or SDK behavior, use Context7 to consult current official documentation before making assumptions.
@@ -39,19 +41,19 @@ If repository code conflicts with `architecture.md`, do not guess. Call out the 
 
 ## Inputs
 - selected_backlog_item (optional; if omitted, use auto-selection)
-- feature_slug (optional; if omitted, generate from selected backlog item)
+- feature_slug (optional; reconcile with an associated brief, otherwise generate from selected backlog item when omitted)
 - docs/backlog.md
 - architecture.md
 - repo_map.md
 - `AGENTS.md`
 - repository code
+- the selected backlog item's linked requirements brief, when present, and relevant referenced ADRs
 - `docs/design/<feature_slug>/approved-design.md` when the matching design workspace exists
 
 ## Backlog item selection
-Manual selection is allowed and takes precedence:
+Manual backlog selection is allowed and takes precedence:
 - If `selected_backlog_item` is provided, use that exact backlog item.
-- If `feature_slug` is provided, use that exact slug only if it is valid snake_case.
-- If a provided `feature_slug` is not valid snake_case, convert it to valid snake_case before using it.
+- If `feature_slug` is provided, normalize it to valid snake_case and reconcile it with any associated brief under the feature identity rule below before using it for artifact paths.
 
 Auto-selection is the default when inputs are omitted:
 - Read `docs/backlog.md`.
@@ -61,8 +63,13 @@ Auto-selection is the default when inputs are omitted:
 - Do NOT modify `docs/backlog.md`.
 - If no unchecked backlog item exists, stop and report that there is no backlog item to plan.
 
-Feature slug generation:
-- If `feature_slug` is omitted, derive it from the selected backlog item text.
+Feature identity and slug resolution (before design lookup or plan path selection):
+- Resolve the selected item's linked or explicitly supplied brief first, following the Requirements brief gate. If a matching brief exists without a link, resolve its association before proceeding. A title-derived slug may help discover artifacts but is not the final identity when a brief is associated.
+- When a brief is associated, use its recorded, valid snake_case `feature_slug` as the canonical slug for both `docs/design/<feature_slug>/` and `docs/plans/<feature_slug>_plan.md`, even when the preserved backlog title normalizes differently.
+- If an explicitly supplied slug (including one passed by the design controller) differs from the brief's slug, or the brief's metadata, filename, or known existing design/plan identity disagree, stop for reconciliation before selecting paths or writing a plan. Missing or invalid brief identity also stops this handoff; do not guess, silently rewrite the brief, rename artifacts, or fall back to a title-derived directory to skip approval evidence.
+- Only when no associated brief exists, preserve the existing explicit-slug behavior; if no explicit slug was supplied, derive it from the selected backlog item text using the normalization rules below.
+
+Title normalization for the no-brief fallback:
 - Remove the leading markdown checkbox marker.
 - Remove markdown formatting, issue labels, priority markers, and trailing punctuation when practical.
 - Convert to lowercase snake_case.
@@ -74,11 +81,21 @@ Snake case requirement:
 - `feature_slug` MUST be snake_case.
 - The plan file path MUST be `docs/plans/<feature_slug>_plan.md` using the snake_case slug.
 - Never create a plan file with spaces, hyphens, camelCase, PascalCase, uppercase letters, or punctuation in the slug.
-- If the backlog item title contains hyphens, slashes, punctuation, or mixed casing, normalize them before writing the file.
+- When the no-brief fallback derives a slug from the backlog title, normalize hyphens, slashes, punctuation, and mixed casing before writing the file.
+
+## Requirements brief gate
+
+Inspect metadata beneath the exact selected backlog item for its brief reference. Resolve relative links from `docs/backlog.md`; do not derive feature identity from the link label or silently choose a different brief. If a brief is explicitly supplied, validate it the same way and confirm it matches the selected item. If a matching brief exists without a link, resolve its association before planning; do not silently ignore a draft for the selected feature.
+
+- When no associated brief exists, preserve existing ideation and approved-design planning paths; CLARIFY is optional.
+- When a brief is associated, require that it exists, has status `approved`, records explicit requirements approval, and has no blocking requirements questions. Otherwise stop and route to `$turtle-clarify`; do not generate an implementation plan from an incomplete handoff.
+- Reconcile its canonical feature identity under the rule above before applying the design approval gate or choosing the plan path. The backlog title and brief link label do not override its recorded slug.
+- Use its approved scope, behavior, constraints, and acceptance criteria. Link the same brief in the plan's requirements grounding and retain relevant ADR links. Map acceptance criteria into the implementation approach and testing strategy without adding scope.
+- A material requirements change requires renewed brief approval before planning; do not revise the brief from this skill. Brief/design conflicts stop planning for reconciliation through the owning skills. Requirements approval cannot substitute for design approval or authorize implementation.
 
 ## Design approval gate
 
-After resolving `feature_slug`, inspect `docs/design/<feature_slug>/`.
+After reconciling the canonical `feature_slug`, inspect `docs/design/<feature_slug>/`. For a brief-based handoff, this is the brief's reconciled feature identity, not a fresh slug derived from the backlog title.
 
 - If no matching design workspace exists, continue with standalone planning behavior.
 - If a matching design workspace exists, require `approved-design.md` and require `checkpoint.md` to record status `approved`.
@@ -93,7 +110,8 @@ Use `approved-design.md` as the source of truth for approved user experience, hi
 
 ## Before planning
 - read `AGENTS.md`, `architecture.md`, `repo_map.md`, and `docs/backlog.md`
-- determine `selected_backlog_item` and `feature_slug` using manual inputs or auto-selection
+- determine `selected_backlog_item` using manual inputs or auto-selection
+- resolve and validate any associated requirements brief, then reconcile the canonical `feature_slug` before design lookup, plan path selection, or generating steps
 - extract the current system architecture from `architecture.md`
 - inspect repository structure and conventions
 - compare repo structure against `architecture.md`
@@ -124,7 +142,7 @@ Responsibilities
 
 ## Plan Sections
 1. Architecture grounding from `architecture.md` (concise)
-2. Approved design grounding from `approved-design.md` when applicable
+2. Approved requirements grounding from the linked brief and relevant ADRs, and approved design grounding from `approved-design.md`, when applicable
 3. Tech stack detected from `architecture.md` and confirmed against repo
 4. Files impacted (paths)
 5. Data / DB changes (if any)
@@ -226,7 +244,7 @@ selected_backlog_item:
 [optional; paste exact item or omit to use first unchecked backlog item]
 
 feature_slug:
-[optional; snake_case or omit to auto-generate]
+[optional; snake_case reconciled with the associated brief, or omit to use the brief's slug / no-brief title fallback]
 
 Save as:
 docs/plans/<feature_slug>_plan.md

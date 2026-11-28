@@ -36,9 +36,22 @@ Use discovery when direction, scope, or repository context is unclear.
 | --- | --- | --- |
 | `$turtle-analyze` | Repository or module context is unfamiliar or stale. | Build a working mental model of the repository. |
 | `$turtle-ideate` | Feature direction needs exploration. | Generate grounded feature ideas. |
-| `$turtle-backlog` | Ideas are ready to persist, or a design has explicit approval. | Persist and prioritize features in `docs/backlog.md`. |
+| `$turtle-clarify` | One selected idea has unclear requirements. | Ask one question at a time and produce an explicitly approved requirements brief. |
+| `$turtle-backlog` | Ideas are ready to persist, or requirements/design have explicit approval. | Persist and prioritize features in `docs/backlog.md`. |
 
-Discovery is not a mandatory three-command sequence. Without design exploration, turn ideation output into a backlog item and then plan it, or plan an existing unchecked item directly. With design exploration, use the design controller first; after approval it creates or reuses the backlog item and creates the plan, in separate invocations.
+Discovery is not a mandatory fixed sequence. Without design exploration, turn ideation output into a backlog item and then plan it, or plan an existing unchecked item directly. Use CLARIFY when a selected idea needs requirements work, including a direct user idea or existing backlog item. With design exploration, use the design controller; after approval it creates or reuses the backlog item and creates the plan, in separate invocations.
+
+### Requirements handoff
+
+`turtle-clarify` inspects the repository, then asks one consequential question at a time, adapting to each answer. It incrementally saves `docs/briefs/<feature_slug>_brief.md`: goal, users, scope, exclusions, behavior, acceptance criteria, constraints, open questions, and references. The brief starts as `draft`; only explicit user approval of the consolidated requirements permits `approved`. Material revisions reset approval to draft. Pause/resume uses the same brief and unresolved questions.
+
+Confirmed project terms go into root `glossary.md` as they resolve, reusing an established glossary path/casing. Confirmed decisions go into `docs/adr/NNNN_<decision_slug>.md` only when costly to reverse, surprising without context, and a real tradeoff; follow existing ADR conventions. Ordinary discussion remains in the conversation. The brief summarizes requirements rather than transcribing every decision. ADRs explain architectural choices; they are not backlog tasks.
+
+After requirements approval, invoke `turtle-backlog` separately to create or reuse an equivalent item and add a relative brief link beneath its concise checkbox title. Preserve its exact existing text and completion status. Then invoke `turtle-plan`, which reads that same brief and relevant ADRs, retains their links, and uses the acceptance criteria in its implementation and testing approach. Missing, draft, ambiguously approved, or blocking unresolved requirements stop a brief-based handoff. Existing ideation and approved-design paths remain valid without requiring CLARIFY.
+
+For a brief-based handoff, BACKLOG preserves and returns the brief's recorded snake_case `feature_slug`; PLAN resolves that canonical identity before design lookup or plan path selection. A verb-first backlog title does not change it. Missing/invalid brief identity or disagreement with a supplied slug, brief filename, or known existing design/plan identity stops for reconciliation without renaming artifacts or falling back to another directory. Title-derived slugs remain the fallback only when no brief or explicit slug is associated.
+
+Requirements approval is document metadata, not a new workflow controller or completion gate for existing steps. It cannot approve design or implementation. If matching design work exists, its approval gates still apply; conflicting brief and design requirements must be reconciled through their owners before handoff. CLARIFY recommends the next skill and stops; it never writes the backlog, plans, controller state, or production code.
 
 ## Optional Design
 
@@ -75,6 +88,8 @@ See `docs/system/design-workflow.md` for artifact ownership, state values, and t
 | 1 | `$turtle-plan` | Convert a selected backlog item into `docs/plans/<feature_slug>_plan.md`. |
 
 When a matching design workspace exists, planning requires its approved design. `$turtle-design-next` can invoke the same planning contract after approval and backlog creation, then stops before implementation.
+
+When a selected item has an associated requirements brief, planning also requires its explicit approval and no blocking requirements questions. The plan retains that brief and relevant ADR references; neither approval source replaces the other.
 
 ## Implementation Loop
 
@@ -182,6 +197,9 @@ project-root
 |       |   `-- SKILL.md
 |       |-- turtle-ideate/
 |       |   `-- SKILL.md
+|       |-- turtle-clarify/
+|       |   |-- SKILL.md
+|       |   `-- references/artifact_formats.md
 |       |-- turtle-backlog/
 |       |   `-- SKILL.md
 |       |-- turtle-analyze/
@@ -227,6 +245,10 @@ project-root
 |-- docs/
 |   |-- analysis/
 |   |   `-- repo_analysis.md
+|   |-- briefs/
+|   |   `-- <feature_slug>_brief.md
+|   |-- adr/
+|   |   `-- NNNN_<decision_slug>.md
 |   |-- design/
 |   |   `-- <feature_slug>/
 |   |       |-- workflow-state.md
@@ -246,6 +268,7 @@ project-root
 |   `-- features/
 |       `-- <feature_slug>.md
 |-- AGENTS.md
+|-- glossary.md
 |-- architecture.md
 `-- repo_map.md
 ```
@@ -255,6 +278,9 @@ project-root
 | `AGENTS.md` | Concise repository guardrails loaded as Codex instructions. |
 | `.agents/skills/` | Codex skills that execute the Turtle AI workflow. |
 | `docs/analysis/` | Repository understanding and system insights. |
+| `docs/briefs/` | Draft or explicitly approved requirements briefs owned by CLARIFY. |
+| `glossary.md` | Confirmed project terminology; reuse an established glossary location. |
+| `docs/adr/` | Architectural decision records for qualifying confirmed decisions. |
 | `docs/design/` | Optional design evidence, mockups, approval, and controller state. |
 | `docs/system/` | Shared workflow rules and system references. |
 | `docs/backlog.md` | Feature backlog and prioritization. |

@@ -37,17 +37,17 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 | Layer | Location | Responsibility |
 | --- | --- | --- |
 | Repository guardrails | `AGENTS.md` | Concise, always-active rules, instruction hierarchy, safety boundaries, and workflow invariants. |
-| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 25 Turtle skills. |
+| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 26 Turtle skills. |
 | Shared system contracts | `docs/system/` | Cross-skill workflow, state, design, and global rule definitions. |
 | Foundation context | `architecture.md`, `repo_map.md` | Current system blueprint and repository navigation used by every Turtle phase. |
-| Workflow artifacts | Generated in adopting repositories | Backlog, design evidence, plans, analysis, and completed feature records that carry state between invocations. |
+| Workflow artifacts | Generated in adopting repositories | Requirements briefs, terminology, ADRs, backlog, design evidence, plans, analysis, and completed feature records that carry context and state between invocations. |
 | Public documentation | `README.md`, `docs/guides/`, `assets/` | Product introduction, quick start, workflow summary, reader guides, branding, and visual documentation. |
 
 ## Repository Structure
 
 ```text
 .
-|-- .agents/skills/       # 25 repo-scoped Codex skill contracts
+|-- .agents/skills/       # 26 repo-scoped Codex skill contracts
 |-- assets/               # README and brand imagery
 |-- docs/guides/          # Public workflow guides
 |-- docs/system/          # Shared workflow and state contracts
@@ -58,7 +58,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 `-- README.md              # Public entry point
 ```
 
-Turtle-generated feature artifacts such as `docs/backlog.md`, `docs/plans/`, `docs/design/`, `docs/analysis/`, and `docs/features/` are part of the downstream workflow contract. They are not required to exist in this source repository unless Turtle is actively using them for its own feature work.
+Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/adr/`, `docs/backlog.md`, `docs/plans/`, `docs/design/`, `docs/analysis/`, and `docs/features/` are part of the downstream workflow contract. They are not required to exist in this source repository unless Turtle is actively using them for its own feature work.
 
 `docs/guides/` contains public reader guidance, including the Engineering Workflow guide covering planning, implementation, failure recovery, resumption, and feature finalization. These guides are separate from the four shared system documents copied during installation; they do not add installation requirements or change skill contracts.
 
@@ -87,9 +87,9 @@ Turtle does not provide an application runtime, API, database, authentication or
 | Phase | Skills | Architectural role |
 | --- | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` | Establish repository rules, system structure, and navigation context. |
-| Discovery | `turtle-ideate`, `turtle-backlog`, `turtle-analyze` | Develop grounded understanding and persist candidate work. |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-analyze` | Develop grounded understanding, clarify selected requirements, and persist candidate work. |
 | Optional design | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` | Produce and approve isolated design evidence without changing production code. |
-| Planning | `turtle-plan` | Convert one backlog item and any approved design into an atomic implementation plan. |
+| Planning | `turtle-plan` | Convert one backlog item, its approved requirements brief when associated, and any approved design into an atomic implementation plan. |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` | Implement one plan step through correctness, comprehension, testing, recovery, and controlled state transition. |
 | Hardening | `turtle-engineer-security`, `turtle-engineer-performance` | Review completed behavior for security and performance risks. |
 | Finalization | `turtle-engineer-backlog-update`, `turtle-engineer-document`, `turtle-engineer-add`, `turtle-engineer-commit`, `turtle-engineer-push`, `turtle-engineer-pull-request` | Close backlog state, record the completed feature, then stage reviewed changes, create a commit, push existing commits, and optionally open a GitHub PR through separate invocations. |
@@ -115,6 +115,14 @@ For a typical skill invocation:
 ## State and Artifact Ownership
 
 Turtle uses repository files as durable coordination boundaries.
+
+### Requirements context
+
+`turtle-clarify` owns `docs/briefs/<feature_slug>_brief.md`, confirmed project terminology in `glossary.md` (or the established glossary), and qualifying architectural decision records under `docs/adr/`. It asks one question at a time and requires explicit approval of the consolidated brief. Material requirements revisions reset its status to draft. Brief approval is document metadata, not a third workflow controller or implementation completion state.
+
+BACKLOG creates or reuses an item with a relative brief link; PLAN reads and retains the same approved requirements and relevant ADRs. Draft/missing/ambiguous approval and blocking questions stop this handoff. Existing ideation and approved-design paths remain supported. Requirements approval cannot replace design approval or authorize implementation; conflicts require reconciliation through the owning skills.
+
+In a brief-based handoff, its recorded snake_case `feature_slug` is the canonical identity shared by brief, design, and plan. BACKLOG preserves it and PLAN reconciles it before selecting artifact paths or checking design approval. Conflicting explicit slugs, brief filenames, or known existing artifact identities stop the handoff; a different backlog title cannot bypass design evidence by changing the lookup directory.
 
 ### Design state
 
@@ -149,6 +157,9 @@ Each invocation authorizes only its named action when scope is clear. A bare `tu
 | `AGENTS.md` | `turtle-agents` | Repository conventions and safety constraints. |
 | `architecture.md` | `turtle-architecture` | Current structural blueprint and constraints. |
 | `repo_map.md` | `turtle-repo-map` | High-level navigation and protected paths. |
+| `docs/briefs/<feature_slug>_brief.md` | `turtle-clarify` | Requirements summary and explicit draft/approved metadata. |
+| `glossary.md` or established glossary | `turtle-clarify` during clarification | Confirmed project-specific terminology, recorded as resolved. |
+| `docs/adr/NNNN_<decision_slug>.md` or established ADR convention | `turtle-clarify` during clarification | Confirmed choices with costly reversal, surprising context, and real tradeoffs. |
 | `docs/backlog.md` | `turtle-backlog`, then `turtle-engineer-backlog-update` | Candidate and completed feature state. |
 | `docs/design/<feature_slug>/` | Design controller and specialist skills according to contract | Audit, mockups, decisions, approval, and controller state. |
 | `docs/plans/<feature_slug>_plan.md` | `turtle-plan`, then `turtle-engineer-plan-step-update` for checklist transitions | Ordered implementation steps and progress. |

@@ -13,7 +13,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `AGENTS.md` | Always-active repository maintenance rules and workflow guardrails. |
 | `architecture.md` | Current system blueprint, boundaries, flows, ownership, risks, and extension points. |
 | `repo_map.md` | This high-level navigation reference. |
-| `.agents/skills/` | The 25 repo-scoped Codex skill contracts that implement Turtle's workflow. |
+| `.agents/skills/` | The 26 repo-scoped Codex skill contracts that implement Turtle's workflow. |
 | `docs/guides/` | Public reader guides linked from the README, separate from installed system contracts. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
 | `assets/` | README illustrations and Turtle AI logo files. |
@@ -24,6 +24,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
+| Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
 | Prepare PR text or optionally open a GitHub PR after push | `.agents/skills/turtle-engineer-pull-request/SKILL.md` |
@@ -47,6 +48,7 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 ### Discovery
 
 - `.agents/skills/turtle-ideate/SKILL.md`
+- `.agents/skills/turtle-clarify/SKILL.md` (artifact formats in `turtle-clarify/references/artifact_formats.md`)
 - `.agents/skills/turtle-backlog/SKILL.md`
 - `.agents/skills/turtle-analyze/SKILL.md`
 
@@ -99,7 +101,7 @@ Public guides support readers of the README; they are separate from the four sha
 | Path | Responsibility |
 | --- | --- |
 | `docs/system/workflow.md` | End-to-end phase order, bootstrap rules, skill roles, and recommended downstream project structure. |
-| `docs/system/state.md` | Design-controller and plan-driven state sources, detection rules, flow, reconciliation, and external Git/PR state ownership. |
+| `docs/system/state.md` | Design-controller and plan-driven state sources, requirements approval metadata, detection rules, reconciliation, and external Git/PR ownership. |
 | `docs/system/rules.md` | Cross-skill invariants for step state, debug routing, comprehension, and loop ordering. |
 | `docs/system/design-workflow.md` | Design workspace schema, artifact ownership, controlled values, approvals, and planning handoff. |
 
@@ -122,6 +124,9 @@ The following paths are workflow outputs created when a repository uses Turtle. 
 
 | Generated path | Purpose |
 | --- | --- |
+| `docs/briefs/<feature_slug>_brief.md` | CLARIFY-owned requirements summary and explicit approval metadata. |
+| `glossary.md` or established glossary | Confirmed project terminology, recorded incrementally. |
+| `docs/adr/NNNN_<decision_slug>.md` or established convention | Architectural decisions and accepted tradeoffs, separate from backlog tasks. |
 | `docs/backlog.md` | Prioritized feature backlog and completion state. |
 | `docs/analysis/repo_analysis.md` | Optional persisted repository analysis. |
 | `docs/design/<feature_slug>/` | Audit, mockups, design specification, checkpoint, approval, and controller state. |

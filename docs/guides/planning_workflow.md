@@ -12,6 +12,8 @@ Complete [installation](../../README.md#install-turtle-in-your-project) and [fou
 
 If you need to understand existing code first, use `$turtle-analyze`. If you need grounded feature ideas, use `$turtle-ideate`. Analysis is useful when entering an unfamiliar repository or module; it is not required before every small change.
 
+If you have one idea but its requirements are unclear, use `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It inspects relevant code, asks one question at a time, and saves a draft at `docs/briefs/<feature_slug>_brief.md`. Explicitly approve the consolidated requirements before handing the brief to backlog or planning. Confirmed project terms go into the existing glossary (default `glossary.md`); significant architectural tradeoffs go into decision records under `docs/adr/`. An ADR explains why a choice was made; it is not a backlog task.
+
 If you are starting work without design exploration, begin with [Choose a Backlog Item and Create a Plan](#choose-a-backlog-item-and-create-a-plan).
 
 If the [Design Workflow](../system/design-workflow.md) has already created your plan, do not repeat backlog creation or planning. Review that plan, then continue to [Build One Plan Step at a Time](#build-one-plan-step-at-a-time). You can use the same entry point for any existing plan; if implementation has already started, first [resume from its recorded state](#resume-existing-work).
@@ -20,17 +22,21 @@ If the [Design Workflow](../system/design-workflow.md) has already created your 
 
 A **backlog** is the list of features you might build, stored in `docs/backlog.md`. A **plan** breaks one selected feature into small implementation steps. Turtle saves these and other **artifacts**—files produced by the workflow—inside your project.
 
-1. If the feature is not already in the backlog, use `$turtle-ideate` to develop a grounded idea, then `$turtle-backlog` to save it. An existing suitable backlog item can be used directly.
+1. If the feature is not already in the backlog, use `$turtle-backlog` with IDEATE output, an approved CLARIFY brief, or an approved design. CLARIFY is optional, and an existing suitable backlog item can be used directly. For a clarified feature, BACKLOG creates or reuses the matching item and links its approved brief beneath the checkbox title, preserving existing status.
 2. Run `$turtle-plan` with the selected backlog item. If you omit a selection, it chooses the first unchecked backlog item.
 3. Review the resulting plan before starting implementation.
 
 If no unchecked backlog item exists, planning stops. Add an appropriate item through the backlog phase before requesting a new plan.
+
+For a brief-based handoff, planning reads that same approved brief and relevant ADRs, retains their links, and carries acceptance criteria into the approach and validation strategy. Draft or missing approval and blocking requirements questions stop the handoff. Material brief revisions require renewed approval. Requirements approval does not approve design or implementation; resolve conflicts with existing design work before planning. CLARIFY recommends a next skill and stops, so invoke each phase separately.
 
 ### Plan Files
 
 A **feature slug** is a short identifier used in filenames: `contact_form` uses lowercase words separated by underscores. Replace `<feature_slug>` in example paths with that identifier.
 
 The plan is saved as `docs/plans/<feature_slug>_plan.md`. For example, a feature using `contact_form` has the path `docs/plans/contact_form_plan.md`.
+
+When a requirements brief is associated, its recorded `feature_slug` supplies the shared identity for design and plan paths. For example, a backlog item titled `add classroom membership` linked to a brief with `feature_slug: classroom_membership` uses `classroom_membership_plan.md` and checks `docs/design/classroom_membership/`. A conflicting explicit slug or existing artifact identity stops planning for reconciliation. Without a brief, planning retains its explicit-slug or title-derived fallback.
 
 ### Existing Design Work
 

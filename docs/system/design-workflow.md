@@ -239,6 +239,10 @@ Approval authorizes planning only. It does not authorize production implementati
 
 An approved design is a valid feature source for `turtle-backlog`. The backlog skill creates a concise verb-first item or reuses an equivalent existing item; it must not duplicate the feature.
 
+Optional `turtle-clarify` requirements work can precede or refine design discussion, but an approved requirements brief cannot approve mockups, replace the design checkpoint, or update controller state. When a brief is associated with the feature, backlog and planning read its approved requirements alongside the design evidence and preserve its link. A draft brief or blocking requirements questions stop that handoff. Conflicts between requirements and approved design require reconciliation through CLARIFY and the design skills, including renewed approval where material changes occur.
+
+Resolve the associated brief's canonical `feature_slug` before selecting the design directory or plan path. Reconcile it with any explicit/controller slug and existing artifact identity; a mismatch stops the handoff without advancing controller state. Do not derive a different slug from the backlog title and thereby miss an existing design workspace or its approval gate.
+
 When a matching design workspace exists, `turtle-plan` requires `checkpoint.md` and `approved-design.md` to prove approval. It uses the approved design as the source of truth for design decisions. Repository code and `architecture.md` continue to control technical architecture and implementation constraints. Any conflict is recorded in the plan rather than silently resolved.
 
 The automated workflow stops after creating `docs/plans/<feature_slug>_plan.md`. Production implementation begins only through an explicit later `$turtle-engineer-execute` invocation.

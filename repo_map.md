@@ -25,7 +25,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
-| Review the proposed v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
+| Review the v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
@@ -100,7 +100,7 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Release Notes
 
-`docs/releases/v2_0_0.md` describes the unreleased v2.0.0 changes since v1.1.0, compatibility breaks, and migration steps. It does not create a Git tag or publish a GitHub Release.
+`docs/releases/v2_0_0.md` records the v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.
 
 ## Shared System Documentation
 

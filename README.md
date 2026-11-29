@@ -10,7 +10,7 @@
 
 # Turtle AI
 
-**Version:** v2.0.0 (unreleased) — [Release notes and upgrade guide](docs/releases/v2_0_0.md)
+**Version:** v2.0.0 — [Release notes and upgrade guide](docs/releases/v2_0_0.md)
 
 > Build with AI without losing understanding.
 

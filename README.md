@@ -180,9 +180,7 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 ## What's Included
 
-![Turtle AI overview: 25 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
-
-The illustration predates `turtle-clarify`; the current catalog contains 26 skills.
+![Turtle AI overview: 26 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
 - **26 skills** for focused development tasks.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.

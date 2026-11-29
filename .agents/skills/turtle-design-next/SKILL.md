@@ -154,6 +154,7 @@ Condition: status is `approved` or `backlog_pending`.
 - Verify `checkpoint.md` records `approved` and `approved-design.md` exists.
 - Read `.agents/skills/turtle-backlog/SKILL.md`.
 - Create or reuse the matching verb-first feature item from the approved design.
+- Apply BACKLOG's associated requirements-brief gates and preserve its brief link when present. If that handoff is blocked, report the reason and stop without advancing backlog/workflow status.
 - Record the exact backlog item, set `backlog_status` to `ready`, and set workflow status to `plan_pending`.
 - Stop without creating a plan.
 
@@ -164,6 +165,7 @@ Condition: status is `plan_pending` and backlog status is `ready`.
 - Read `.agents/skills/turtle-plan/SKILL.md`.
 - Pass the recorded backlog item and the exact `feature_slug` to the planning contract.
 - Require the plan to use `approved-design.md` for design intent and repository architecture for technical decisions.
+- Apply PLAN's associated requirements-brief gates and retain approved brief/ADR references when present. If planning is blocked, stop without recording a created plan or advancing workflow status.
 - Record the plan path, set `plan_status` to `created`, and set workflow status to `planned`.
 - Stop before `$turtle-engineer-execute`.
 

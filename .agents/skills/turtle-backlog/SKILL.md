@@ -1,6 +1,6 @@
 ---
 name: turtle-backlog
-description: Use this when converting IDEATE output or an explicitly approved Turtle design into a structured backlog, or when updating docs/backlog.md with new items. Do not use for planning, implementation, debugging, or testing.
+description: Use this when converting IDEATE output, an approved Turtle requirements brief, or an explicitly approved Turtle design into a structured backlog, or when updating docs/backlog.md with new items. Do not use for planning, implementation, debugging, or testing.
 ---
 
 ## Always read
@@ -9,15 +9,25 @@ description: Use this when converting IDEATE output or an explicitly approved Tu
 - repo_map.md
 
 ## When to use
-Use after IDEATE to convert ideas into a persistent backlog, after design approval to persist the approved feature, or when updating the backlog with new items.
+Use after IDEATE to convert ideas into a persistent backlog, after CLARIFY or design approval to persist the approved feature, or when updating the backlog with new items.
 
 ## Inputs required
-- IDEATE output or `docs/design/<feature_slug>/approved-design.md`
+- IDEATE output, an approved `docs/briefs/<feature_slug>_brief.md`, or `docs/design/<feature_slug>/approved-design.md`
 - existing `docs/backlog.md` if present
 
 At least one feature source must exist. When an approved design is the source, require it to state that the design is approved for planning, read it, and use its approved goal and scope without introducing unapproved design work. If its approval is missing or ambiguous, stop and route the feature to `$turtle-design-checkpoint`.
 
 Also read `docs/system/design-workflow.md` when an approved design is the feature source.
+
+## Requirements brief handoff
+
+Inspect supplied briefs, brief links on the matching item, and an existing `docs/briefs/<feature_slug>_brief.md` when the feature identity is known. Resolve an ambiguous association before writing. Read the requirements handoff section of `docs/system/workflow.md` when a brief is associated. Require explicit requirements approval, status `approved`, and no blocking requirements questions. A missing, draft, or ambiguously approved brief stops this handoff; route back to `$turtle-clarify` instead of inferring requirements or falling back to ideation to bypass it.
+
+Use the brief's approved goal and scope. Compare the feature slug, meaning, and existing item wording before appending; reuse an equivalent item with its exact checkbox text and status. Beneath the item, add or preserve a relative Markdown brief link, for example `  - Brief: [Approved requirements](briefs/classroom_membership_brief.md)`. Keep the checkbox title concise and preserve other metadata. If an existing link points to a different brief, resolve the feature identity before replacing it.
+
+For a brief-based handoff, preserve the brief's recorded snake_case `feature_slug` as the feature identity; do not regenerate it from the verb-first backlog title. Reconcile it with the brief filename, any supplied slug, and known existing design/plan identity before writing or checking design approval. Missing, invalid, or conflicting identity stops the handoff without renaming artifacts. Return the reconciled slug alongside the exact item and brief path so downstream planning uses the same identity.
+
+Requirements approval does not approve design. When matching design work exists, require its explicit approval evidence under `docs/system/design-workflow.md` before this handoff. Surface brief/design conflicts and stop for reconciliation through the owning skills. Return the exact backlog item and brief path; do not invoke planning automatically.
 
 ## Output expected
 - updated `docs/backlog.md`
@@ -34,16 +44,16 @@ Also read `docs/system/design-workflow.md` when an approved design is the featur
 
 ## Rules
 - this phase is for organizing ideas into a backlog; do NOT plan implementation details
-- do NOT invent features or items not present in IDEATE output, an approved design, or the existing backlog
+- do NOT invent features or items not present in IDEATE output, an approved brief, an approved design, or the existing backlog
 - preserve status of existing items; never flip [x] to [ ]
 - avoid duplicates; merge with existing items when equivalent
 - when the source is an approved design, normalize and compare the proposed item against existing feature wording and the feature slug; reuse an equivalent item instead of appending a duplicate
 - keep items concise and actionable (one line each)
 - use snake_case wording for file-like references when applicable
-- treat approved design content, code, and the existing backlog as source of truth over assumptions
+- treat approved requirements, approved design content, code, and the existing backlog as source of truth over assumptions; surface conflicts rather than silently resolving them
 
 Convert the feature source into a structured product backlog.
-- base all items on IDEATE output, an approved design, and the existing backlog; do not introduce new scope
+- base all items on the supplied feature source and the existing backlog; do not introduce new scope
 
 ## Backlog Structure
 Group items into:
@@ -89,3 +99,4 @@ Only append new items if they do not already exist.
 - prioritize highest-leverage items near the top of each section
 - call out any assumptions explicitly if the feature source is ambiguous
 - design approval authorizes backlog creation only; do not create a plan or modify production code
+- requirements approval authorizes this brief handoff only; do not create a plan, complete backlog items, or modify production code

@@ -6,6 +6,7 @@
 - [x] add focused Git finalization skills for staging, committing, and pushing
 - [x] add an optional GitHub pull request skill after push
 - [x] standardize Engineering workflow skill names
+- [x] add turtle-clarify requirements clarification skill
 
 ## Architecture Improvements
 

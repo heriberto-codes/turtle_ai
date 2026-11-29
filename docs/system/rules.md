@@ -2,6 +2,15 @@
 
 These rules protect the workflow from partial execution, unclear ownership, and invalid state transitions.
 
+## Requirements handoff
+
+- CLARIFY owns requirements briefs, confirmed terminology, and qualifying ADRs; it does not write backlog items, implementation plans, design approval, or controller state.
+- A brief-based handoff requires explicit approval of the consolidated requirements and no blocking questions. Material requirements revisions reset the brief to draft and require renewed approval.
+- BACKLOG preserves existing item text/status and links the approved brief; PLAN reads and retains the same requirements and relevant ADR references.
+- For brief-based handoffs, use the brief's reconciled `feature_slug` before design lookup or plan path selection. A backlog title cannot override it; missing, invalid, or conflicting identity stops the handoff without silently renaming artifacts.
+- Requirements approval does not replace design approval or authorize implementation. Conflicts between a brief and approved design stop handoff for reconciliation through the owning skills.
+- Existing ideation and approved-design paths remain supported; CLARIFY is optional.
+
 ## Step State Invariant
 
 | Constraint | Description |

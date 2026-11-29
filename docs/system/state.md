@@ -2,6 +2,12 @@
 
 Turtle AI has two explicit state systems: an optional Design Workflow State for pre-planning design decisions and the Plan-Driven State System for implementation.
 
+## Requirements approval metadata
+
+`turtle-clarify` owns requirements briefs at `docs/briefs/<feature_slug>_brief.md`. Their `draft`/`approved` status records explicit approval of requirements, not implementation progress or a third controller state system. A material revision returns the brief to draft and clears current approval metadata until renewed approval. Confirmed glossary terms and accepted ADRs do not approve the entire brief.
+
+A brief-based backlog/planning handoff requires an approved brief with explicit approval evidence and no blocking requirements questions. Design approval remains independently required when matching design work exists. Brief approval never changes controller state, plan checkboxes, or backlog completion.
+
 ## Design Workflow State
 
 When `$turtle-design-next` is used, the design source of truth is:

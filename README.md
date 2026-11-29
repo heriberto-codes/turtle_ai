@@ -10,7 +10,7 @@
 
 # Turtle AI
 
-**Version:** v1.1.0
+**Version:** v2.0.0 (unreleased) — [Release notes and upgrade guide](docs/releases/v2_0_0.md)
 
 > Build with AI without losing understanding.
 
@@ -97,6 +97,8 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+This is a major upgrade from v1.1.0: legacy engineering skill names have been replaced, and COMMIT now creates a Git commit by default. Read the [v2.0.0 migration notes](docs/releases/v2_0_0.md#upgrade-from-v110) before updating an existing installation.
 
 The implementation, debugging, hardening, and finalization skills now use the `turtle-engineer-<skill>` prefix. Use the [skill catalog](#skill-catalog) to identify the new names. Compare each corresponding legacy folder with the incoming version and carry forward any local customizations before replacing it with the renamed folder. Keep only the renamed copy of each affected skill, update the shared system documents from the same revision, and start a fresh Codex chat to rediscover the skills.
 
@@ -243,6 +245,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)
 
 ## License
 

@@ -15,6 +15,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `repo_map.md` | This high-level navigation reference. |
 | `.agents/skills/` | The 26 repo-scoped Codex skill contracts that implement Turtle's workflow. |
 | `docs/guides/` | Public reader guides linked from the README, separate from installed system contracts. |
+| `docs/releases/` | Release notes, publication status, and upgrade guidance. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
 | `assets/` | README illustrations and Turtle AI logo files. |
 | `.gitignore` | Ignores macOS `.DS_Store` metadata. |
@@ -24,6 +25,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
+| Review the proposed v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
@@ -96,6 +98,10 @@ Invoke ADD -> COMMIT -> PUSH -> optional PULL REQUEST separately after existing 
 
 Public guides support readers of the README; they are separate from the four shared system documents required during installation.
 
+## Release Notes
+
+`docs/releases/v2_0_0.md` describes the unreleased v2.0.0 changes since v1.1.0, compatibility breaks, and migration steps. It does not create a Git tag or publish a GitHub Release.
+
 ## Shared System Documentation
 
 | Path | Responsibility |
@@ -118,7 +124,7 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Repository-Owned vs. Generated Artifacts
 
-The source repository owns the skill contracts, shared documentation, public workflow guides, foundation documents, README, and assets listed above.
+The source repository owns the skill contracts, shared documentation, public workflow guides, release notes, foundation documents, README, and assets listed above.
 
 The following paths are workflow outputs created when a repository uses Turtle. They are documented contracts but are not permanent source modules in this repository:
 

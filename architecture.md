@@ -41,7 +41,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 | Shared system contracts | `docs/system/` | Cross-skill workflow, state, design, and global rule definitions. |
 | Foundation context | `architecture.md`, `repo_map.md` | Current system blueprint and repository navigation used by every Turtle phase. |
 | Workflow artifacts | Generated in adopting repositories | Requirements briefs, terminology, ADRs, backlog, design evidence, plans, analysis, and completed feature records that carry context and state between invocations. |
-| Public documentation | `README.md`, `docs/guides/`, `assets/` | Product introduction, quick start, workflow summary, reader guides, branding, and visual documentation. |
+| Public documentation | `README.md`, `docs/guides/`, `docs/releases/`, `assets/` | Product introduction, quick start, workflow summary, reader guides, release and migration notes, branding, and visual documentation. |
 
 ## Repository Structure
 
@@ -50,6 +50,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 |-- .agents/skills/       # 26 repo-scoped Codex skill contracts
 |-- assets/               # README and brand imagery
 |-- docs/guides/          # Public workflow guides
+|-- docs/releases/        # Release status, changes, and migration notes
 |-- docs/system/          # Shared workflow and state contracts
 |-- AGENTS.md             # Always-active maintenance guardrails
 |-- architecture.md       # This system blueprint
@@ -61,6 +62,8 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/adr/`, `docs/backlog.md`, `docs/plans/`, `docs/design/`, `docs/analysis/`, and `docs/features/` are part of the downstream workflow contract. They are not required to exist in this source repository unless Turtle is actively using them for its own feature work.
 
 `docs/guides/` contains public reader guidance, including the Engineering Workflow guide covering planning, implementation, failure recovery, resumption, and feature finalization. These guides are separate from the four shared system documents copied during installation; they do not add installation requirements or change skill contracts.
+
+`docs/releases/` records version scope, compatibility changes, upgrade guidance, and publication status. Unreleased notes describe a proposed release; Git tags and GitHub Releases remain separate publication actions.
 
 ## System Boundaries
 

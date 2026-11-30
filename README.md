@@ -10,9 +10,9 @@
 
 # Turtle AI
 
-**Version:** v2.0.0 — [Release notes and upgrade guide](docs/releases/v2_0_0.md)
+**Version:** v2.1.0 (unreleased) — [Release notes and upgrade guide](docs/releases/v2_1_0.md)
 
-This source checkout contains 27 skills. The published v2.0.0 release contains 26; `turtle-tickets` is a subsequent addition.
+This source checkout prepares v2.1.0 with 27 skills, including optional `turtle-tickets`. The published v2.0.0 release contains 26 skills; v2.1.0 has not been tagged or published.
 
 > Build with AI without losing understanding.
 
@@ -100,7 +100,9 @@ If a destination skill folder or system document already has the same name, comp
 
 ### Upgrade an Existing Installation
 
-This is a major upgrade from v1.1.0: legacy engineering skill names have been replaced, and COMMIT now creates a Git commit by default. Read the [v2.0.0 migration notes](docs/releases/v2_0_0.md#upgrade-from-v110) before updating an existing installation.
+From v2.0.0, v2.1.0 adds optional GitHub ticketing without renaming skills or changing existing plan/design state formats. Compare and update all 27 skill folders and the four shared system documents from one source revision, preserving local customizations. Read the [v2.1.0 upgrade guidance](docs/releases/v2_1_0.md#upgrade-from-v200); ticketing is optional, and existing work needs no ticket backfill.
+
+From v1.1.0 or earlier, the v2 upgrade includes breaking changes: legacy engineering skill names have been replaced, and COMMIT now creates a Git commit by default. Follow the [v2.0.0 migration notes](docs/releases/v2_0_0.md#upgrade-from-v110) as well.
 
 The implementation, debugging, hardening, and finalization skills now use the `turtle-engineer-<skill>` prefix. Use the [skill catalog](#skill-catalog) to identify the new names. Compare each corresponding legacy folder with the incoming version and carry forward any local customizations before replacing it with the renamed folder. Keep only the renamed copy of each affected skill, update the shared system documents from the same revision, and start a fresh Codex chat to rediscover the skills.
 
@@ -257,6 +259,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.1.0 Release Notes and Upgrade Guide (unreleased)](docs/releases/v2_1_0.md)
 - [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)
 
 ## License

@@ -25,6 +25,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
+| Prepare the v2.1.0 release and upgrade from v2.0.0 | `docs/releases/v2_1_0.md` |
 | Review the v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
 | Create/reuse one GitHub Issue for a selected backlog item | `.agents/skills/turtle-tickets/SKILL.md` and its `references/ticket_contract.md` |
@@ -104,7 +105,9 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Release Notes
 
-`docs/releases/v2_0_0.md` records the v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.
+`docs/releases/v2_1_0.md` prepares the unreleased v2.1.0 minor release: optional GitHub ticketing, the 27-skill overview, compatibility, validation limits, and upgrade guidance from v2.0.0. It records a planned tag without claiming publication or a publication date.
+
+`docs/releases/v2_0_0.md` preserves the published v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.
 
 ## Shared System Documentation
 

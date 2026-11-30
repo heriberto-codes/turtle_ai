@@ -12,6 +12,8 @@
 
 **Version:** v2.0.0 — [Release notes and upgrade guide](docs/releases/v2_0_0.md)
 
+This source checkout contains 27 skills. The published v2.0.0 release contains 26; `turtle-tickets` is a subsequent addition.
+
 > Build with AI without losing understanding.
 
 Turtle AI is a collection of Codex **skills**—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's **repository** (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.
@@ -54,7 +56,7 @@ location outside my project. Use one source revision throughout
 and report its commit ID.
 
 Copy only:
-- All 26 turtle-* skill directories, including their contents,
+- All 27 turtle-* skill directories, including their contents,
   into this project's .agents/skills/.
 - workflow.md, design-workflow.md, state.md, and rules.md from
   Turtle's docs/system/ into this project's docs/system/.
@@ -89,7 +91,7 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
-3. In your own project folder, create `.agents/skills/` if needed. Copy all **26 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
+3. In your own project folder, create `.agents/skills/` if needed. Copy all **27 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
 4. Create `docs/system/` in your project if needed. Copy these four files from Turtle's `docs/system/`: `workflow.md`, `design-workflow.md`, `state.md`, and `rules.md`. The design skills read these shared documents directly.
 5. Preserve Turtle's license notice: create `docs/licenses/` and copy Turtle's root `LICENSE` into it as `turtle-ai-LICENSE.txt`. Keep your project's own license file as it is.
 6. Open **your project folder** in Codex and continue to [Check Your Installation](#check-your-installation).
@@ -106,7 +108,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-Your copied files should look like this; the other 24 skill folders are omitted from the picture:
+Your copied files should look like this; the other 25 skill folders are omitted from the picture:
 
 ```text
 your-project/
@@ -127,7 +129,7 @@ Paste this into Codex chat to check the installation without changing files:
 
 ```text
 Check my Turtle AI installation without modifying files. Confirm that all
-26 turtle-* skill folders have a readable SKILL.md with a matching name,
+27 turtle-* skill folders have a readable SKILL.md with a matching name,
 and report whether those skills are available in this Codex session.
 Check for workflow.md, design-workflow.md, state.md, and rules.md under
 docs/system/, plus docs/licenses/turtle-ai-LICENSE.txt. Report missing
@@ -168,6 +170,15 @@ Choose whether your feature needs design exploration first. Both paths lead to t
 
 If you have a selected idea whose requirements are unclear, start with `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It asks one question at a time and saves a feature brief for your explicit requirements approval. Then invoke `$turtle-backlog` to create or reuse an item linked to that brief, followed by design work when needed or `$turtle-plan`. CLARIFY is optional; it stops before backlog, planning, and implementation. See the [requirements handoff](docs/system/workflow.md#requirements-handoff).
 
+Once a backlog item exists, optionally use `$turtle-tickets` to create or reuse one GitHub Issue and save its verified link beneath that item. It may run before planning; an associated brief must be approved. Name the item or use one already unambiguously selected in the conversation; TICKETS asks when selection is unclear and never defaults to the first unchecked item.
+
+| Enter in Codex chat | Result |
+| --- | --- |
+| `$turtle-tickets add classroom membership` | Create or reuse an Issue for that existing backlog item and save its association. |
+| `$turtle-tickets preview add classroom membership` | Show the proposal or existing match without remote mutations or repository artifact writes. |
+
+Existing Issues remain unchanged, and GitHub Project placement is manual. Run one ticket invocation per feature at a time; uncertain creation must be reconciled before another attempt. See [Optional GitHub Issue](docs/guides/planning_workflow.md#optional-github-issue) for destination selection, duplicate safeguards, recovery, and new-plan links.
+
 ### Path A: Design Workflow
 
 Use this path when a feature changes a page, screen, user journey, or interaction and you want to explore design choices before implementation.
@@ -184,20 +195,23 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 ![Turtle AI overview: 26 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-- **26 skills** for focused development tasks.
+The overview image predates `turtle-tickets` and shows 26 skills; the current source contains 27.
+
+- **27 skills** for focused development tasks.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
+- **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
 - **Optional design workflow** to explore mockups and approve a direction before coding.
 - **5-step implementation loop:** execute → verify → engineer checkpoint (understand the change) → test → plan step update. Debugging is conditional recovery, not an extra required step.
 - **2 state systems:** design workflow progress and implementation-plan progress.
 
 ## Skill Catalog
 
-Turtle includes 26 project-local skills in `.agents/skills/`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
+Turtle includes 27 project-local skills in `.agents/skills/`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
 
 | Category | Skills |
 | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` |
-| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-analyze` |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` |
 | Design (optional) | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` |
 | Planning | `turtle-plan` |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` |

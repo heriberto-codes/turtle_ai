@@ -38,6 +38,7 @@ Use discovery when direction, scope, or repository context is unclear.
 | `$turtle-ideate` | Feature direction needs exploration. | Generate grounded feature ideas. |
 | `$turtle-clarify` | One selected idea has unclear requirements. | Ask one question at a time and produce an explicitly approved requirements brief. |
 | `$turtle-backlog` | Ideas are ready to persist, or requirements/design have explicit approval. | Persist and prioritize features in `docs/backlog.md`. |
+| `$turtle-tickets` (optional) | One existing backlog item needs a GitHub Issue. | Create or reuse one Issue and save its verified association; preview is read-only. |
 
 Discovery is not a mandatory fixed sequence. Without design exploration, turn ideation output into a backlog item and then plan it, or plan an existing unchecked item directly. Use CLARIFY when a selected idea needs requirements work, including a direct user idea or existing backlog item. With design exploration, use the design controller; after approval it creates or reuses the backlog item and creates the plan, in separate invocations.
 
@@ -52,6 +53,18 @@ After requirements approval, invoke `turtle-backlog` separately to create or reu
 For a brief-based handoff, BACKLOG preserves and returns the brief's recorded snake_case `feature_slug`; PLAN resolves that canonical identity before design lookup or plan path selection. A verb-first backlog title does not change it. Missing/invalid brief identity or disagreement with a supplied slug, brief filename, or known existing design/plan identity stops for reconciliation without renaming artifacts or falling back to another directory. Title-derived slugs remain the fallback only when no brief or explicit slug is associated.
 
 Requirements approval is document metadata, not a new workflow controller or completion gate for existing steps. It cannot approve design or implementation. If matching design work exists, its approval gates still apply; conflicting brief and design requirements must be reconciled through their owners before handoff. CLARIFY recommends the next skill and stops; it never writes the backlog, plans, controller state, or production code.
+
+### Optional GitHub tickets
+
+After a backlog item exists, invoke `$turtle-tickets` separately when an Issue is useful; it is not a required phase and may run before planning. Use an explicit selection or the conversation's uniquely selected existing item, never the first unchecked item by default. An associated brief must have explicit approved requirements and no blocking questions; a sufficiently detailed item with no associated brief needs neither a brief nor a plan. Ticket creation does not approve design or implementation.
+
+Normal invocation authorizes one create or unchanged reuse and its verified association when requirements and destination are clear, subject to platform permissions. `$turtle-tickets preview` inspects and proposes without remote mutations or repository artifact writes. Resolve the current project's unambiguous GitHub repository from Git configuration and fresh GitHub evidence; ask when unclear. Prefer sufficient connected tools, otherwise authenticated CLI/API with explicit targets.
+
+TICKETS owns only indented `Feature: <feature_slug>` and `Ticket: [#number](https://github.com/owner/repo/issues/number)` metadata beneath the selected item. Preserve its exact title, checkbox/status, brief link, and unrelated metadata. Reconcile saved identity with brief, supplied slug, and known plan/design identity. Without one, derive and save a concise snake_case identity once in normal mode. Newly created Issues carry the same exact feature marker; existing Issues remain unchanged. BACKLOG preserves these optional associations, and PLAN uses saved identity when no brief exists, retaining the existing link in newly created plans. No ticket is required and existing plans are not synchronized.
+
+Verify saved Issue links and discover exact feature matches across open and closed Issues independently of title or Project placement. Similar titles need user confirmation; conflicts, multiple matches, inaccessible or incomplete evidence, and uncertain creation stop for reconciliation. Create at most once; do not automatically retry, even through another tool. Read back the Issue and saved local association before reporting full success. Keep a verified Issue if local saving fails and report partial success with its URL for recovery by reuse.
+
+The first version supports GitHub Issues only, one item per invocation and one active run per feature. It does not coordinate simultaneous chats/computers or guarantee exactly-once creation. Project placement and labels/assignees/milestones are manual; no background synchronization, Issue updates, or completion-state changes occur. See the [ticket skill](../../.agents/skills/turtle-tickets/SKILL.md) and its [identity/recovery contract](../../.agents/skills/turtle-tickets/references/ticket_contract.md). Each invocation stops without automatically chaining another skill.
 
 ## Optional Design
 
@@ -202,6 +215,9 @@ project-root
 |       |   `-- references/artifact_formats.md
 |       |-- turtle-backlog/
 |       |   `-- SKILL.md
+|       |-- turtle-tickets/
+|       |   |-- SKILL.md
+|       |   `-- references/ticket_contract.md
 |       |-- turtle-analyze/
 |       |   `-- SKILL.md
 |       |-- turtle-design-next/

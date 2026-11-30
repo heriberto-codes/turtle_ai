@@ -37,7 +37,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 | Layer | Location | Responsibility |
 | --- | --- | --- |
 | Repository guardrails | `AGENTS.md` | Concise, always-active rules, instruction hierarchy, safety boundaries, and workflow invariants. |
-| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 26 Turtle skills. |
+| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 27 Turtle skills. |
 | Shared system contracts | `docs/system/` | Cross-skill workflow, state, design, and global rule definitions. |
 | Foundation context | `architecture.md`, `repo_map.md` | Current system blueprint and repository navigation used by every Turtle phase. |
 | Workflow artifacts | Generated in adopting repositories | Requirements briefs, terminology, ADRs, backlog, design evidence, plans, analysis, and completed feature records that carry context and state between invocations. |
@@ -47,7 +47,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 
 ```text
 .
-|-- .agents/skills/       # 26 repo-scoped Codex skill contracts
+|-- .agents/skills/       # 27 repo-scoped Codex skill contracts
 |-- assets/               # README and brand imagery
 |-- docs/guides/          # Public workflow guides
 |-- docs/releases/        # Release status, changes, and migration notes
@@ -72,14 +72,14 @@ Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/
 - Repository-scoped skill definitions and their routing rules.
 - Shared workflow, state, design, and safety documentation.
 - File naming, artifact ownership, and transition contracts.
-- Bounded staging, commit creation, single-branch push, and optional GitHub PR creation procedures carried out through Codex and repository tooling.
+- Bounded staging, commit creation, single-branch push, optional GitHub Issue creation/linking, and optional GitHub PR creation procedures carried out through Codex and repository tooling.
 - Public usage documentation and brand assets.
 
 ### Outside Turtle AI
 
 - Codex skill discovery, instruction loading, reasoning, and tool execution.
 - Git storage, authentication, remote branch protections, and the host repository's branching, review, and release policies.
-- GitHub PR storage, API/CLI availability, authentication, permissions, CI, approval, and merging.
+- GitHub Issue/PR storage, API/CLI availability, authentication, permissions, Project organization, CI, approval, and merging.
 - Application code, frameworks, databases, APIs, tests, and deployment systems in repositories that adopt Turtle.
 - Optional rendering or visual-inspection tools used when producing design mockups.
 
@@ -90,7 +90,7 @@ Turtle does not provide an application runtime, API, database, authentication or
 | Phase | Skills | Architectural role |
 | --- | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` | Establish repository rules, system structure, and navigation context. |
-| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-analyze` | Develop grounded understanding, clarify selected requirements, and persist candidate work. |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` | Develop grounded understanding, clarify requirements, persist candidate work, and optionally associate one backlog item with a GitHub Issue. |
 | Optional design | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` | Produce and approve isolated design evidence without changing production code. |
 | Planning | `turtle-plan` | Convert one backlog item, its approved requirements brief when associated, and any approved design into an atomic implementation plan. |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` | Implement one plan step through correctness, comprehension, testing, recovery, and controlled state transition. |
@@ -126,6 +126,12 @@ Turtle uses repository files as durable coordination boundaries.
 BACKLOG creates or reuses an item with a relative brief link; PLAN reads and retains the same approved requirements and relevant ADRs. Draft/missing/ambiguous approval and blocking questions stop this handoff. Existing ideation and approved-design paths remain supported. Requirements approval cannot replace design approval or authorize implementation; conflicts require reconciliation through the owning skills.
 
 In a brief-based handoff, its recorded snake_case `feature_slug` is the canonical identity shared by brief, design, and plan. BACKLOG preserves it and PLAN reconciles it before selecting artifact paths or checking design approval. Conflicting explicit slugs, brief filenames, or known existing artifact identities stop the handoff; a different backlog title cannot bypass design evidence by changing the lookup directory.
+
+### Optional ticket associations
+
+`turtle-tickets` creates or reuses one GitHub Issue for one selected existing backlog item and owns only that item's stable `Feature:` identity and verified `Ticket:` link. The associated brief's reconciled slug remains canonical; otherwise a saved Feature identity survives title changes and is reconciled with known artifact identities. BACKLOG preserves metadata; PLAN reads it and includes an existing ticket link in newly created plans. No ticket is mandatory, and existing plans are not synchronized.
+
+GitHub owns Issue state; associations add no controller or registry. Normal invocation authorizes one create/reuse and local association when scope/destination are clear; preview is read-only. Ticketing may precede planning and does not require completed implementation or PR gates, but an associated brief must be approved. Duplicate discovery covers open/closed Issues, and title-only candidates require confirmation. Unknown outcomes stop automatic creation; failed local saves preserve the Issue and report partial success. Full success requires remote and local readback. One active run per feature is a usage constraint without distributed locking or exactly-once guarantees. Project placement and labels/assignees/milestones remain manual; no existing Issue updates or background synchronization occurs.
 
 ### Design state
 
@@ -163,7 +169,7 @@ Each invocation authorizes only its named action when scope is clear. A bare `tu
 | `docs/briefs/<feature_slug>_brief.md` | `turtle-clarify` | Requirements summary and explicit draft/approved metadata. |
 | `glossary.md` or established glossary | `turtle-clarify` during clarification | Confirmed project-specific terminology, recorded as resolved. |
 | `docs/adr/NNNN_<decision_slug>.md` or established ADR convention | `turtle-clarify` during clarification | Confirmed choices with costly reversal, surprising context, and real tradeoffs. |
-| `docs/backlog.md` | `turtle-backlog`, then `turtle-engineer-backlog-update` | Candidate and completed feature state. |
+| `docs/backlog.md` | `turtle-backlog` for items, `turtle-tickets` for Feature/Ticket associations, `turtle-engineer-backlog-update` for completion | Candidate work, optional verified Issue associations, and completed feature state. |
 | `docs/design/<feature_slug>/` | Design controller and specialist skills according to contract | Audit, mockups, decisions, approval, and controller state. |
 | `docs/plans/<feature_slug>_plan.md` | `turtle-plan`, then `turtle-engineer-plan-step-update` for checklist transitions | Ordered implementation steps and progress. |
 | `docs/analysis/repo_analysis.md` | `turtle-analyze` when persistence is useful | Optional repository understanding. |
@@ -193,7 +199,7 @@ Turtle has no compilation, package installation, application startup, environmen
 - A Git repository that stores skill definitions, system documentation, and generated workflow artifacts.
 - Markdown-compatible tooling for reading and reviewing the contracts.
 - Host-repository tools required by the software being planned, implemented, tested, or reviewed.
-- Sufficient connected GitHub tools or authenticated GitHub CLI/API access only when optional PR inspection/creation is used; other workflows do not require GitHub.
+- Sufficient connected GitHub tools or authenticated GitHub CLI/API access when optional Issue or PR workflows are used; other workflows do not require GitHub.
 
 ## Known Risks
 

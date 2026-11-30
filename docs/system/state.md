@@ -8,6 +8,14 @@ Turtle AI has two explicit state systems: an optional Design Workflow State for 
 
 A brief-based backlog/planning handoff requires an approved brief with explicit approval evidence and no blocking requirements questions. Design approval remains independently required when matching design work exists. Brief approval never changes controller state, plan checkboxes, or backlog completion.
 
+## GitHub Issue associations
+
+GitHub owns Issue identity, content, and open/closed state. Optional `turtle-tickets` owns only the selected backlog item's indented `Feature:` stable snake_case identity and verified `Ticket:` Issue URL. These are context/association metadata, not a third Turtle controller, separate registry, or completion state. BACKLOG preserves them; PLAN reconciles saved identity and includes an existing ticket link when creating a new plan, without requiring a ticket or changing an existing plan solely to sync links.
+
+The brief's reconciled feature identity stays canonical when associated. Without a brief, a saved Feature identity survives display-title changes and takes precedence over deriving a new slug. Conflicting brief/Feature/input/artifact identities stop handoff without overwriting metadata or renaming artifacts. Issue closure or Project placement never marks a backlog or plan checkbox complete.
+
+Normal ticket invocation can create/reuse one Issue and save its verified association before implementation; it does not inherit PR finalization gates. Associated brief approval is still required. Preview performs no remote mutations or repository artifact writes. Full success requires GitHub Issue readback and local association readback. Unknown creation outcomes require reconciliation, never an automatic retry. Local association failure preserves the Issue and reports partial success with its known URL for recovery by reuse. Require one active run per feature; no distributed lock or durable attempt ledger is introduced. See the [ticket contract](../../.agents/skills/turtle-tickets/references/ticket_contract.md) for matching and recovery limits.
+
 ## Design Workflow State
 
 When `$turtle-design-next` is used, the design source of truth is:

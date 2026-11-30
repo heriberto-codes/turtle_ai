@@ -29,6 +29,12 @@ For a brief-based handoff, preserve the brief's recorded snake_case `feature_slu
 
 Requirements approval does not approve design. When matching design work exists, require its explicit approval evidence under `docs/system/design-workflow.md` before this handoff. Surface brief/design conflicts and stop for reconciliation through the owning skills. Return the exact backlog item and brief path; do not invoke planning automatically.
 
+## Existing ticket metadata
+
+When creating or reusing an item, inspect saved `Feature:` identity and `Ticket:` association metadata. Preserve both on an existing item, including when its title differs from the feature slug. Reconcile Feature identity with an associated brief, supplied slug, and known plan/design identities before writing; conflicts stop the handoff instead of silently replacing metadata. Without a brief, a saved Feature identity remains stable and must not be regenerated from the title. Resolve any collision or ambiguous association before adding an item.
+
+`turtle-tickets` owns establishing or repairing Feature/Ticket associations; BACKLOG does not create GitHub Issues, invent ticket links, or change existing associations. Ticket metadata is optional and does not replace requirements or design approval. Return an existing Feature identity and Ticket link when present alongside the exact item and brief path; recommend TICKETS separately when requested, never invoke it automatically.
+
 ## Output expected
 - updated `docs/backlog.md`
 - markdown task list

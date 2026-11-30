@@ -7,6 +7,8 @@
 - [x] add an optional GitHub pull request skill after push
 - [x] standardize Engineering workflow skill names
 - [x] add turtle-clarify requirements clarification skill
+- [x] add turtle-tickets GitHub Issue creation and linking skill
+  - Brief: [Approved requirements](briefs/turtle_tickets_brief.md)
 
 ## Architecture Improvements
 

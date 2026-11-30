@@ -11,6 +11,15 @@ These rules protect the workflow from partial execution, unclear ownership, and 
 - Requirements approval does not replace design approval or authorize implementation. Conflicts between a brief and approved design stop handoff for reconciliation through the owning skills.
 - Existing ideation and approved-design paths remain supported; CLARIFY is optional.
 
+## Optional ticket associations
+
+- TICKETS handles one explicitly or unambiguously selected existing backlog item; it never defaults to the first unchecked item. A sufficiently detailed standalone item needs no brief/plan, but associated brief approval cannot be bypassed.
+- Only TICKETS establishes/repairs Feature and Ticket association metadata. BACKLOG preserves it; PLAN reconciles saved identity and retains an existing ticket link in newly created plans. None of these links approves requirements/design/implementation or completes a checkbox.
+- Reconcile feature identity before writes; display titles and Project membership do not define identity. GitHub owns Issue state, with no new Turtle controller or registry.
+- Reuse verified matches across open and closed Issues unchanged. Title-only candidates require confirmation; conflicts, incomplete evidence, and uncertain outcomes block creation until reconciled. Never automatically repeat creation or delete an Issue to recover from a local save failure.
+- Normal invocation authorizes its named create/reuse and local association when clear. Preview performs no remote mutations or repository artifact writes. Full success requires Issue and saved association readback; report partial/unconfirmed outcomes honestly.
+- One active run per feature is required without automatic coordination across chats/computers. Ticketing does not synchronize existing Issues/plans, manage Projects or labels/assignees/milestones, perform Git finalization, or automatically invoke another skill.
+
 ## Step State Invariant
 
 | Constraint | Description |

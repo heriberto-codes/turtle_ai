@@ -13,7 +13,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `AGENTS.md` | Always-active repository maintenance rules and workflow guardrails. |
 | `architecture.md` | Current system blueprint, boundaries, flows, ownership, risks, and extension points. |
 | `repo_map.md` | This high-level navigation reference. |
-| `.agents/skills/` | The 26 repo-scoped Codex skill contracts that implement Turtle's workflow. |
+| `.agents/skills/` | The 27 repo-scoped Codex skill contracts that implement Turtle's workflow. |
 | `docs/guides/` | Public reader guides linked from the README, separate from installed system contracts. |
 | `docs/releases/` | Release notes, publication status, and upgrade guidance. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
@@ -25,8 +25,10 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
+| Prepare the v2.1.0 release and upgrade from v2.0.0 | `docs/releases/v2_1_0.md` |
 | Review the v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
+| Create/reuse one GitHub Issue for a selected backlog item | `.agents/skills/turtle-tickets/SKILL.md` and its `references/ticket_contract.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
 | Prepare PR text or optionally open a GitHub PR after push | `.agents/skills/turtle-engineer-pull-request/SKILL.md` |
@@ -52,6 +54,7 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 - `.agents/skills/turtle-ideate/SKILL.md`
 - `.agents/skills/turtle-clarify/SKILL.md` (artifact formats in `turtle-clarify/references/artifact_formats.md`)
 - `.agents/skills/turtle-backlog/SKILL.md`
+- `.agents/skills/turtle-tickets/SKILL.md` (optional; identity, matching, and recovery in `turtle-tickets/references/ticket_contract.md`)
 - `.agents/skills/turtle-analyze/SKILL.md`
 
 ### Optional Design
@@ -90,6 +93,8 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 
 Invoke ADD -> COMMIT -> PUSH -> optional PULL REQUEST separately after existing workflow gates. Each owns only its named operation; `turtle-engineer-commit` creates a commit by default and supports explicit message-only drafting. A bare `turtle-engineer-push` authorizes the current branch, including main/master, after the usual checks without another branch confirmation. Direct-push workflows remain supported. PR drafting belongs to `turtle-engineer-pull-request preview`; PR creation defaults to ready for review, supports an explicit draft after the same gates, and reuses an exact matching open PR unchanged. PUSH may recommend it after verified push/synchronization without invoking it. GitHub owns PR state; these skills never change plan/backlog completion markers. See the skill contracts for scope, targets, tooling requirements, and verified outcomes.
 
+Optional TICKETS is separate from Git finalization and may run for one existing backlog item before planning. It creates/reuses one GitHub Issue, preserves existing Issue content, and owns only that item's Feature/Ticket association metadata. Preview is read-only. BACKLOG preserves associations; PLAN uses reconciled identity and copies existing ticket links into new plans. Issue state stays in GitHub and never changes completion markers. See the ticket skill for requirements approval, duplicate confirmation, create-once recovery, and readback rules; Project placement remains manual.
+
 ## Public Workflow Guides
 
 | Path | Responsibility |
@@ -100,14 +105,16 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Release Notes
 
-`docs/releases/v2_0_0.md` records the v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.
+`docs/releases/v2_1_0.md` prepares the unreleased v2.1.0 minor release: optional GitHub ticketing, the 27-skill overview, compatibility, validation limits, and upgrade guidance from v2.0.0. It records a planned tag without claiming publication or a publication date.
+
+`docs/releases/v2_0_0.md` preserves the published v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.
 
 ## Shared System Documentation
 
 | Path | Responsibility |
 | --- | --- |
 | `docs/system/workflow.md` | End-to-end phase order, bootstrap rules, skill roles, and recommended downstream project structure. |
-| `docs/system/state.md` | Design-controller and plan-driven state sources, requirements approval metadata, detection rules, reconciliation, and external Git/PR ownership. |
+| `docs/system/state.md` | Design-controller and plan-driven state sources, requirements approval metadata, detection rules, reconciliation, and external Issue/Git/PR ownership. |
 | `docs/system/rules.md` | Cross-skill invariants for step state, debug routing, comprehension, and loop ordering. |
 | `docs/system/design-workflow.md` | Design workspace schema, artifact ownership, controlled values, approvals, and planning handoff. |
 
@@ -133,7 +140,7 @@ The following paths are workflow outputs created when a repository uses Turtle. 
 | `docs/briefs/<feature_slug>_brief.md` | CLARIFY-owned requirements summary and explicit approval metadata. |
 | `glossary.md` or established glossary | Confirmed project terminology, recorded incrementally. |
 | `docs/adr/NNNN_<decision_slug>.md` or established convention | Architectural decisions and accepted tradeoffs, separate from backlog tasks. |
-| `docs/backlog.md` | Prioritized feature backlog and completion state. |
+| `docs/backlog.md` | Prioritized backlog, optional TICKETS-owned Feature/Ticket associations, and separately controlled completion state. |
 | `docs/analysis/repo_analysis.md` | Optional persisted repository analysis. |
 | `docs/design/<feature_slug>/` | Audit, mockups, design specification, checkpoint, approval, and controller state. |
 | `docs/plans/<feature_slug>_plan.md` | Ordered implementation plan and checklist state. |

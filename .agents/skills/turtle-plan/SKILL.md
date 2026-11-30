@@ -41,7 +41,7 @@ If repository code conflicts with `architecture.md`, do not guess. Call out the 
 
 ## Inputs
 - selected_backlog_item (optional; if omitted, use auto-selection)
-- feature_slug (optional; reconcile with an associated brief, otherwise generate from selected backlog item when omitted)
+- feature_slug (optional; reconcile with an associated brief and saved Feature identity, otherwise generate from selected backlog item when omitted)
 - docs/backlog.md
 - architecture.md
 - repo_map.md
@@ -67,9 +67,10 @@ Feature identity and slug resolution (before design lookup or plan path selectio
 - Resolve the selected item's linked or explicitly supplied brief first, following the Requirements brief gate. If a matching brief exists without a link, resolve its association before proceeding. A title-derived slug may help discover artifacts but is not the final identity when a brief is associated.
 - When a brief is associated, use its recorded, valid snake_case `feature_slug` as the canonical slug for both `docs/design/<feature_slug>/` and `docs/plans/<feature_slug>_plan.md`, even when the preserved backlog title normalizes differently.
 - If an explicitly supplied slug (including one passed by the design controller) differs from the brief's slug, or the brief's metadata, filename, or known existing design/plan identity disagree, stop for reconciliation before selecting paths or writing a plan. Missing or invalid brief identity also stops this handoff; do not guess, silently rewrite the brief, rename artifacts, or fall back to a title-derived directory to skip approval evidence.
-- Only when no associated brief exists, preserve the existing explicit-slug behavior; if no explicit slug was supplied, derive it from the selected backlog item text using the normalization rules below.
+- Inspect any saved `Feature:` metadata beneath the selected item. Require a valid snake_case value and reconcile it with the associated brief, explicit slug, and known plan/design identities. Conflicts or multiple contradictory values stop planning; do not rewrite the backlog or regenerate identity from a renamed title.
+- When no associated brief exists, use a valid saved Feature identity when present, reconciling explicit input. Otherwise preserve the existing explicit-slug behavior; only when neither exists derive the slug from the selected backlog item text using the normalization rules below.
 
-Title normalization for the no-brief fallback:
+Title normalization for the fallback without a brief, saved Feature identity, or explicit slug:
 - Remove the leading markdown checkbox marker.
 - Remove markdown formatting, issue labels, priority markers, and trailing punctuation when practical.
 - Convert to lowercase snake_case.
@@ -92,6 +93,10 @@ Inspect metadata beneath the exact selected backlog item for its brief reference
 - Reconcile its canonical feature identity under the rule above before applying the design approval gate or choosing the plan path. The backlog title and brief link label do not override its recorded slug.
 - Use its approved scope, behavior, constraints, and acceptance criteria. Link the same brief in the plan's requirements grounding and retain relevant ADR links. Map acceptance criteria into the implementation approach and testing strategy without adding scope.
 - A material requirements change requires renewed brief approval before planning; do not revise the brief from this skill. Brief/design conflicts stop planning for reconciliation through the owning skills. Requirements approval cannot substitute for design approval or authorize implementation.
+
+## Existing ticket reference
+
+Inspect the selected item's `Ticket:` metadata. When creating a new plan, include its existing GitHub Issue link in the requirements/context grounding when present, alongside the brief and relevant ADRs. Preserve the association exactly; malformed or contradictory ticket metadata requires reconciliation, not an invented replacement. A copied link is context, not proof of live Issue status, requirements approval, or implementation completion. Planning does not require a ticket or remote Issue lookup, create/update Issues, or edit backlog metadata. Do not rewrite an existing plan solely to synchronize ticket links; `turtle-tickets` never edits existing plans.
 
 ## Design approval gate
 
@@ -142,7 +147,7 @@ Responsibilities
 
 ## Plan Sections
 1. Architecture grounding from `architecture.md` (concise)
-2. Approved requirements grounding from the linked brief and relevant ADRs, and approved design grounding from `approved-design.md`, when applicable
+2. Approved requirements grounding from the linked brief and relevant ADRs, existing backlog ticket link for a newly created plan when present, and approved design grounding from `approved-design.md`, when applicable
 3. Tech stack detected from `architecture.md` and confirmed against repo
 4. Files impacted (paths)
 5. Data / DB changes (if any)

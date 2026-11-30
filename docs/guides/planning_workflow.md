@@ -23,12 +23,40 @@ If the [Design Workflow](../system/design-workflow.md) has already created your 
 A **backlog** is the list of features you might build, stored in `docs/backlog.md`. A **plan** breaks one selected feature into small implementation steps. Turtle saves these and other **artifacts**—files produced by the workflow—inside your project.
 
 1. If the feature is not already in the backlog, use `$turtle-backlog` with IDEATE output, an approved CLARIFY brief, or an approved design. CLARIFY is optional, and an existing suitable backlog item can be used directly. For a clarified feature, BACKLOG creates or reuses the matching item and links its approved brief beneath the checkbox title, preserving existing status.
-2. Run `$turtle-plan` with the selected backlog item. If you omit a selection, it chooses the first unchecked backlog item.
-3. Review the resulting plan before starting implementation.
+2. Optionally run `$turtle-tickets` for that existing item to create or reuse a GitHub Issue before planning. See [Optional GitHub Issue](#optional-github-issue); a ticket is not required.
+3. Run `$turtle-plan` with the selected backlog item. If you omit a selection, it chooses the first unchecked backlog item.
+4. Review the resulting plan before starting implementation.
 
 If no unchecked backlog item exists, planning stops. Add an appropriate item through the backlog phase before requesting a new plan.
 
 For a brief-based handoff, planning reads that same approved brief and relevant ADRs, retains their links, and carries acceptance criteria into the approach and validation strategy. Draft or missing approval and blocking requirements questions stop the handoff. Material brief revisions require renewed approval. Requirements approval does not approve design or implementation; resolve conflicts with existing design work before planning. CLARIFY recommends a next skill and stops, so invoke each phase separately.
+
+### Optional GitHub Issue
+
+Use `$turtle-tickets` when you want to share one existing backlog item as a GitHub Issue. Select it explicitly, or use the item already unambiguously selected in the conversation. With missing or ambiguous selection, the skill asks; unlike PLAN, it never defaults to the first unchecked item. A sufficiently detailed standalone item needs neither a brief nor a plan. If a brief is associated, including a matching unlinked brief, it must exist and record explicit approved requirements with no blockers. Missing essential scope or acceptance criteria requires clarification.
+
+| Enter in Codex chat | Result |
+| --- | --- |
+| `$turtle-tickets` | Handle the conversation's uniquely selected existing item, or ask for selection. |
+| `$turtle-tickets add classroom membership` | Create or reuse one Issue for that existing item and save its verified association. |
+| `$turtle-tickets preview add classroom membership` | Inspect and show the destination, identity, proposed content or existing match, and intended association without remote mutations or repository artifact writes. |
+
+A normal invocation authorizes that one create/reuse and association when requirements and destination are clear; it does not need another approval for the same action. Platform permissions still apply. The skill resolves the repository from current-project Git configuration, verifies it through GitHub, and asks when the destination is unclear. It prefers sufficient connected GitHub tools, with authenticated CLI/API fallback; missing access or capabilities stops the action without installing tools or changing authentication. Ticketing can precede implementation and does not require PR finalization gates, a clean checkout, or a published branch.
+
+New Issues contain the grounded problem, scope, acceptance checklist, and available brief/plan references. Local-only artifacts are identified as local paths rather than presented as published links. TICKETS saves stable `Feature:` identity and verified `Ticket:` metadata beneath the selected backlog item, for example:
+
+```markdown
+- [ ] add classroom membership
+  - Brief: [Approved requirements](briefs/classroom_membership_brief.md)
+  - Feature: classroom_membership
+  - Ticket: [#42](https://github.com/owner/repo/issues/42)
+```
+
+The example's repository and Issue number are placeholders; use the verified actual URL. Brief metadata is optional only when no associated brief exists. TICKETS preserves the original checkbox, title, status, brief link, and unrelated metadata. BACKLOG preserves the association when reusing the item. When PLAN creates a new plan, it includes an existing ticket link alongside requirements references. Neither skill requires a ticket, and TICKETS never edits existing plans or synchronizes their links. Ticket links and Issue closure do not approve requirements/design/implementation or complete Turtle checkboxes.
+
+Duplicate checks verify saved links and exact feature markers across open and closed Issues, independently of titles or board placement. Similar titles alone require your confirmation. Multiple matches, conflicting identities, inaccessible links, or incomplete discovery stop creation for reconciliation. Moving an Issue to a GitHub Project manually does not make it new work. Existing Issues remain unchanged, including closed status; Project placement, labels, assignees, and milestones are manual. There is no background synchronization.
+
+Use one active run per feature across chats and computers. A fresh pre-create recheck reduces races but provides no distributed lock or exactly-once guarantee. If creation may have succeeded without confirmation, reconcile through read-only evidence before any later creation attempt; never automatically retry creation, including through another tool. If an Issue is verified but saving its backlog link fails, preserve the Issue and use its reported URL to recover by reuse. Full success requires both GitHub Issue readback and saved local association readback; otherwise the result reports partial success or uncertainty. Each invocation reports and stops. See the [ticket skill](../../.agents/skills/turtle-tickets/SKILL.md) and [identity/recovery contract](../../.agents/skills/turtle-tickets/references/ticket_contract.md) for the full procedure.
 
 ### Plan Files
 
@@ -36,7 +64,7 @@ A **feature slug** is a short identifier used in filenames: `contact_form` uses 
 
 The plan is saved as `docs/plans/<feature_slug>_plan.md`. For example, a feature using `contact_form` has the path `docs/plans/contact_form_plan.md`.
 
-When a requirements brief is associated, its recorded `feature_slug` supplies the shared identity for design and plan paths. For example, a backlog item titled `add classroom membership` linked to a brief with `feature_slug: classroom_membership` uses `classroom_membership_plan.md` and checks `docs/design/classroom_membership/`. A conflicting explicit slug or existing artifact identity stops planning for reconciliation. Without a brief, planning retains its explicit-slug or title-derived fallback.
+When a requirements brief is associated, its recorded `feature_slug` supplies the shared identity for design and plan paths. For example, a backlog item titled `add classroom membership` linked to a brief with `feature_slug: classroom_membership` uses `classroom_membership_plan.md` and checks `docs/design/classroom_membership/`. Reconcile it with saved `Feature:` metadata, supplied slugs, and known artifact identities before choosing paths; conflicting or invalid identity stops planning. Without a brief, use a valid saved Feature identity when present and reconcile explicit input. Otherwise use an explicit slug, deriving one from the title only when neither exists. Renaming a title does not regenerate saved identity. Malformed or contradictory Ticket metadata also requires reconciliation rather than an invented replacement.
 
 ### Existing Design Work
 

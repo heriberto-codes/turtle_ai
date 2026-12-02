@@ -36,15 +36,29 @@ Rules:
 - Always complete the full loop before updating plan state.
 - Do not skip any required stage in the loop; DEBUG is conditional recovery.
 
+## Requirement-grounded TEST
+
+- Expected results come from the active plan and available approved requirements. Discover associated briefs from plan/backlog references and retain explicit approval safeguards. No associated brief is required when a clear active plan is sufficient; a missing, inaccessible, or unapproved associated brief must be surfaced as a blocker.
+- Implementation and existing tests show setup, execution paths, and existing coverage; observed output alone does not justify an intended result.
+- TEST mode A is read-only and maps relevant behaviors to requirement sources, selected normal/boundary/invalid/failure cases, expected results, and mistakes caught in a compact table. Reuse existing coverage, retain exact test paths and update/add decisions, and explain significant omissions. Select minimal cases by risk, without exhaustive categories or required mutation tooling.
+- A clear requirement/code mismatch permits the agreed test in mode B and requires honest failure reporting and implementation recovery. Preserve the correct expected result.
+- Unspecified or conflicting expectations require clarification/reconciliation before affected tests. Do not automatically prioritize plan or brief or rewrite either in TEST/DEBUG. Continue unaffected work, but block TEST completion until every relevant issue is resolved. Refresh mode A when resolution changes coverage before mode B implements it.
+- Never weaken expectations, remove assertions, or skip relevant cases solely to pass. Test corrections require requirement-based justification.
+- TEST owns tests only; stop before feature logic changes, including changes for testability, and follow the implementation repair route.
+- Implemented tests are not passing validation. Report actual checks, results, execution limitations, failures, and unresolved blockers; distinguish walkthroughs from executed checks and never claim an unrun check passed. Existing sufficient coverage needs no mode B, but still requires applicable validation evidence.
+- PLAN STEP UPDATE rejects failing validation, required unrun checks, and unresolved TEST expectations/conflicts or associated-brief blockers even when every executed test passes. Keep the step unchecked; add no controller, coverage registry, or persisted TEST status schema.
+
 ## Debug Routing
 
 When something fails, identify what is actually wrong before changing anything.
 
 | Problem | Fix |
 | --- | --- |
-| The code is incorrect | Fix the code through the implementation path. |
+| The code contradicts clear requirements | Preserve requirement-correct tests and fix code through the implementation path. |
 | The implementation does not match the plan | Adjust the code to match the plan. |
-| The test is incorrect | Fix the test through the test path. |
+| The test is incorrect under intended requirements | Fix the test through TEST with requirement-based justification. |
+| Requirements are unspecified, conflicting, or unavailable/unapproved | Request clarification/reconciliation; block affected fixes and completion while unaffected TEST work may continue. |
+| The cause is unclear or mixed | Continue diagnosis; stop before a guessed code/test fix. |
 
 Rules:
 

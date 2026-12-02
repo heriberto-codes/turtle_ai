@@ -105,6 +105,8 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Release Notes
 
+`docs/releases/v2_2_0.md` prepares the unreleased v2.2.0 minor release: requirement-based TEST coverage, recovery and completion safeguards, compatibility, validation limits, and upgrade guidance from v2.1.0. Tag and GitHub Release publication remain separate actions.
+
 `docs/releases/v2_1_0.md` records the published v2.1.0 minor release: optional GitHub ticketing, the 27-skill overview, compatibility, validation limits, and upgrade guidance from v2.0.0. It includes the release tag and publication date.
 
 `docs/releases/v2_0_0.md` preserves the published v2.0.0 release date, changes since v1.1.0, compatibility breaks, and migration steps. Git tags and GitHub Releases are separate publication artifacts.

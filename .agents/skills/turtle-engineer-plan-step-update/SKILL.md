@@ -16,7 +16,7 @@ Use ONLY after the current plan step has successfully passed:
 - EXECUTE
 - VERIFY (PASS)
 - ENGINEER CHECKPOINT (PASS)
-- TEST (completed)
+- TEST (coverage satisfied, applicable validation passed, no unresolved blockers)
 - DEBUG (if needed)
 
 This step marks the plan step as complete before moving to the next one.
@@ -29,15 +29,17 @@ Do NOT run this step unless ALL of the following have completed successfully:
 - EXECUTE
 - VERIFY returned PASS
 - ENGINEER CHECKPOINT returned PASS
-- TEST completed
+- TEST completed with passing applicable validation and no unresolved expectations, requirement conflicts, or associated-brief blockers
 - DEBUG completed (if required)
 
-If ANY of these are incomplete or failed:
+If ANY of these are incomplete, failed, or blocked (including required checks that could not run):
 
 - STOP immediately
 - Do NOT update the plan
 - Return control to the appropriate step:
   → EXECUTE / VERIFY / ENGINEER CHECKPOINT / TEST / DEBUG
+
+Implemented tests or a passing subset alone do not establish TEST completion. Missing/conflicting expectations or associated-brief approval/access blockers require clarification/reconciliation through the owning skills, even if every executed test passes. Do not infer intended results or rewrite requirements to clear this gate. No additional controller or persisted TEST status is required; use the existing loop evidence.
 
 ---
 
@@ -89,10 +91,12 @@ Mark the current plan step as complete.
      - VERIFY has no unresolved issues
      - ENGINEER CHECKPOINT returned PASS
      - TEST has no failing results
+     - relevant coverage is satisfied and applicable validation has actually passed; no required check is unrun
+     - TEST has no unresolved expectations, requirement conflicts, or associated-brief approval/access blockers
    - If any condition fails:
      → STOP
      → Do NOT mark complete
-     → Return to EXECUTE or DEBUG
+     → Return to the appropriate failed gate or DEBUG for diagnosis; request requirements clarification/reconciliation when expectations are blocked
 
 4. Step mismatch protection:
    - If completed work does NOT match the FIRST unchecked step:

@@ -81,7 +81,7 @@ A **plan step** is one small checkbox item in the feature's plan. The first unch
 | 1 | `$turtle-engineer-execute` | Implements only the active step. |
 | 2 | `$turtle-engineer-verify` | Reviews correctness, scope, and alignment with the plan; requires PASS. |
 | 3 | `$turtle-engineer-checkpoint` | Checks your understanding through a short conversation; requires PASS. |
-| 4 | `$turtle-engineer-test` | Reviews needed coverage, then implements identified tests in a follow-up invocation when needed. Run the relevant project checks and inspect their results. |
+| 4 | `$turtle-engineer-test` | Reviews requirement-based coverage, then implements identified tests in a follow-up invocation when needed. Requires passing applicable validation and no unresolved blockers. |
 | 5 | `$turtle-engineer-plan-step-update` | Checks completion evidence, then marks only that step `[x]` and identifies the next one. |
 
 ```text
@@ -90,13 +90,31 @@ EXECUTE -> VERIFY -> ENGINEER CHECKPOINT -> TEST -> PLAN STEP UPDATE
 
 For example, enter `$turtle-engineer-execute feature_slug: contact_form` to identify the feature. Keep using that slug for its later phases, especially when more than one feature has a plan.
 
-`$turtle-engineer-test` starts with **Mode A**, a review of the tests needed for this step. If it identifies tests to add or update, invoke it again with that review output and request **Mode B** to implement those tests. If no changes are needed, Mode B is unnecessary; record the applicable validation results before updating the step.
+`$turtle-engineer-test` starts with **Mode A**, a read-only review of the tests needed for this step. If it identifies tests to add or update, invoke it again with that review output and request **Mode B** to implement only those tests. Mode B requires actionable Mode A output. If existing coverage is sufficient, reuse it; Mode B is unnecessary. Each invocation reports and stops without automatically invoking the next skill.
 
 The checkbox stays unchecked throughout implementation and validation. Only `$turtle-engineer-plan-step-update` marks it complete after the required gates pass. Repeat the loop for the next unchecked step until the plan has none left.
 
 Implementation stops if the active step requires work outside its scope or conflicts with `architecture.md`. Update the plan to resolve the issue before continuing; do not silently expand the work.
 
 The engineer checkpoint asks at most three questions, one at a time, about the actual change. A material gap allows one guided retry, then one multiple-choice recovery. An unresolved recovery stops the checkpoint; TEST begins only after a PASS. See the [Engineer Checkpoint skill](../../.agents/skills/turtle-engineer-checkpoint/SKILL.md) for the full interaction rules.
+
+### Review Coverage Against Requirements
+
+TEST establishes expected results from the active plan and available approved requirements, following associated brief references in the plan or backlog. With no associated brief, a clear plan is sufficient. A missing, inaccessible, draft, or ambiguously approved associated brief is a blocker; it cannot be silently bypassed. Implementation and existing tests help identify setup, execution paths, and coverage, but their output alone does not establish the correct expectation. Existing tests can repeat an implementation mistake.
+
+Mode A returns a compact coverage table linking each relevant behavior to its source, selected cases, expected results, mistakes caught, and existing coverage or exact test paths to update/add. For example, this synthetic row assumes an approved requirement allowing ages 18 and older; the paths illustrate artifacts in an adopting project:
+
+| Relevant behavior | Requirement source | Selected cases | Expected results | Mistakes caught | Existing coverage / update / add / blocked |
+| --- | --- | --- | --- | --- | --- |
+| Minimum age | `docs/briefs/age_eligibility_brief.md`, acceptance criterion: ages 18 and older | Boundary: age 18 | Accepted | Code incorrectly requires age >18 | Add in `tests/test_age_eligibility.py` |
+
+Select normal cases and relevant boundaries, invalid inputs, and failure states according to the active step's risks. Explain significant omissions and deferred cases; exhaustive categories and new testing tools are not required. See the [TEST skill](../../.agents/skills/turtle-engineer-test/SKILL.md) for the full output format.
+
+If code rejects age 18, Mode A still selects the accepting test and Mode B implements it. Preserve that expectation, report the actual validation result, and route a failure through [failure recovery](#when-something-fails). TEST stops before changing feature logic, including changes needed for testability. Do not weaken expectations, remove assertions, or skip relevant cases solely to obtain a pass. An incorrect test may be corrected when intended requirements justify the correction; observed output alone is insufficient.
+
+If whitespace-only username behavior is unspecified, request clarification before writing that case's expectation. If the plan requires an 8-character password minimum while its approved brief requires 12, cite both and request reconciliation without choosing either threshold. Unaffected cases with clear expectations may proceed, but TEST completion remains blocked. Requirements and plan revisions belong to their owning skills; TEST does not rewrite those artifacts. If resolution changes coverage, refresh Mode A before Mode B implements the affected cases.
+
+Run applicable existing checks and report actual commands/checks, outcomes, failures, execution limitations, and unresolved expectations. Label manual walkthroughs separately from executed automated checks. Reviewed coverage or implemented tests alone do not complete TEST. Failed results, required checks that could not run, unresolved expectations/conflicts, and associated-brief blockers prevent TEST completion and PLAN STEP UPDATE even when every executed test passes.
 
 ## When Something Fails
 
@@ -105,7 +123,9 @@ Stop advancing the step. If the cause is unclear, use `$turtle-engineer-debug` i
 | Finding | Next action |
 | --- | --- |
 | Incorrect code or a mismatch with the plan | Apply the scoped fix through the recommended EXECUTE debug/verify-fix mode. |
-| Incorrect or missing tests | Return to TEST review and the identified test implementation work. |
+| Incorrect or missing tests | Return to TEST review and the identified test implementation work. Justify corrections from requirements and preserve correct failing expectations. |
+| Missing/conflicting expectations or associated-brief approval/access blockers | Request clarification/reconciliation through the requirements or plan owner. Continue only unaffected TEST work; refresh Mode A if resolution changes coverage before Mode B. Keep completion blocked. |
+| Cause remains unclear or mixed | Continue diagnosis and report missing evidence before applying a fix. |
 | A misunderstanding at the checkpoint | Work through the checkpoint's explanation and recovery questions; investigate code if the misunderstanding exposes an implementation problem. |
 
 DEBUG is conditional recovery, not a required stop after every successful test. Code fixes return through VERIFY, ENGINEER CHECKPOINT, and TEST; test fixes require fresh applicable validation results. Resolve failed gates and retain explicit checkpoint PASS evidence before running PLAN STEP UPDATE. Never jump directly from a debug diagnosis or fix to marking the step complete.

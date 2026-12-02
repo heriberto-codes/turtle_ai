@@ -14,6 +14,8 @@
 
 Turtle AI v2.1.0 includes 27 skills, including optional `turtle-tickets`. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.1.0) for a reproducible installation.
 
+**Upcoming:** v2.2.0 is unreleased. It strengthens requirement-based test coverage and completion safeguards; see the [proposed release notes](docs/releases/v2_2_0.md).
+
 > Build with AI without losing understanding.
 
 Turtle AI is a collection of Codex **skills**—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's **repository** (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.
@@ -99,6 +101,8 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+The [proposed v2.2.0 upgrade guidance](docs/releases/v2_2_0.md#upgrade-from-v210) covers the updated TEST, DEBUG, and PLAN STEP UPDATE contracts. Continue using v2.1.0 for a released installation until v2.2.0 is published.
 
 From v2.0.0, v2.1.0 adds optional GitHub ticketing without renaming skills or changing existing plan/design state formats. Compare and update all 27 skill folders and the four shared system documents from one source revision, preserving local customizations. Read the [v2.1.0 upgrade guidance](docs/releases/v2_1_0.md#upgrade-from-v200); ticketing is optional, and existing work needs no ticket backfill.
 
@@ -259,6 +263,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.2.0 Proposed Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
 - [v2.1.0 Release Notes and Upgrade Guide](docs/releases/v2_1_0.md)
 - [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)
 

@@ -117,7 +117,7 @@ EXECUTE -> VERIFY -> ENGINEER CHECKPOINT -> TEST -> PLAN STEP UPDATE
 | 1 | `$turtle-engineer-execute` | Build | Implement only the first unchecked plan step. |
 | 2 | `$turtle-engineer-verify` | Quality | Review correctness, scope, and plan alignment. |
 | 3 | `$turtle-engineer-checkpoint` | Comprehension | Confirm the engineer can explain the change. |
-| 4 | `$turtle-engineer-test` | Validation | Review required tests, then implement the smallest correct test set. |
+| 4 | `$turtle-engineer-test` | Validation | Review requirement-grounded coverage, implement needed tests, and report actual validation and blockers. |
 | As needed | `$turtle-engineer-debug` | Recovery | Diagnose failures, then apply the minimal correct fix when needed. |
 | 5 | `$turtle-engineer-plan-step-update` | State Control | Mark the step complete only after all checks pass. |
 
@@ -131,8 +131,9 @@ DEBUG is a recovery path only when needed. Failed reviews, checkpoints, or tests
 
 ### Mode A: Review
 
-- Identify the smallest correct set of tests required for the active plan step.
-- Determine whether existing tests already cover the behavior.
+- Establish expected results from the active plan and available approved requirements. Discover associated briefs from plan/backlog references and confirm explicit approval; a clear active plan suffices when no brief is associated. Surface inaccessible, missing, or unapproved associated briefs rather than bypassing them.
+- Return a compact coverage table: relevant behavior, requirement source, selected cases, expected results, mistakes caught, and existing coverage/update/add/blocker with exact test paths where known. Include relevant boundaries, invalid inputs, and failure states; explain significant omissions without exhaustive categories or required mutation tooling.
+- Reuse sufficient existing coverage and identify only necessary updates/additions. Implementation and existing tests inform setup and execution paths; their output alone does not establish intended results.
 - Do not write or modify tests in this mode.
 
 ### Mode B: Implement
@@ -140,8 +141,15 @@ DEBUG is a recovery path only when needed. Failed reviews, checkpoints, or tests
 - Write or update only the tests identified in review mode.
 - Keep test scope limited to the active plan step.
 - Follow existing test patterns and conventions.
+- Implement agreed requirement-based tests even when code clearly contradicts the requirement. Report the observed failure and route code repair through existing recovery; preserve the correct expected result.
+- Do not modify feature logic, including for testability. Stop before any needed feature change and follow the implementation repair route.
+- Justify test corrections from requirements; never weaken expectations, remove assertions, or skip relevant cases solely to obtain a pass.
 
 Mode A runs before Mode B. If Mode A identifies tests to add or update, run `$turtle-engineer-test` again and it will continue in the correct mode.
+
+If a relevant expectation is unspecified or requirements conflict, report the missing expectation or both conflicting sources and request clarification/reconciliation before affected tests. Do not choose plan over brief or brief over plan automatically, or rewrite requirements during TEST. Unaffected cases may proceed; TEST completion remains blocked. Refresh mode A before mode B when resolution changes coverage.
+
+Mode A stays read-only; mode B requires actionable mode A output. Existing sufficient coverage needs no mode B. Neither completing a coverage review nor implementing tests alone establishes passing validation. Run applicable existing checks and report actual commands/checks, outcomes, execution limitations, failures, and unresolved expectations. Separate walkthrough evidence from executed automated checks; never claim an unrun check passed. Required unrun checks and unresolved expectation/brief blockers prohibit TEST completion and PLAN STEP UPDATE even if all executed tests pass. The first unchecked step remains active, without a new controller or persisted TEST status schema.
 
 ## Debug Modes
 
@@ -151,6 +159,8 @@ Mode A runs before Mode B. If Mode A identifies tests to add or update, run `$tu
 
 - Identify the root cause of the failure.
 - Determine whether the issue is in code, plan alignment, or tests.
+- Distinguish a clear requirement/code mismatch from an unspecified expectation or conflicting sources. Preserve requirement-correct tests; do not infer the intended result from observed output.
+- For unresolved requirements, request clarification/reconciliation through their owners and withhold affected fixes and TEST completion. For unclear/mixed causes, continue diagnosis and stop before a guessed fix; do not default to EXECUTE.
 - Do not apply fixes in this mode.
 
 ### Mode B: Apply Fix
@@ -158,6 +168,7 @@ Mode A runs before Mode B. If Mode A identifies tests to add or update, run `$tu
 - Apply only the minimal fix identified in diagnose mode.
 - Fix the correct layer: code, plan alignment, or tests.
 - Do not introduce unrelated scope.
+- Apply only a diagnosed fix with clear expectations through the selected EXECUTE or TEST route. Code repairs repeat VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs require fresh applicable validation. Unresolved requirements remain blocking, and checkpoint PASS evidence is still required.
 
 Use `$turtle-engineer-debug` when a workflow or runtime/manual validation failure needs diagnosis. Follow its selected repair route; diagnosis or a fix alone is not evidence that the step is complete.
 

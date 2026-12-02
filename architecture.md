@@ -110,7 +110,7 @@ For a typical skill invocation:
 
 1. Codex loads `AGENTS.md` and selects the smallest applicable skill.
 2. The skill reads `architecture.md`, `repo_map.md`, its required system contracts, and the current workflow artifacts.
-3. Repository files remain the source of truth when documentation and tracked behavior conflict.
+3. Repository files remain the source of truth for existing implementation when documentation and tracked behavior conflict. TEST expectations instead derive from the active plan and available approved requirements; observed code or test output alone does not define intended results.
 4. The skill derives state rather than asking for information already recorded in an owned artifact.
 5. The skill performs only its declared responsibility and modifies only artifacts it owns.
 6. The skill returns a bounded result, stop condition, or next valid route.
@@ -149,6 +149,14 @@ GitHub owns Issue state; associations add no controller or registry. Normal invo
 - The active step remains unchecked through execute, verify, engineer checkpoint, test, and any debug cycle.
 - No unchecked items means implementation is complete and may proceed to hardening and finalization.
 
+TEST mode A reviews requirement-grounded coverage in a compact table mapping relevant behaviors to sources, selected cases, expected results, and mistakes caught, retaining exact test paths and update/add decisions and explaining significant omissions. Case selection is minimal and risk-based, including relevant boundaries, invalid inputs, and failure states. Mode A remains read-only; mode B implements only its actionable scope, reusing existing coverage when sufficient.
+
+Associated briefs are discovered from existing plan/backlog references and retain explicit approval safeguards. A clear plan suffices when no brief is associated. Missing/inaccessible/unapproved associated briefs, unspecified expectations, and conflicting requirements block affected tests and TEST completion while unaffected cases may proceed. Request clarification/reconciliation through the owning skills without automatically prioritizing plan or brief or rewriting requirements in TEST/DEBUG; refresh mode A if resolution changes coverage before mode B.
+
+A clear requirement/code mismatch permits a requirement-based test and reported failure. Preserve correct expectations; test corrections need requirement-based justification, never just observed output or a desired pass. TEST cannot change feature logic, including for testability. DEBUG distinguishes code/test issues from unresolved requirements and stops unclear/mixed fixes pending evidence. Code repairs follow EXECUTE, VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs require fresh applicable validation and retain checkpoint PASS requirements.
+
+Implemented tests do not establish passing validation. Report actual checks, outcomes, failures, execution limitations, and unresolved expectations, distinguishing walkthrough evidence from executed checks. PLAN STEP UPDATE rejects failing validation, required unrun checks, and unresolved TEST expectations/conflicts or associated-brief blockers even if all executed tests pass. These rules add no phase, controller, coverage registry, or persisted TEST status schema; existing loop order and checkbox ownership remain unchanged.
+
 ### Git and PR finalization
 
 Git remains the source of truth for staging, commits, and remote branch refs; no Turtle state file is added. `turtle-engineer-add` owns scoped index updates, `turtle-engineer-commit` owns one ordinary commit from the reviewed index, and `turtle-engineer-push` owns publishing existing commits to one resolved branch. They cannot change plan/backlog completion state or bypass unfinished gates.
@@ -181,7 +189,7 @@ Each invocation authorizes only its named action when scope is clear. A bare `tu
 - **One bounded responsibility:** each skill owns a narrow phase and must not bypass another skill's gate.
 - **Explicit state:** durable Markdown artifacts carry design and implementation state between invocations.
 - **Single-writer transitions:** controller and plan state have named owners to prevent conflicting updates.
-- **Repository grounding:** tracked behavior overrides stale or incomplete documentation.
+- **Repository grounding:** tracked behavior establishes existing implementation; active plans and approved requirements establish intended test results. Unresolved requirements conflicts require reconciliation.
 - **Minimal change:** skills preserve existing patterns, avoid scope expansion, and stop on unresolved conflicts.
 - **Human approval:** design choices, comprehension, destructive operations, and ambiguous conflicts are not inferred.
 

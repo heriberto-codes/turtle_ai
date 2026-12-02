@@ -10,11 +10,9 @@
 
 # Turtle AI
 
-**Version:** v2.1.0 — [Release notes and upgrade guide](docs/releases/v2_1_0.md)
+**Version:** v2.2.0 — [Release notes and upgrade guide](docs/releases/v2_2_0.md)
 
-Turtle AI v2.1.0 includes 27 skills, including optional `turtle-tickets`. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.1.0) for a reproducible installation.
-
-**Upcoming:** v2.2.0 is unreleased. It strengthens requirement-based test coverage and completion safeguards; see the [proposed release notes](docs/releases/v2_2_0.md).
+Turtle AI v2.2.0 includes 27 skills and strengthens requirement-based test coverage and completion safeguards. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0) for a reproducible installation.
 
 > Build with AI without losing understanding.
 
@@ -53,7 +51,7 @@ https://github.com/heriberto-codes/turtle_ai
 Confirm the destination project path before writing files.
 If the destination is ambiguous, ask me to identify it.
 
-Download or clone the v2.1.0 tag into a temporary
+Download or clone the v2.2.0 tag into a temporary
 location outside my project. Use one source revision throughout
 and report its commit ID.
 
@@ -86,10 +84,10 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 
 ### Option B: Install Manually
 
-1. Get the [v2.1.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.1.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.1.0). Or run this in a terminal from a folder where you keep source repositories:
+1. Get the [v2.2.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.2.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0). Or run this in a terminal from a folder where you keep source repositories:
 
    ```bash
-   git clone --branch v2.1.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
+   git clone --branch v2.2.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
@@ -102,7 +100,7 @@ If a destination skill folder or system document already has the same name, comp
 
 ### Upgrade an Existing Installation
 
-The [proposed v2.2.0 upgrade guidance](docs/releases/v2_2_0.md#upgrade-from-v210) covers the updated TEST, DEBUG, and PLAN STEP UPDATE contracts. Continue using v2.1.0 for a released installation until v2.2.0 is published.
+From v2.1.0, v2.2.0 strengthens TEST coverage, recovery, and completion rules. Compare and update the 27 skill folders and all four shared system documents from the same tagged revision, preserving local customizations. Read the [v2.2.0 upgrade guidance](docs/releases/v2_2_0.md#upgrade-from-v210), especially the stricter requirement blockers and test-only scope. No skill rename, plan/design format conversion, or new brief is required when none is associated.
 
 From v2.0.0, v2.1.0 adds optional GitHub ticketing without renaming skills or changing existing plan/design state formats. Compare and update all 27 skill folders and the four shared system documents from one source revision, preserving local customizations. Read the [v2.1.0 upgrade guidance](docs/releases/v2_1_0.md#upgrade-from-v200); ticketing is optional, and existing work needs no ticket backfill.
 
@@ -263,7 +261,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
-- [v2.2.0 Proposed Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
+- [v2.2.0 Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
 - [v2.1.0 Release Notes and Upgrade Guide](docs/releases/v2_1_0.md)
 - [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)
 

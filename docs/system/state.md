@@ -83,8 +83,10 @@ E -- PASS --> F[TEST]
 E -- FAIL --> J[STOP and revisit understanding or implementation]
 J -- Technical issue --> H
 J -- Retry checkpoint --> E
-F --> G{Validation passes?}
+F --> G{Validation passes without blockers?}
 G -- No --> H
+G -- Unresolved expectations --> L[Clarify or reconcile through requirements/plan owner]
+L -- Resolved, refresh coverage if changed --> F
 H -- Code or plan-alignment fix --> C
 H -- Test fix --> F
 G -- Yes --> K{All required gates passed?}
@@ -94,6 +96,12 @@ I --> A
 ```
 
 DEBUG is conditional diagnosis, not an unconditional phase. Follow the diagnosed repair route and resolve all failed gates before updating the plan. Code fixes repeat VERIFY, ENGINEER CHECKPOINT, and TEST. Test fixes require fresh applicable test results; they do not remove the requirement for explicit checkpoint PASS evidence.
+
+TEST expectations derive from the active plan and available approved requirements, not solely from observed implementation or existing test output. Associated briefs retain explicit approval safeguards; no brief is required when none is associated and the active plan is clear. Missing/inaccessible/unapproved associated briefs, unspecified expectations, and conflicting requirements block TEST completion. Report the specific blocker and request clarification/reconciliation without automatically choosing a source or rewriting requirements. Unaffected cases may proceed; refresh TEST mode A if resolution changes coverage before implementing affected cases in mode B.
+
+TEST mode A provides a read-only, compact coverage table with sources, relevant selected cases, expected results, mistakes caught, exact test paths and update/add decisions, and significant omissions. Mode B implements only its actionable scope. A clear code mismatch permits the requirement-based test and failure reporting; preserve correct expectations and route code repairs through existing gates. Test corrections require requirement-based justification; TEST never changes feature logic, including for testability.
+
+Test implementation and passing validation are distinct. Report actual checks/results and execution limitations, separating walkthroughs from executed automated checks. PLAN STEP UPDATE requires satisfied coverage and passing applicable validation with no required unrun checks, failing results, unresolved expectations/conflicts, or associated-brief blockers; a passing subset does not suffice. Unclear/mixed diagnosis must not default to a guessed code fix. These are gate evidence in the existing loop, not a new controller, coverage registry, or persisted TEST status schema. Only PLAN STEP UPDATE changes the first unchecked step to checked after all gates pass.
 
 ## Current Step Detector Pattern
 

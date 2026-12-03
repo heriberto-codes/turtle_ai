@@ -14,7 +14,7 @@
 
 Turtle AI v2.2.0 includes 27 skills and strengthens requirement-based test coverage and completion safeguards. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0) for a reproducible installation.
 
-The working source described here contains **28 skills**, including the unreleased `turtle-ci-cd` Discovery skill. The v2.2.0 installation below contains 27 and does not include CI/CD setup assessment. This source addition does not change the published version.
+The working source described here contains **28 skills**, including the unreleased `turtle-ci-cd` Discovery skill. The v2.2.0 installation below contains 27 and does not include CI/CD setup assessment. This source addition does not change the published version. See the [proposed v2.3.0 release notes and upgrade guide](docs/releases/v2_3_0.md) for the planned release scope.
 
 > Build with AI without losing understanding.
 
@@ -272,6 +272,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.3.0 Proposed Release Notes and Upgrade Guide (Unreleased)](docs/releases/v2_3_0.md)
 - [v2.2.0 Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
 - [v2.1.0 Release Notes and Upgrade Guide](docs/releases/v2_1_0.md)
 - [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)

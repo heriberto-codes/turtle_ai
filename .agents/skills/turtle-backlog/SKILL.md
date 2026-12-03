@@ -9,7 +9,7 @@ description: Use this when converting IDEATE output, an approved Turtle requirem
 - repo_map.md
 
 ## When to use
-Use after IDEATE to convert ideas into a persistent backlog, after CLARIFY or design approval to persist the approved feature, or when updating the backlog with new items.
+Use after IDEATE to convert ideas into a persistent backlog, after CLARIFY, CI/CD setup, or design approval to persist the approved feature, or when updating the backlog with new items.
 
 ## Inputs required
 - IDEATE output, an approved `docs/briefs/<feature_slug>_brief.md`, or `docs/design/<feature_slug>/approved-design.md`
@@ -21,7 +21,9 @@ Also read `docs/system/design-workflow.md` when an approved design is the featur
 
 ## Requirements brief handoff
 
-Inspect supplied briefs, brief links on the matching item, and an existing `docs/briefs/<feature_slug>_brief.md` when the feature identity is known. Resolve an ambiguous association before writing. Read the requirements handoff section of `docs/system/workflow.md` when a brief is associated. Require explicit requirements approval, status `approved`, and no blocking requirements questions. A missing, draft, or ambiguously approved brief stops this handoff; route back to `$turtle-clarify` instead of inferring requirements or falling back to ideation to bypass it.
+Inspect supplied briefs, brief links on the matching item, and an existing `docs/briefs/<feature_slug>_brief.md` when the feature identity is known. Resolve an ambiguous association before writing. Read the requirements handoff section of `docs/system/workflow.md` when a brief is associated. Validate optional `requirements_owner`: absent means legacy `turtle-clarify`; supported explicit owners are `turtle-clarify` and `turtle-ci-cd`. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation; do not infer it from subject matter or rewrite metadata.
+
+Require explicit approval of the consolidated requirements, status `approved`, and no blocking questions or unverified critical assumptions. A missing, draft, incomplete, or ambiguously approved brief stops this handoff. Route incomplete requirements or material revisions to the resolved owner (`$turtle-clarify` or `$turtle-ci-cd`); if the brief/owner is unavailable, report that blocker and resolve it before routing. Do not infer requirements or fall back to ideation/design to bypass an associated brief. A material revision needs renewed approval by its owner before handoff; BACKLOG never edits the brief.
 
 Use the brief's approved goal and scope. Compare the feature slug, meaning, and existing item wording before appending; reuse an equivalent item with its exact checkbox text and status. Beneath the item, add or preserve a relative Markdown brief link, for example `  - Brief: [Approved requirements](briefs/classroom_membership_brief.md)`. Keep the checkbox title concise and preserve other metadata. If an existing link points to a different brief, resolve the feature identity before replacing it.
 

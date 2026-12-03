@@ -14,22 +14,55 @@ If you need to understand existing code first, use `$turtle-analyze`. If you nee
 
 If you have one idea but its requirements are unclear, use `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It inspects relevant code, asks one question at a time, and saves a draft at `docs/briefs/<feature_slug>_brief.md`. Explicitly approve the consolidated requirements before handing the brief to backlog or planning. Confirmed project terms go into the existing glossary (default `glossary.md`); significant architectural tradeoffs go into decision records under `docs/adr/`. An ADR explains why a choice was made; it is not a backlog task.
 
+For CI/CD setup requirements, use the working-source `$turtle-ci-cd` as described below. It belongs in Discovery before backlog and planning.
+
 If you are starting work without design exploration, begin with [Choose a Backlog Item and Create a Plan](#choose-a-backlog-item-and-create-a-plan).
 
 If the [Design Workflow](../system/design-workflow.md) has already created your plan, do not repeat backlog creation or planning. Review that plan, then continue to [Build One Plan Step at a Time](#build-one-plan-step-at-a-time). You can use the same entry point for any existing plan; if implementation has already started, first [resume from its recorded state](#resume-existing-work).
+
+## CI/CD Setup Requirements (Working Source)
+
+The working source contains 28 skills, including `turtle-ci-cd`; the [published v2.2.0 installation](../../README.md#install-turtle-in-your-project) contains 27 and omits this skill. This section describes the newer skill and coordinated shared contracts, not a capability installed by that tag. Do not add the skill alone to older contracts.
+
+After foundation setup, select one repository-wide setup or one application/service. The skill inspects relevant source, documented commands, existing CI, hosting, and releases before asking focused questions one at a time. When several targets are plausible, it asks you to select one before writing target-specific requirements.
+
+| Enter in Codex chat | Result |
+| --- | --- |
+| `$turtle-ci-cd assess CI/CD setup for this repository` | Assess one setup and start or reuse its requirements brief. |
+| `$turtle-ci-cd assess CI/CD setup for the billing service` | Select that service, resolving any ambiguity before writing. |
+| `$turtle-ci-cd pause and save the current setup discussion` | Save resolved choices and open questions in the draft, then stop. |
+| `$turtle-ci-cd resume docs/briefs/billing_ci_cd_brief.md` | Resume that same brief's target, identity, decisions, and open questions. |
+
+The service and brief filename are examples; use your selected target and saved path. The brief at `docs/briefs/<feature_slug>_brief.md` is the setup specification, with no separate specification file. New briefs record `requirements_owner: turtle-ci-cd`. Existing unmarked briefs remain CLARIFY-owned, as do explicit `requirements_owner: turtle-clarify` briefs; CI/CD subject matter never transfers ownership. Each authoring skill routes briefs owned by the other without edits. Unknown or conflicting ownership or identity requires reconciliation rather than a duplicate brief. See the [shared brief contract](../../.agents/skills/turtle-clarify/references/artifact_formats.md).
+
+Existing CI and hosting choices are respected. For a GitHub repository without CI, the skill recommends GitHub Actions with project-specific reasons and asks for confirmation. Detailed support is GitHub Actions-first; other providers are recognized with explicit support limits rather than automatic migration. If deployment applies and no host is selected, application needs, budget, and constraints guide a separate hosting discussion and confirmed choice. Provider capabilities, costs, and material account restrictions need current official documentation and relevant project evidence; unavailable critical evidence keeps the brief draft.
+
+The default recommendation is automatic checks and a deliberate developer production release action after required checks. Automatic production deployment requires your explicit selection. A manual release trigger and protected-environment reviewer approval are separate mechanisms whose applicable capabilities must be verified. The brief covers applicable checks/triggers, commands, builds/artifacts, environments/releases, credential names/purposes and permissions without values, costs, prerequisites, observable health checks, and recovery limits. Repositories without an application deployment can have CI-only requirements with non-applicable areas explained. Missing test/build commands remain visible implementation prerequisites when their intended behavior is defined; unknown critical requirements remain blockers.
+
+Assessment permits safe, read-only repository inspection. It does not run tests, builds, installations, pipelines, releases, or rollbacks, retrieve secret values, or configure infrastructure. A documented command is evidence of configuration, not proof that it passes. The skill writes only its authorized brief, preserving choices across pauses and resumption.
+
+Review the consolidated specification and explicitly approve that version after blocking questions and unverified critical assumptions are resolved. Individual choices and silence do not approve the whole brief. Material revisions return it to draft and clear current approval metadata. Approval records requirements; it does not prove working infrastructure, executed validation, deployment, or implementation completion.
+
+After approval, the skill recommends BACKLOG and stops. Invoke each handoff separately, using the same brief and identity:
+
+1. `$turtle-backlog use the approved brief docs/briefs/billing_ci_cd_brief.md` to create or reuse the linked item.
+2. `$turtle-plan` with that selected backlog item to produce its implementation plan.
+3. Follow [Build One Plan Step at a Time](#build-one-plan-step-at-a-time) for configuration, tests, and other scoped implementation work. Operational actions require their own authorization; the assessment does not authorize them.
+
+Independent design approval remains required when a matching design workspace exists. See the [CI/CD skill](../../.agents/skills/turtle-ci-cd/SKILL.md) and its [setup guidance](../../.agents/skills/turtle-ci-cd/references/setup_specification.md) for the full assessment boundary.
 
 ## Choose a Backlog Item and Create a Plan
 
 A **backlog** is the list of features you might build, stored in `docs/backlog.md`. A **plan** breaks one selected feature into small implementation steps. Turtle saves these and other **artifacts**—files produced by the workflow—inside your project.
 
-1. If the feature is not already in the backlog, use `$turtle-backlog` with IDEATE output, an approved CLARIFY brief, or an approved design. CLARIFY is optional, and an existing suitable backlog item can be used directly. For a clarified feature, BACKLOG creates or reuses the matching item and links its approved brief beneath the checkbox title, preserving existing status.
+1. If the feature is not already in the backlog, use `$turtle-backlog` with IDEATE output, an approved CLARIFY or CI/CD brief, or an approved design. Requirements discovery is optional, and an existing suitable backlog item can be used directly when no associated brief requires approval. For a brief-based feature, BACKLOG creates or reuses the matching item and links its approved brief beneath the checkbox title, preserving existing status.
 2. Optionally run `$turtle-tickets` for that existing item to create or reuse a GitHub Issue before planning. See [Optional GitHub Issue](#optional-github-issue); a ticket is not required.
 3. Run `$turtle-plan` with the selected backlog item. If you omit a selection, it chooses the first unchecked backlog item.
 4. Review the resulting plan before starting implementation.
 
 If no unchecked backlog item exists, planning stops. Add an appropriate item through the backlog phase before requesting a new plan.
 
-For a brief-based handoff, planning reads that same approved brief and relevant ADRs, retains their links, and carries acceptance criteria into the approach and validation strategy. Draft or missing approval and blocking requirements questions stop the handoff. Material brief revisions require renewed approval. Requirements approval does not approve design or implementation; resolve conflicts with existing design work before planning. CLARIFY recommends a next skill and stops, so invoke each phase separately.
+For a brief-based handoff, planning reads that same approved brief and relevant ADRs, retains their links, and carries acceptance criteria into the approach and validation strategy. Draft or missing approval, blocking requirements questions, and unverified critical assumptions stop the handoff. BACKLOG and PLAN validate ownership and route revisions to the resolved authoring skill; absent owner metadata means legacy CLARIFY. Material brief revisions require renewed approval. Requirements approval does not approve design or implementation; resolve conflicts with existing design work before planning. CLARIFY and CI/CD recommend a next skill and stop, so invoke each phase separately.
 
 ### Optional GitHub Issue
 
@@ -181,6 +214,7 @@ Use sufficient connected GitHub tools or authenticated GitHub CLI/API access. Th
 | Turtle pauses for approval | Reply with the requested confirmation, selection, or revision. For design, include it with the next `$turtle-design-next` request; see the [Design Workflow](../system/design-workflow.md#automated-mode). |
 | A review, checkpoint, or test fails | Keep the step unchecked and follow [failure recovery](#when-something-fails). |
 | You return in a new chat | Follow [Resume Existing Work](#resume-existing-work) to identify the active step and missing gate evidence before continuing. |
+| A CI/CD setup discussion is unfinished | Invoke `$turtle-ci-cd resume` with its saved brief path; preserve the same target and identity. See [CI/CD Setup Requirements](#cicd-setup-requirements-working-source). |
 | Design work is already in progress | Run `$turtle-design-next` with its slug to resume from recorded design state. If several workspaces exist, name the one you want. See the [Design Workflow](../system/design-workflow.md#automated-mode). |
 
 ## References

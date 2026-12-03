@@ -37,6 +37,7 @@ Use discovery when direction, scope, or repository context is unclear.
 | `$turtle-analyze` | Repository or module context is unfamiliar or stale. | Build a working mental model of the repository. |
 | `$turtle-ideate` | Feature direction needs exploration. | Generate grounded feature ideas. |
 | `$turtle-clarify` | One selected idea has unclear requirements. | Ask one question at a time and produce an explicitly approved requirements brief. |
+| `$turtle-ci-cd` | One repository or application/service needs CI/CD setup requirements. | Assess current setup, confirm platform/hosting/release choices, and produce an approved setup brief without configuring or operating infrastructure. |
 | `$turtle-backlog` | Ideas are ready to persist, or requirements/design have explicit approval. | Persist and prioritize features in `docs/backlog.md`. |
 | `$turtle-tickets` (optional) | One existing backlog item needs a GitHub Issue. | Create or reuse one Issue and save its verified association; preview is read-only. |
 
@@ -46,13 +47,27 @@ Discovery is not a mandatory fixed sequence. Without design exploration, turn id
 
 `turtle-clarify` inspects the repository, then asks one consequential question at a time, adapting to each answer. It incrementally saves `docs/briefs/<feature_slug>_brief.md`: goal, users, scope, exclusions, behavior, acceptance criteria, constraints, open questions, and references. The brief starts as `draft`; only explicit user approval of the consolidated requirements permits `approved`. Material revisions reset approval to draft. Pause/resume uses the same brief and unresolved questions.
 
-Confirmed project terms go into root `glossary.md` as they resolve, reusing an established glossary path/casing. Confirmed decisions go into `docs/adr/NNNN_<decision_slug>.md` only when costly to reverse, surprising without context, and a real tradeoff; follow existing ADR conventions. Ordinary discussion remains in the conversation. The brief summarizes requirements rather than transcribing every decision. ADRs explain architectural choices; they are not backlog tasks.
+Requirements ownership is optional metadata: `requirements_owner: turtle-clarify` or `requirements_owner: turtle-ci-cd`; absence means legacy CLARIFY ownership. New CI/CD setup briefs record their owner explicitly. Validate ownership before edits, approval, or handoff. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation. Titles, CI/CD vocabulary, and slugs never transfer ownership; briefs about building the Turtle CI/CD skill remain CLARIFY-owned when unmarked. Do not rewrite legacy briefs solely to add metadata or create duplicates to evade ownership. The [shared brief format](../../.agents/skills/turtle-clarify/references/artifact_formats.md) defines this contract.
 
-After requirements approval, invoke `turtle-backlog` separately to create or reuse an equivalent item and add a relative brief link beneath its concise checkbox title. Preserve its exact existing text and completion status. Then invoke `turtle-plan`, which reads that same brief and relevant ADRs, retains their links, and uses the acceptance criteria in its implementation and testing approach. Missing, draft, ambiguously approved, or blocking unresolved requirements stop a brief-based handoff. Existing ideation and approved-design paths remain valid without requiring CLARIFY.
+Route incomplete or materially revised requirements to their resolved owner. CLARIFY stops and recommends CI/CD for CI/CD-owned briefs, including when another skill routes through its legacy CLARIFY fallback; CI/CD likewise stops and recommends CLARIFY for explicit/legacy CLARIFY briefs. Unknown or inaccessible ownership requires reconciliation before routing. BACKLOG/PLAN consume approved briefs without editing owner metadata. The existing TICKETS procedure remains unchanged.
+
+CLARIFY writes confirmed project terms into root `glossary.md` as they resolve, reusing an established glossary path/casing. It writes confirmed decisions into `docs/adr/NNNN_<decision_slug>.md` only when costly to reverse, surprising without context, and a real tradeoff; follow existing ADR conventions. Ordinary discussion remains in the conversation. The brief summarizes requirements rather than transcribing every decision. ADRs explain architectural choices; they are not backlog tasks. CI/CD writes only its authorized brief, not glossary or ADR files.
+
+After requirements approval, invoke `turtle-backlog` separately to create or reuse an equivalent item and add a relative brief link beneath its concise checkbox title. Preserve its exact existing text and completion status. Then invoke `turtle-plan`, which reads that same brief and relevant ADRs, retains their links, and uses the acceptance criteria in its implementation and testing approach. Missing, draft, ambiguously approved, or blocking unresolved requirements and unverified critical assumptions stop a brief-based handoff, including when discovered through another source path. Existing ideation and approved-design paths remain valid when no brief is associated.
 
 For a brief-based handoff, BACKLOG preserves and returns the brief's recorded snake_case `feature_slug`; PLAN resolves that canonical identity before design lookup or plan path selection. A verb-first backlog title does not change it. Missing/invalid brief identity or disagreement with a supplied slug, brief filename, or known existing design/plan identity stops for reconciliation without renaming artifacts or falling back to another directory. Title-derived slugs remain the fallback only when no brief or explicit slug is associated.
 
 Requirements approval is document metadata, not a new workflow controller or completion gate for existing steps. It cannot approve design or implementation. If matching design work exists, its approval gates still apply; conflicting brief and design requirements must be reconciled through their owners before handoff. CLARIFY recommends the next skill and stops; it never writes the backlog, plans, controller state, or production code.
+
+### CI/CD setup requirements
+
+After foundation context, `$turtle-ci-cd` handles one selected repository-wide or application/service setup. Resolve ambiguous targets before target-specific writes; inspect existing stack, commands, CI, hosting, and release behavior before asking one focused question at a time. Resume the same target's brief and preserve decisions. Its specification uses the existing brief sections and approval fields, with explicit CI/CD ownership; it introduces no new artifact or controller.
+
+Respect existing CI/hosting. For GitHub without CI, recommend GitHub Actions with reasons and obtain confirmation. Recognize other CI providers with explicit limits on detailed support rather than assuming migration. Resolve missing applicable hosting through application needs, budget, constraints, documented options, and the developer's choice. Default recommendations are automatic checks and a deliberate developer production release action; automatic production deployment requires explicit selection. Manual release triggers and environment reviewer approval are separate mechanisms with capabilities to verify.
+
+Consult current official documentation through Context7 for provider/framework advice and official-provider browsing where needed. Cover applicable checks/triggers, builds/artifacts, environments/releases, credential names/purposes and permissions without values, costs, prerequisites, post-deployment verification, recovery limits, and observable outcomes. Explain non-applicable sections for CI-only repositories. Missing commands are visible gaps, not invented capabilities; unavailable critical documentation, account capabilities, or unresolved choices keep the brief draft. Do not promise recovery from irreversible data or external changes.
+
+Present the consolidated setup brief for explicit approval after all blocking questions and critical assumptions are resolved. Individual choices do not approve it; material revisions clear approval and return it to draft. Approval is requirements evidence, not executed validation, configured infrastructure, or deployment. Return path/status, identity/scope, decisions, limits, and prerequisites. After approval recommend a separate BACKLOG invocation and stop, retaining BACKLOG -> PLAN -> implementation and applicable design gates. CI/CD never writes configuration, tests, plans, backlog/completion state, or other artifacts, provisions infrastructure/accounts, changes credentials, executes checks/pipelines/deployments/rollbacks, merges, or publishes releases. See the [skill](../../.agents/skills/turtle-ci-cd/SKILL.md) and [setup reference](../../.agents/skills/turtle-ci-cd/references/setup_specification.md).
 
 ### Optional GitHub tickets
 
@@ -224,6 +239,9 @@ project-root
 |       |-- turtle-clarify/
 |       |   |-- SKILL.md
 |       |   `-- references/artifact_formats.md
+|       |-- turtle-ci-cd/
+|       |   |-- SKILL.md
+|       |   `-- references/setup_specification.md
 |       |-- turtle-backlog/
 |       |   `-- SKILL.md
 |       |-- turtle-tickets/
@@ -305,7 +323,7 @@ project-root
 | `AGENTS.md` | Concise repository guardrails loaded as Codex instructions. |
 | `.agents/skills/` | Codex skills that execute the Turtle AI workflow. |
 | `docs/analysis/` | Repository understanding and system insights. |
-| `docs/briefs/` | Draft or explicitly approved requirements briefs owned by CLARIFY. |
+| `docs/briefs/` | Draft or explicitly approved requirements briefs owned by CLARIFY or CI/CD according to owner metadata; absent owner means legacy CLARIFY. |
 | `glossary.md` | Confirmed project terminology; reuse an established glossary location. |
 | `docs/adr/` | Architectural decision records for qualifying confirmed decisions. |
 | `docs/design/` | Optional design evidence, mockups, approval, and controller state. |

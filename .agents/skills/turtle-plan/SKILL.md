@@ -88,11 +88,12 @@ Snake case requirement:
 
 Inspect metadata beneath the exact selected backlog item for its brief reference. Resolve relative links from `docs/backlog.md`; do not derive feature identity from the link label or silently choose a different brief. If a brief is explicitly supplied, validate it the same way and confirm it matches the selected item. If a matching brief exists without a link, resolve its association before planning; do not silently ignore a draft for the selected feature.
 
-- When no associated brief exists, preserve existing ideation and approved-design planning paths; CLARIFY is optional.
-- When a brief is associated, require that it exists, has status `approved`, records explicit requirements approval, and has no blocking requirements questions. Otherwise stop and route to `$turtle-clarify`; do not generate an implementation plan from an incomplete handoff.
+- When no associated brief exists, preserve existing ideation and approved-design planning paths; requirements authoring is optional.
+- When a brief is associated, validate optional `requirements_owner` before handoff: absent means legacy `turtle-clarify`; supported explicit owners are `turtle-clarify` and `turtle-ci-cd`. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation without rewriting metadata or guessing from a title, slug, or CI/CD vocabulary.
+- Require that the brief exists, has status `approved`, records explicit approval of the consolidated requirements, and has no blocking questions or unverified critical assumptions. Otherwise stop and route to its resolved authoring skill (`$turtle-clarify` or `$turtle-ci-cd`); if the brief/owner is unavailable, report the blocker and resolve it before routing. Do not generate a plan from an incomplete handoff or bypass an associated draft through ideation/design.
 - Reconcile its canonical feature identity under the rule above before applying the design approval gate or choosing the plan path. The backlog title and brief link label do not override its recorded slug.
 - Use its approved scope, behavior, constraints, and acceptance criteria. Link the same brief in the plan's requirements grounding and retain relevant ADR links. Map acceptance criteria into the implementation approach and testing strategy without adding scope.
-- A material requirements change requires renewed brief approval before planning; do not revise the brief from this skill. Brief/design conflicts stop planning for reconciliation through the owning skills. Requirements approval cannot substitute for design approval or authorize implementation.
+- A material requirements change returns to the resolved requirements owner for renewed brief approval before planning; do not revise the brief from this skill. Brief/design conflicts stop planning for reconciliation through the owning skills. Requirements approval cannot substitute for design approval or authorize implementation. Approved setup requirements are not evidence of executed checks, working infrastructure, or deployment.
 
 ## Existing ticket reference
 

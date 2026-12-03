@@ -14,15 +14,15 @@ If you need to understand existing code first, use `$turtle-analyze`. If you nee
 
 If you have one idea but its requirements are unclear, use `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It inspects relevant code, asks one question at a time, and saves a draft at `docs/briefs/<feature_slug>_brief.md`. Explicitly approve the consolidated requirements before handing the brief to backlog or planning. Confirmed project terms go into the existing glossary (default `glossary.md`); significant architectural tradeoffs go into decision records under `docs/adr/`. An ADR explains why a choice was made; it is not a backlog task.
 
-For CI/CD setup requirements, use the working-source `$turtle-ci-cd` as described below. It belongs in Discovery before backlog and planning.
+For CI/CD setup requirements, use `$turtle-ci-cd` as described below. It belongs in Discovery before backlog and planning.
 
 If you are starting work without design exploration, begin with [Choose a Backlog Item and Create a Plan](#choose-a-backlog-item-and-create-a-plan).
 
 If the [Design Workflow](../system/design-workflow.md) has already created your plan, do not repeat backlog creation or planning. Review that plan, then continue to [Build One Plan Step at a Time](#build-one-plan-step-at-a-time). You can use the same entry point for any existing plan; if implementation has already started, first [resume from its recorded state](#resume-existing-work).
 
-## CI/CD Setup Requirements (Working Source)
+## CI/CD Setup Requirements
 
-The working source contains 28 skills, including `turtle-ci-cd`; the [published v2.2.0 installation](../../README.md#install-turtle-in-your-project) contains 27 and omits this skill. This section describes the newer skill and coordinated shared contracts, not a capability installed by that tag. Do not add the skill alone to older contracts.
+The [published v2.3.0 installation](../../README.md#install-turtle-in-your-project) contains 28 skills, including `turtle-ci-cd`. When upgrading from v2.2.0 or earlier, update the affected consumer skills and shared system documents together; do not add the skill alone to older contracts. See the [v2.3.0 upgrade guide](../releases/v2_3_0.md#upgrade-from-v220).
 
 After foundation setup, select one repository-wide setup or one application/service. The skill inspects relevant source, documented commands, existing CI, hosting, and releases before asking focused questions one at a time. When several targets are plausible, it asks you to select one before writing target-specific requirements.
 
@@ -214,7 +214,7 @@ Use sufficient connected GitHub tools or authenticated GitHub CLI/API access. Th
 | Turtle pauses for approval | Reply with the requested confirmation, selection, or revision. For design, include it with the next `$turtle-design-next` request; see the [Design Workflow](../system/design-workflow.md#automated-mode). |
 | A review, checkpoint, or test fails | Keep the step unchecked and follow [failure recovery](#when-something-fails). |
 | You return in a new chat | Follow [Resume Existing Work](#resume-existing-work) to identify the active step and missing gate evidence before continuing. |
-| A CI/CD setup discussion is unfinished | Invoke `$turtle-ci-cd resume` with its saved brief path; preserve the same target and identity. See [CI/CD Setup Requirements](#cicd-setup-requirements-working-source). |
+| A CI/CD setup discussion is unfinished | Invoke `$turtle-ci-cd resume` with its saved brief path; preserve the same target and identity. See [CI/CD Setup Requirements](#cicd-setup-requirements). |
 | Design work is already in progress | Run `$turtle-design-next` with its slug to resume from recorded design state. If several workspaces exist, name the one you want. See the [Design Workflow](../system/design-workflow.md#automated-mode). |
 
 ## References

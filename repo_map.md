@@ -13,7 +13,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `AGENTS.md` | Always-active repository maintenance rules and workflow guardrails. |
 | `architecture.md` | Current system blueprint, boundaries, flows, ownership, risks, and extension points. |
 | `repo_map.md` | This high-level navigation reference. |
-| `.agents/skills/` | The 28 working-source repo-scoped Codex skill contracts that implement Turtle's workflow. Published v2.2.0 contains 27. |
+| `.agents/skills/` | The 28 repo-scoped Codex skill contracts published in v2.3.0 that implement Turtle's workflow. |
 | `docs/guides/` | Public reader guides linked from the README, separate from installed system contracts. |
 | `docs/releases/` | Release notes, publication status, and upgrade guidance. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
@@ -25,6 +25,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Goal | Start here |
 | --- | --- |
 | Understand Turtle AI | `README.md` |
+| Review the v2.3.0 release and upgrade from v2.2.0 | `docs/releases/v2_3_0.md` |
 | Review the v2.1.0 release and upgrade from v2.0.0 | `docs/releases/v2_1_0.md` |
 | Review the v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
@@ -110,6 +111,8 @@ CI/CD selects one repository-wide or application/service setup after foundation 
 Public guides support readers of the README; they are separate from the four shared system documents required during installation.
 
 ## Release Notes
+
+`docs/releases/v2_3_0.md` records the published v2.3.0 minor release: optional CI/CD setup assessment, requirements ownership, the 28-skill catalog, compatibility, validation limits, and upgrade guidance from v2.2.0. It includes the release tag and publication date.
 
 `docs/releases/v2_2_0.md` records the published v2.2.0 minor release: requirement-based TEST coverage, recovery and completion safeguards, compatibility, validation limits, and upgrade guidance from v2.1.0. It includes the release tag and publication date.
 

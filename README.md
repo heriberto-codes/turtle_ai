@@ -10,11 +10,11 @@
 
 # Turtle AI
 
-**Version:** v2.2.0 — [Release notes and upgrade guide](docs/releases/v2_2_0.md)
+**Version:** v2.3.0 — [Release notes and upgrade guide](docs/releases/v2_3_0.md)
 
-Turtle AI v2.2.0 includes 27 skills and strengthens requirement-based test coverage and completion safeguards. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0) for a reproducible installation.
+Turtle AI v2.3.0 includes 28 skills and adds CI/CD setup assessment through `turtle-ci-cd`. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0) for a reproducible installation.
 
-The working source described here contains **28 skills**, including the unreleased `turtle-ci-cd` Discovery skill. The v2.2.0 installation below contains 27 and does not include CI/CD setup assessment. This source addition does not change the published version. See the [proposed v2.3.0 release notes and upgrade guide](docs/releases/v2_3_0.md) for the planned release scope.
+The optional `turtle-ci-cd` Discovery skill guides platform, hosting, and release choices into approved requirements before separate implementation work. Upgrade its affected consumer skills and shared contracts together; copying only the new skill into v2.2.0 is insufficient.
 
 > Build with AI without losing understanding.
 
@@ -40,7 +40,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Choose either option below; both install the published **v2.2.0 release with 27 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. The working-source CI/CD guidance later in this README requires the newer skill and its coordinated shared contracts; copying only `turtle-ci-cd` into v2.2.0 is insufficient.
+Choose either option below; both install the published **v2.3.0 release with 28 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. Keep all skills and shared system documents on the same tagged revision.
 
 ### Option A: Ask Codex to Install Turtle
 
@@ -53,12 +53,12 @@ https://github.com/heriberto-codes/turtle_ai
 Confirm the destination project path before writing files.
 If the destination is ambiguous, ask me to identify it.
 
-Download or clone the v2.2.0 tag into a temporary
+Download or clone the v2.3.0 tag into a temporary
 location outside my project. Use one source revision throughout
 and report its commit ID.
 
 Copy only:
-- All 27 turtle-* skill directories, including their contents,
+- All 28 turtle-* skill directories, including their contents,
   into this project's .agents/skills/.
 - workflow.md, design-workflow.md, state.md, and rules.md from
   Turtle's docs/system/ into this project's docs/system/.
@@ -86,14 +86,14 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 
 ### Option B: Install Manually
 
-1. Get the [v2.2.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.2.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0). Or run this in a terminal from a folder where you keep source repositories:
+1. Get the [v2.3.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.3.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0). Or run this in a terminal from a folder where you keep source repositories:
 
    ```bash
-   git clone --branch v2.2.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
+   git clone --branch v2.3.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
-3. In your own project folder, create `.agents/skills/` if needed. Copy all **27 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
+3. In your own project folder, create `.agents/skills/` if needed. Copy all **28 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
 4. Create `docs/system/` in your project if needed. Copy these four files from Turtle's `docs/system/`: `workflow.md`, `design-workflow.md`, `state.md`, and `rules.md`. The design skills read these shared documents directly.
 5. Preserve Turtle's license notice: create `docs/licenses/` and copy Turtle's root `LICENSE` into it as `turtle-ai-LICENSE.txt`. Keep your project's own license file as it is.
 6. Open **your project folder** in Codex and continue to [Check Your Installation](#check-your-installation).
@@ -101,6 +101,8 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+From v2.2.0, v2.3.0 adds optional CI/CD setup assessment and requirements ownership. Compare all 28 skill folders and update the changed CLARIFY, BACKLOG, and PLAN consumers together with all four shared system documents from the same tagged revision, preserving local customizations. Read the [v2.3.0 upgrade guidance](docs/releases/v2_3_0.md#upgrade-from-v220). Existing unmarked briefs remain CLARIFY-owned; no ownership backfill or plan/design state conversion is required.
 
 From v2.1.0, v2.2.0 strengthens TEST coverage, recovery, and completion rules. Compare and update the 27 skill folders and all four shared system documents from the same tagged revision, preserving local customizations. Read the [v2.2.0 upgrade guidance](docs/releases/v2_2_0.md#upgrade-from-v210), especially the stricter requirement blockers and test-only scope. No skill rename, plan/design format conversion, or new brief is required when none is associated.
 
@@ -114,7 +116,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-For the v2.2.0 installation, your copied files should look like this; the other 25 skill folders are omitted from the picture:
+For the v2.3.0 installation, your copied files should look like this; the other 26 skill folders are omitted from the picture:
 
 ```text
 your-project/
@@ -135,7 +137,7 @@ Paste this into Codex chat to check the installation without changing files:
 
 ```text
 Check my Turtle AI installation without modifying files. Confirm that all
-27 turtle-* skill folders have a readable SKILL.md with a matching name,
+28 turtle-* skill folders have a readable SKILL.md with a matching name,
 and report whether those skills are available in this Codex session.
 Check for workflow.md, design-workflow.md, state.md, and rules.md under
 docs/system/, plus docs/licenses/turtle-ai-LICENSE.txt. Report missing
@@ -176,11 +178,11 @@ Choose whether your feature needs design exploration first. Both paths lead to t
 
 If you have a selected idea whose requirements are unclear, start with `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It asks one question at a time and saves a feature brief for your explicit requirements approval. Then invoke `$turtle-backlog` to create or reuse an item linked to that brief, followed by design work when needed or `$turtle-plan`. CLARIFY is optional; it stops before backlog, planning, and implementation. See the [requirements handoff](docs/system/workflow.md#requirements-handoff).
 
-For CI/CD setup requirements, use the working-source `$turtle-ci-cd` after foundation setup, for example `$turtle-ci-cd assess CI/CD setup for this repository`. It assesses one repository or application/service, asks one question at a time, and saves choices in `docs/briefs/<feature_slug>_brief.md`. Resume with `$turtle-ci-cd resume docs/briefs/<feature_slug>_brief.md`, replacing the placeholder with the saved identity.
+For CI/CD setup requirements, use `$turtle-ci-cd` after foundation setup, for example `$turtle-ci-cd assess CI/CD setup for this repository`. It assesses one repository or application/service, asks one question at a time, and saves choices in `docs/briefs/<feature_slug>_brief.md`. Resume with `$turtle-ci-cd resume docs/briefs/<feature_slug>_brief.md`, replacing the placeholder with the saved identity.
 
 It respects existing CI and hosting. For GitHub without CI it recommends GitHub Actions for your confirmation; detailed support is GitHub Actions-first, with limits stated for other providers. Missing applicable hosting is a separate choice based on application needs, budget, and constraints, supported by current official documentation. It recommends automatic checks and a deliberate developer production release action; automatic production deployment requires explicit selection.
 
-Explicitly approve the consolidated setup brief after blocking questions and critical evidence gaps are resolved. Then invoke `$turtle-backlog` separately with that same brief, followed by `$turtle-plan` and the implementation loop. Assessment writes only requirements: it does not configure pipelines, run checks or deployments, provision infrastructure, or retrieve secret values. Approval establishes intended outcomes, not a working setup or completed validation. See [CI/CD Setup Requirements](docs/guides/planning_workflow.md#cicd-setup-requirements-working-source) for scope, resumption, and ownership rules.
+Explicitly approve the consolidated setup brief after blocking questions and critical evidence gaps are resolved. Then invoke `$turtle-backlog` separately with that same brief, followed by `$turtle-plan` and the implementation loop. Assessment writes only requirements: it does not configure pipelines, run checks or deployments, provision infrastructure, or retrieve secret values. Approval establishes intended outcomes, not a working setup or completed validation. See [CI/CD Setup Requirements](docs/guides/planning_workflow.md#cicd-setup-requirements) for scope, resumption, and ownership rules.
 
 Once a backlog item exists, optionally use `$turtle-tickets` to create or reuse one GitHub Issue and save its verified link beneath that item. It may run before planning; an associated brief must be approved. Name the item or use one already unambiguously selected in the conversation; TICKETS asks when selection is unclear and never defaults to the first unchecked item.
 
@@ -207,11 +209,11 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 ![Earlier Turtle AI overview: 27 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; it does not depict the working-source `turtle-ci-cd` addition.
+The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; it does not depict the `turtle-ci-cd` addition in v2.3.0.
 
-- **28 skills in working source; 27 in published v2.2.0** for focused development tasks.
+- **28 skills in v2.3.0** for focused development tasks.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
-- **CI/CD setup requirements in working source** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
+- **CI/CD setup requirements** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
 - **Optional design workflow** to explore mockups and approve a direction before coding.
 - **5-step implementation loop:** execute → verify → engineer checkpoint (understand the change) → test → plan step update. Debugging is conditional recovery, not an extra required step.
@@ -219,12 +221,12 @@ The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; 
 
 ## Skill Catalog
 
-The working source includes 28 project-local skills in `.agents/skills/`. The published v2.2.0 release includes the other 27; `turtle-ci-cd` is unreleased. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
+Turtle AI v2.3.0 includes 28 project-local skills in `.agents/skills/`, including `turtle-ci-cd`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
 
 | Category | Skills |
 | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` |
-| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-ci-cd` (working source), `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-ci-cd`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` |
 | Design (optional) | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` |
 | Planning | `turtle-plan` |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` |
@@ -272,7 +274,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Engineering Workflow](docs/guides/planning_workflow.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
-- [v2.3.0 Proposed Release Notes and Upgrade Guide (Unreleased)](docs/releases/v2_3_0.md)
+- [v2.3.0 Release Notes and Upgrade Guide](docs/releases/v2_3_0.md)
 - [v2.2.0 Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
 - [v2.1.0 Release Notes and Upgrade Guide](docs/releases/v2_1_0.md)
 - [v2.0.0 Release Notes and Upgrade Guide](docs/releases/v2_0_0.md)

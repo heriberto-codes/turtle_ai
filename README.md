@@ -14,6 +14,8 @@
 
 Turtle AI v2.2.0 includes 27 skills and strengthens requirement-based test coverage and completion safeguards. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.2.0) for a reproducible installation.
 
+The working source described here contains **28 skills**, including the unreleased `turtle-ci-cd` Discovery skill. The v2.2.0 installation below contains 27 and does not include CI/CD setup assessment. This source addition does not change the published version.
+
 > Build with AI without losing understanding.
 
 Turtle AI is a collection of Codex **skills**—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's **repository** (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.
@@ -38,7 +40,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Choose either option below; both add the same project-local Turtle files. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward.
+Choose either option below; both install the published **v2.2.0 release with 27 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. The working-source CI/CD guidance later in this README requires the newer skill and its coordinated shared contracts; copying only `turtle-ci-cd` into v2.2.0 is insufficient.
 
 ### Option A: Ask Codex to Install Turtle
 
@@ -112,7 +114,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-Your copied files should look like this; the other 25 skill folders are omitted from the picture:
+For the v2.2.0 installation, your copied files should look like this; the other 25 skill folders are omitted from the picture:
 
 ```text
 your-project/
@@ -174,6 +176,12 @@ Choose whether your feature needs design exploration first. Both paths lead to t
 
 If you have a selected idea whose requirements are unclear, start with `$turtle-clarify`, for example `$turtle-clarify clarify classroom membership`. It asks one question at a time and saves a feature brief for your explicit requirements approval. Then invoke `$turtle-backlog` to create or reuse an item linked to that brief, followed by design work when needed or `$turtle-plan`. CLARIFY is optional; it stops before backlog, planning, and implementation. See the [requirements handoff](docs/system/workflow.md#requirements-handoff).
 
+For CI/CD setup requirements, use the working-source `$turtle-ci-cd` after foundation setup, for example `$turtle-ci-cd assess CI/CD setup for this repository`. It assesses one repository or application/service, asks one question at a time, and saves choices in `docs/briefs/<feature_slug>_brief.md`. Resume with `$turtle-ci-cd resume docs/briefs/<feature_slug>_brief.md`, replacing the placeholder with the saved identity.
+
+It respects existing CI and hosting. For GitHub without CI it recommends GitHub Actions for your confirmation; detailed support is GitHub Actions-first, with limits stated for other providers. Missing applicable hosting is a separate choice based on application needs, budget, and constraints, supported by current official documentation. It recommends automatic checks and a deliberate developer production release action; automatic production deployment requires explicit selection.
+
+Explicitly approve the consolidated setup brief after blocking questions and critical evidence gaps are resolved. Then invoke `$turtle-backlog` separately with that same brief, followed by `$turtle-plan` and the implementation loop. Assessment writes only requirements: it does not configure pipelines, run checks or deployments, provision infrastructure, or retrieve secret values. Approval establishes intended outcomes, not a working setup or completed validation. See [CI/CD Setup Requirements](docs/guides/planning_workflow.md#cicd-setup-requirements-working-source) for scope, resumption, and ownership rules.
+
 Once a backlog item exists, optionally use `$turtle-tickets` to create or reuse one GitHub Issue and save its verified link beneath that item. It may run before planning; an associated brief must be approved. Name the item or use one already unambiguously selected in the conversation; TICKETS asks when selection is unclear and never defaults to the first unchecked item.
 
 | Enter in Codex chat | Result |
@@ -197,10 +205,13 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 ## What's Included
 
-![Turtle AI overview: 27 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
+![Earlier Turtle AI overview: 27 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-- **27 skills** for focused development tasks.
+The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; it does not depict the working-source `turtle-ci-cd` addition.
+
+- **28 skills in working source; 27 in published v2.2.0** for focused development tasks.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
+- **CI/CD setup requirements in working source** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
 - **Optional design workflow** to explore mockups and approve a direction before coding.
 - **5-step implementation loop:** execute → verify → engineer checkpoint (understand the change) → test → plan step update. Debugging is conditional recovery, not an extra required step.
@@ -208,12 +219,12 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 ## Skill Catalog
 
-Turtle includes 27 project-local skills in `.agents/skills/`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
+The working source includes 28 project-local skills in `.agents/skills/`. The published v2.2.0 release includes the other 27; `turtle-ci-cd` is unreleased. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
 
 | Category | Skills |
 | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` |
-| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-ci-cd` (working source), `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` |
 | Design (optional) | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` |
 | Planning | `turtle-plan` |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` |

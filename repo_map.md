@@ -13,7 +13,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `AGENTS.md` | Always-active repository maintenance rules and workflow guardrails. |
 | `architecture.md` | Current system blueprint, boundaries, flows, ownership, risks, and extension points. |
 | `repo_map.md` | This high-level navigation reference. |
-| `.agents/skills/` | The 27 repo-scoped Codex skill contracts that implement Turtle's workflow. |
+| `.agents/skills/` | The 28 working-source repo-scoped Codex skill contracts that implement Turtle's workflow. Published v2.2.0 contains 27. |
 | `docs/guides/` | Public reader guides linked from the README, separate from installed system contracts. |
 | `docs/releases/` | Release notes, publication status, and upgrade guidance. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
@@ -28,6 +28,7 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Review the v2.1.0 release and upgrade from v2.0.0 | `docs/releases/v2_1_0.md` |
 | Review the v2.0.0 release and migrate from v1.1.0 | `docs/releases/v2_0_0.md` |
 | Clarify requirements for one selected idea | `.agents/skills/turtle-clarify/SKILL.md` and its `references/artifact_formats.md` |
+| Assess and approve CI/CD setup requirements before backlog/planning | `.agents/skills/turtle-ci-cd/SKILL.md` and its `references/setup_specification.md` |
 | Create/reuse one GitHub Issue for a selected backlog item | `.agents/skills/turtle-tickets/SKILL.md` and its `references/ticket_contract.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
@@ -53,6 +54,7 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 
 - `.agents/skills/turtle-ideate/SKILL.md`
 - `.agents/skills/turtle-clarify/SKILL.md` (artifact formats in `turtle-clarify/references/artifact_formats.md`)
+- `.agents/skills/turtle-ci-cd/SKILL.md` (requirements-only setup assessment; detailed specification guidance in `turtle-ci-cd/references/setup_specification.md`)
 - `.agents/skills/turtle-backlog/SKILL.md`
 - `.agents/skills/turtle-tickets/SKILL.md` (optional; identity, matching, and recovery in `turtle-tickets/references/ticket_contract.md`)
 - `.agents/skills/turtle-analyze/SKILL.md`
@@ -94,6 +96,10 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 Invoke ADD -> COMMIT -> PUSH -> optional PULL REQUEST separately after existing workflow gates. Each owns only its named operation; `turtle-engineer-commit` creates a commit by default and supports explicit message-only drafting. A bare `turtle-engineer-push` authorizes the current branch, including main/master, after the usual checks without another branch confirmation. Direct-push workflows remain supported. PR drafting belongs to `turtle-engineer-pull-request preview`; PR creation defaults to ready for review, supports an explicit draft after the same gates, and reuses an exact matching open PR unchanged. PUSH may recommend it after verified push/synchronization without invoking it. GitHub owns PR state; these skills never change plan/backlog completion markers. See the skill contracts for scope, targets, tooling requirements, and verified outcomes.
 
 Optional TICKETS is separate from Git finalization and may run for one existing backlog item before planning. It creates/reuses one GitHub Issue, preserves existing Issue content, and owns only that item's Feature/Ticket association metadata. Preview is read-only. BACKLOG preserves associations; PLAN uses reconciled identity and copies existing ticket links into new plans. Issue state stays in GitHub and never changes completion markers. See the ticket skill for requirements approval, duplicate confirmation, create-once recovery, and readback rules; Project placement remains manual.
+
+Requirements briefs use optional `requirements_owner: turtle-clarify` or `requirements_owner: turtle-ci-cd`; absence means legacy CLARIFY. Validate ownership before edits, approval, or handoff; unknown, repeated/conflicting, or ambiguous values stop for reconciliation rather than inference from titles/slugs. CLARIFY dispatches CI/CD-owned briefs without edits, including indirect TICKETS fallback; CI/CD routes explicit/legacy CLARIFY briefs back. BACKLOG/PLAN consume the same approved brief and route revisions to its resolved owner. The shared format/ownership contract lives in `turtle-clarify/references/artifact_formats.md`.
+
+CI/CD selects one repository-wide or application/service setup after foundation context and resumes its authorized brief. It respects providers, confirms GitHub Actions recommendations and separate hosting choices, defaults to deliberate developer production releases with automatic checks, and verifies current provider capabilities. It writes only setup requirements, keeps critical evidence gaps draft, and recommends BACKLOG separately after consolidated approval. Approval is not working infrastructure, executed validation, or deployment; implementation/design gates and the two state systems remain unchanged. No pipeline configuration or operational CI/CD runtime is added.
 
 ## Public Workflow Guides
 
@@ -139,7 +145,7 @@ The following paths are workflow outputs created when a repository uses Turtle. 
 
 | Generated path | Purpose |
 | --- | --- |
-| `docs/briefs/<feature_slug>_brief.md` | CLARIFY-owned requirements summary and explicit approval metadata. |
+| `docs/briefs/<feature_slug>_brief.md` | Requirements summary/setup specification and explicit approval metadata; resolved CLARIFY or CI/CD owner, absent owner defaults to legacy CLARIFY. |
 | `glossary.md` or established glossary | Confirmed project terminology, recorded incrementally. |
 | `docs/adr/NNNN_<decision_slug>.md` or established convention | Architectural decisions and accepted tradeoffs, separate from backlog tasks. |
 | `docs/backlog.md` | Prioritized backlog, optional TICKETS-owned Feature/Ticket associations, and separately controlled completion state. |

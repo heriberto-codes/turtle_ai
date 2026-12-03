@@ -9,6 +9,8 @@
 - [x] add turtle-clarify requirements clarification skill
 - [x] add turtle-tickets GitHub Issue creation and linking skill
   - Brief: [Approved requirements](briefs/turtle_tickets_brief.md)
+- [x] add turtle-ci-cd CI/CD setup skill
+  - Brief: [Approved requirements](briefs/turtle_ci_cd_brief.md)
 
 ## Architecture Improvements
 

@@ -37,7 +37,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 | Layer | Location | Responsibility |
 | --- | --- | --- |
 | Repository guardrails | `AGENTS.md` | Concise, always-active rules, instruction hierarchy, safety boundaries, and workflow invariants. |
-| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 27 Turtle skills. |
+| Skill contracts | `.agents/skills/*/SKILL.md` | Procedures, inputs, outputs, ownership boundaries, stop conditions, and routing for the 28 working-source Turtle skills. |
 | Shared system contracts | `docs/system/` | Cross-skill workflow, state, design, and global rule definitions. |
 | Foundation context | `architecture.md`, `repo_map.md` | Current system blueprint and repository navigation used by every Turtle phase. |
 | Workflow artifacts | Generated in adopting repositories | Requirements briefs, terminology, ADRs, backlog, design evidence, plans, analysis, and completed feature records that carry context and state between invocations. |
@@ -47,7 +47,7 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 
 ```text
 .
-|-- .agents/skills/       # 27 repo-scoped Codex skill contracts
+|-- .agents/skills/       # 28 repo-scoped Codex skill contracts in working source
 |-- assets/               # README and brand imagery
 |-- docs/guides/          # Public workflow guides
 |-- docs/releases/        # Release status, changes, and migration notes
@@ -73,6 +73,7 @@ Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/
 - Shared workflow, state, design, and safety documentation.
 - File naming, artifact ownership, and transition contracts.
 - Bounded staging, commit creation, single-branch push, optional GitHub Issue creation/linking, and optional GitHub PR creation procedures carried out through Codex and repository tooling.
+- CI/CD setup assessment and requirements authorship, with confirmed provider/hosting/release choices and a separate implementation handoff; no pipeline configuration or deployment operation.
 - Public usage documentation and brand assets.
 
 ### Outside Turtle AI
@@ -90,7 +91,7 @@ Turtle does not provide an application runtime, API, database, authentication or
 | Phase | Skills | Architectural role |
 | --- | --- | --- |
 | Foundation | `turtle-agents`, `turtle-architecture`, `turtle-repo-map` | Establish repository rules, system structure, and navigation context. |
-| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` | Develop grounded understanding, clarify requirements, persist candidate work, and optionally associate one backlog item with a GitHub Issue. |
+| Discovery | `turtle-ideate`, `turtle-clarify`, `turtle-ci-cd`, `turtle-backlog`, `turtle-tickets` (optional), `turtle-analyze` | Develop grounded understanding, clarify general or CI/CD setup requirements, persist candidate work, and optionally associate one backlog item with a GitHub Issue. |
 | Optional design | `turtle-design-next`, `turtle-design-audit`, `turtle-design-mockup`, `turtle-design-checkpoint` | Produce and approve isolated design evidence without changing production code. |
 | Planning | `turtle-plan` | Convert one backlog item, its approved requirements brief when associated, and any approved design into an atomic implementation plan. |
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` | Implement one plan step through correctness, comprehension, testing, recovery, and controlled state transition. |
@@ -121,11 +122,21 @@ Turtle uses repository files as durable coordination boundaries.
 
 ### Requirements context
 
-`turtle-clarify` owns `docs/briefs/<feature_slug>_brief.md`, confirmed project terminology in `glossary.md` (or the established glossary), and qualifying architectural decision records under `docs/adr/`. It asks one question at a time and requires explicit approval of the consolidated brief. Material requirements revisions reset its status to draft. Brief approval is document metadata, not a third workflow controller or implementation completion state.
+Requirements briefs use `docs/briefs/<feature_slug>_brief.md`. Optional `requirements_owner` identifies `turtle-clarify` or `turtle-ci-cd`; absent metadata means legacy CLARIFY ownership and does not require rewriting old briefs. New CI/CD setup briefs explicitly record their owner. CLARIFY additionally owns confirmed terminology in `glossary.md` (or the established glossary) and qualifying ADRs under `docs/adr/`; CI/CD writes only its authorized brief. Both ask one question at a time, preserve decisions on resumption, and require explicit approval of the consolidated brief. Material revisions reset status to draft and clear current approval metadata. Brief approval is document metadata, not a third workflow controller or implementation completion state.
 
-BACKLOG creates or reuses an item with a relative brief link; PLAN reads and retains the same approved requirements and relevant ADRs. Draft/missing/ambiguous approval and blocking questions stop this handoff. Existing ideation and approved-design paths remain supported. Requirements approval cannot replace design approval or authorize implementation; conflicts require reconciliation through the owning skills.
+Validate ownership before edits, approval, or handoff. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation; subject matter and slugs never transfer it. Briefs about building the CI/CD skill remain CLARIFY-owned when unmarked. CLARIFY stops and recommends CI/CD for CI/CD-owned briefs, including indirect TICKETS fallback; CI/CD similarly routes explicit/legacy CLARIFY briefs back without edits. BACKLOG/PLAN validate owner metadata and route incomplete/materially changed requirements to the resolved authoring skill, never silently taking ownership or bypassing a draft through another source. Inaccessible briefs/ownership remain blockers. This dispatch preserves existing ticket contracts and generic owner-based TEST/DEBUG recovery.
+
+BACKLOG creates or reuses an item with a relative brief link; PLAN reads and retains the same approved requirements and relevant ADRs. Draft/missing/ambiguous approval, blocking questions, and unverified critical assumptions stop this handoff. Existing ideation and approved-design paths remain supported when no brief is associated. Requirements approval cannot replace design approval or authorize implementation; conflicts require reconciliation through the owning skills.
 
 In a brief-based handoff, its recorded snake_case `feature_slug` is the canonical identity shared by brief, design, and plan. BACKLOG preserves it and PLAN reconciles it before selecting artifact paths or checking design approval. Conflicting explicit slugs, brief filenames, or known existing artifact identities stop the handoff; a different backlog title cannot bypass design evidence by changing the lookup directory.
+
+### CI/CD setup requirements
+
+`turtle-ci-cd` runs in Discovery after foundation context for one selected repository-wide or application/service scope. It resolves ambiguous targets before writing, inspects stack/commands/CI/hosting/releases, and resumes the same brief and identity. It respects existing providers, recommends GitHub Actions with confirmation for GitHub without CI, and treats missing applicable hosting as a separate documented developer choice based on application needs, budget, and constraints. Other CI providers retain explicit limits on detailed support; current official documentation supports provider-specific advice rather than fixed prices or universal account promises.
+
+Default recommendations are automatic checks and a deliberate developer production release action after required checks. Automatic production deployment requires explicit selection; manual release triggers and protected-environment reviewer approval are distinct capabilities to verify. The brief covers applicable commands/triggers, builds/artifacts, environments/releases, credential names/purposes and permissions without values, costs, prerequisites, observable post-deployment checks, and recovery limits. Missing commands remain visible gaps; non-applicable hosting/deployment sections are explained. Critical unsupported details or unverified assumptions keep requirements draft.
+
+The existing brief is the setup specification; no additional controller, registry, or specification file exists. Consolidated approval recommends a separate BACKLOG invocation and stops, preserving BACKLOG -> PLAN -> implementation and independent design gates. Approval proves neither executed checks nor working infrastructure/deployment. The skill never changes configuration/tests, installs dependencies, provisions accounts/infrastructure, changes credentials/permissions, executes checks/pipelines/releases/rollbacks, merges, publishes releases, or changes completion state.
 
 ### Optional ticket associations
 
@@ -174,7 +185,7 @@ Each invocation authorizes only its named action when scope is clear. A bare `tu
 | `AGENTS.md` | `turtle-agents` | Repository conventions and safety constraints. |
 | `architecture.md` | `turtle-architecture` | Current structural blueprint and constraints. |
 | `repo_map.md` | `turtle-repo-map` | High-level navigation and protected paths. |
-| `docs/briefs/<feature_slug>_brief.md` | `turtle-clarify` | Requirements summary and explicit draft/approved metadata. |
+| `docs/briefs/<feature_slug>_brief.md` | Resolved `turtle-clarify` or `turtle-ci-cd` owner; absent metadata means legacy CLARIFY | Requirements summary/setup specification and explicit draft/approved metadata. |
 | `glossary.md` or established glossary | `turtle-clarify` during clarification | Confirmed project-specific terminology, recorded as resolved. |
 | `docs/adr/NNNN_<decision_slug>.md` or established ADR convention | `turtle-clarify` during clarification | Confirmed choices with costly reversal, surprising context, and real tradeoffs. |
 | `docs/backlog.md` | `turtle-backlog` for items, `turtle-tickets` for Feature/Ticket associations, `turtle-engineer-backlog-update` for completion | Candidate work, optional verified Issue associations, and completed feature state. |

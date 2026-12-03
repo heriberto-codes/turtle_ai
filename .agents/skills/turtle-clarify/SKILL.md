@@ -13,6 +13,7 @@ Turn one selected idea into clear requirements. Ask one question at a time, pres
 - Accept a user idea, selected IDEATE output, existing backlog item, or existing feature brief. If several targets are plausible, ask which one to clarify before writing feature-specific artifacts. Do not invent a target or run ideation automatically.
 - Inspect the relevant implementation and existing requirements, terminology, and ADRs. Read `docs/system/design-workflow.md` and the matching design evidence when design work exists. Distinguish current behavior from proposed behavior and user choices from assumptions.
 - Resolve a concise snake_case `feature_slug`, reusing an existing feature identity when appropriate. Inspect `docs/briefs/<feature_slug>_brief.md` before writing; reuse it for the same feature and avoid overwriting an unrelated brief. Resume from recorded decisions and open questions instead of restarting the interview.
+- Before editing or approving an existing brief, validate requirements ownership using [references/artifact_formats.md](references/artifact_formats.md). Absent `requirements_owner` means legacy `turtle-clarify`; explicit `turtle-clarify` also belongs here. For `turtle-ci-cd`, recommend `$turtle-ci-cd` and stop without rewriting it, including when reached through another skill's CLARIFY fallback. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation. Never infer ownership from CI/CD vocabulary or a feature slug, transfer ownership silently, or create a duplicate to evade it. Briefs about building the Turtle CI/CD skill remain CLARIFY-owned unless explicitly reconciled otherwise.
 
 ## Clarification conversation
 
@@ -28,7 +29,7 @@ Read [references/artifact_formats.md](references/artifact_formats.md) before cre
 
 | Artifact | Purpose and write boundary |
 | --- | --- |
-| `docs/briefs/<feature_slug>_brief.md` | Durable requirements handoff. Capture goal, users, scope, exclusions, behavior, acceptance criteria, constraints, open questions, and relevant links. Default to `draft`. |
+| `docs/briefs/<feature_slug>_brief.md` | CLARIFY-owned durable requirements handoff, subject to the ownership check above. Capture goal, users, scope, exclusions, behavior, acceptance criteria, constraints, open questions, and relevant links. Default to `draft`. |
 | Root `glossary.md` | Confirmed project-specific terms and definitions, written when resolved. Reuse an established glossary path/casing instead of creating a second glossary. |
 | `docs/adr/NNNN_<decision_slug>.md` | Confirmed architectural decisions that are costly to reverse, surprising without context, **and** involve a real tradeoff. All three are required. Reuse existing ADR conventions and equivalent records; do not create an ADR for every answer. |
 

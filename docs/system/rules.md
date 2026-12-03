@@ -4,12 +4,22 @@ These rules protect the workflow from partial execution, unclear ownership, and 
 
 ## Requirements handoff
 
-- CLARIFY owns requirements briefs, confirmed terminology, and qualifying ADRs; it does not write backlog items, implementation plans, design approval, or controller state.
-- A brief-based handoff requires explicit approval of the consolidated requirements and no blocking questions. Material requirements revisions reset the brief to draft and require renewed approval.
+- CLARIFY owns general requirements briefs, confirmed terminology, and qualifying ADRs. CI/CD owns its setup briefs and writes only that artifact. Neither writes backlog items, implementation plans, design approval, controller state, or production configuration during requirements work.
+- Validate optional `requirements_owner` before edits, approval, or handoff: `turtle-clarify` and `turtle-ci-cd` are supported; absence means legacy CLARIFY. Unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation. Do not infer ownership from subject matter/slug, silently transfer it, rewrite legacy briefs solely to add metadata, or create duplicates to bypass it.
+- Route incomplete/materially changed requirements to their resolved owner. CLARIFY stops and recommends CI/CD for CI/CD-owned briefs, including indirect ticket fallback; CI/CD routes explicit/legacy CLARIFY briefs back without edits. Inaccessible/unknown ownership remains a blocker. Ticket contracts stay unchanged.
+- A brief-based handoff requires explicit approval of the consolidated requirements and no blocking questions or unverified critical assumptions. Individual choices do not approve the whole brief. Material requirements revisions reset the brief to draft, clear current approval metadata, and require renewed approval. Associated drafts cannot be bypassed through another source path.
 - BACKLOG preserves existing item text/status and links the approved brief; PLAN reads and retains the same requirements and relevant ADR references.
 - For brief-based handoffs, use the brief's reconciled `feature_slug` before design lookup or plan path selection. A backlog title cannot override it; missing, invalid, or conflicting identity stops the handoff without silently renaming artifacts.
 - Requirements approval does not replace design approval or authorize implementation. Conflicts between a brief and approved design stop handoff for reconciliation through the owning skills.
 - Existing ideation and approved-design paths remain supported; CLARIFY is optional.
+
+## CI/CD requirements boundary
+
+- Resolve one repository-wide or application/service target before target-specific writing. Resume its existing identity and authorized brief; preserve valid decisions and reconcile conflicts first.
+- Respect existing providers. GitHub without CI receives a GitHub Actions recommendation needing confirmation; missing applicable hosting is a separate developer choice. Other providers retain explicit support limits. Consult current official documentation for provider advice and keep critical evidence gaps draft.
+- Default recommendations are automatic checks and a deliberate developer production release action after required checks. Automatic production deployment requires explicit selection; manual triggering and environment reviewer approval are separate capabilities to verify for the relevant account/repository.
+- Record missing commands as prerequisites, explain non-applicable deployment sections, and specify observable verification/recovery with limits. Never retrieve secret values or `.env` contents; record credential names/purposes and necessary permissions only.
+- Setup approval does not prove executed validation, configured infrastructure, deployment, or recoverability. Recommend BACKLOG separately and stop; never automatically invoke another phase or shortcut gates. No configuration/test edits, installations, provisioning, permission/credential changes, workflow/release/rollback execution, merging, release publication, or completion-state changes belong to CI/CD requirements assessment.
 
 ## Optional ticket associations
 

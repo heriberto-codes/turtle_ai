@@ -18,7 +18,10 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | `docs/releases/` | Release notes, publication status, and upgrade guidance. |
 | `docs/system/` | Shared workflow, state, design, and global rule contracts. |
 | `assets/` | README illustrations and Turtle AI logo files. |
-| `.gitignore` | Ignores macOS `.DS_Store` metadata. |
+| `scripts/ci/` | Source-maintainer inventory, metadata, local link/fragment, catalog/distribution, and whitespace validation with pinned Python dependencies; not copied into adopting projects. |
+| `tests/ci/` | Focused metadata, link, catalog, and whitespace validator regressions. |
+| `.github/workflows/repository_ci.yml` | Single stable repository CI job; hosted execution and enforcement await separately authorized rollout. |
+| `.gitignore` | Ignores macOS `.DS_Store`, the root `.venv_ci/` environment, and scoped CI Python caches. |
 
 ## Primary Entry Points
 
@@ -32,6 +35,11 @@ This map provides fast navigation for Turtle AI maintainers and for Turtle skill
 | Assess and approve CI/CD setup requirements before backlog/planning | `.agents/skills/turtle-ci-cd/SKILL.md` and its `references/setup_specification.md` |
 | Create/reuse one GitHub Issue for a selected backlog item | `.agents/skills/turtle-tickets/SKILL.md` and its `references/ticket_contract.md` |
 | Plan, implement, and finalize a feature | `docs/guides/planning_workflow.md` |
+| Set up local source-repository validation and check skill metadata | `docs/guides/repository_ci.md` and `scripts/ci/check_metadata.py` |
+| Check local Markdown/HTML links and supported fragments | `docs/guides/repository_ci.md` and `scripts/ci/check_links.py` (`python scripts/ci/check_links.py`) |
+| Check current skill rosters and installation/distribution requirements | `docs/guides/repository_ci.md` and `scripts/ci/check_catalog.py` (`python scripts/ci/check_catalog.py`) |
+| Check final newlines and trailing whitespace while preserving Markdown hard breaks | `docs/guides/repository_ci.md` and `scripts/ci/check_whitespace.py` (`python scripts/ci/check_whitespace.py`) |
+| Understand repository CI, reproduce checks, and prepare protection/manual release validation | `.github/workflows/repository_ci.yml` and `docs/guides/repository_ci.md` |
 | Stage reviewed changes, create a commit, or publish existing commits | `.agents/skills/turtle-engineer-add/SKILL.md`, `.agents/skills/turtle-engineer-commit/SKILL.md`, `.agents/skills/turtle-engineer-push/SKILL.md` |
 | Prepare PR text or optionally open a GitHub PR after push | `.agents/skills/turtle-engineer-pull-request/SKILL.md` |
 | Apply repository-wide maintenance rules | `AGENTS.md` |
@@ -107,8 +115,24 @@ CI/CD selects one repository-wide or application/service setup after foundation 
 | Path | Responsibility |
 | --- | --- |
 | `docs/guides/planning_workflow.md` | Engineering Workflow guide covering backlog selection, planning, design approval requirements, feature-branch guidance, and the implementation, recovery, resumption, and finalization shared by both paths, including optional GitHub PR creation. |
+| `docs/guides/repository_ci.md` | Maintainer setup, tracked-file inventory, diagnostics, validator rules, local/CI commands and failure behavior, separate protection/readback rollout, and manual release readiness/recovery. |
 
 Public guides support readers of the README; they are separate from the four shared system documents required during installation.
+
+## Repository Maintenance
+
+| Path | Responsibility |
+| --- | --- |
+| `scripts/ci/common.py` | Sorted Git inventory, selected working-tree reads, isolated fixture root/file-list support, and shared diagnostic/count reporting. |
+| `scripts/ci/check_metadata.py` | Repository-root command for safe initial YAML frontmatter, duplicate keys/names, required string fields, and directory/name consistency. |
+| `scripts/ci/check_links.py` | Repository-root command for inventoried Markdown/HTML targets and supported heading/HTML fragments; skips code examples and external URLs without network requests. |
+| `scripts/ci/check_catalog.py` | Repository-root command comparing current skill rosters, counts, installation versions, required system/license files, and supporting-reference targets; preserves historical claims without fetching releases. |
+| `scripts/ci/check_whitespace.py` | Repository-root command for final newlines and trailing spaces/tabs; permits two-space Markdown hard breaks and skips explicit binary file types without decoding them. |
+| `scripts/ci/requirements.txt` | Pinned Python 3.13 YAML/Markdown maintenance parser dependencies and their runtime dependencies. |
+| `tests/ci/` | Standard-library regression tests for all four validators, using isolated temporary fixtures. |
+| `.github/workflows/repository_ci.yml` | **Turtle repository CI** on PRs targeting `main` and pushes to `main`; pinned actions, Python 3.13, read-only permissions, checked-SHA logs, four failure-preserving validators, and regression discovery within a 15-minute timeout. |
+
+These scripts read repository inputs without modifying workflow state. Intended new inputs and link targets must be staged to enter the Git inventory; fixture file lists avoid modifying the actual index. Automated checks do not establish contract/scenario correctness or satisfy human gates. After successful setup, remaining CI validators/tests continue after an earlier validation failure while retaining the failed job result; cancellation/setup failure leaves validation incomplete. No custom secrets, artifact uploads, cache service, release automation, or deployment is included. Hosted CI results and strict required-check enforcement including administrators remain unverified pending separate publication/protection rollout. Manual releases require maintainer inspection of passing CI for the exact revision; CI does not mechanically enforce release publication.
 
 ## Release Notes
 
@@ -142,7 +166,7 @@ Public guides support readers of the README; they are separate from the four sha
 
 ## Repository-Owned vs. Generated Artifacts
 
-The source repository owns the skill contracts, shared documentation, public workflow guides, release notes, foundation documents, README, and assets listed above.
+The source repository owns the skill contracts, shared documentation, public workflow guides, release notes, foundation documents, maintenance scripts and dependency pins, README, and assets listed above.
 
 The following paths are workflow outputs created when a repository uses Turtle. They are documented contracts but are not permanent source modules in this repository:
 
@@ -183,7 +207,7 @@ Do not treat an absent generated path as a missing Turtle source component unles
 
 ## Notes
 
-- There are no client, server, API, data, migration, build-output, or deployment directories in this repository.
-- There is no repo-owned automated test or CI directory at present.
+- There are no application client/server, API, data, migration, or deployment components.
+- `scripts/ci/` provides local metadata, link, catalog, and whitespace validation with focused `tests/ci/` regressions and `.github/workflows/repository_ci.yml` wiring. Hosted execution and merge enforcement remain pending separately authorized rollout.
 - Repository files are authoritative when this map or `architecture.md` becomes stale.
 - Update this map when skills, system documents, entry points, tracked directories, or protected paths change.

@@ -1,0 +1,80 @@
+name: Repository CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repository_ci:
+    name: Turtle repository CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the event revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Log the checked revision
+        run: |
+          printf 'Event: %s\nEvent SHA: %s\nChecked-out SHA: ' "$GITHUB_EVENT_NAME" "$GITHUB_SHA"
+          git rev-parse HEAD
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned maintenance dependencies
+        id: dependencies
+        run: |
+          python -m venv .venv_ci
+          .venv_ci/bin/python -m pip install -r scripts/ci/requirements.txt
+          .venv_ci/bin/python --version
+          printf '%s/.venv_ci/bin\n' "$GITHUB_WORKSPACE" >> "$GITHUB_PATH"
+
+      # A status function overrides the implicit success() condition. Earlier
+      # failures stay failed while later checks run after successful setup.
+      - name: Check skill metadata
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/ci/check_metadata.py
+
+      - name: Check local links and fragments
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/ci/check_links.py
+
+      - name: Check catalog and distribution
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/ci/check_catalog.py
+
+      - name: Check whitespace
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/ci/check_whitespace.py
+
+      - name: Run CI regression tests
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          test -s tests/ci/test_metadata.py
+          test -s tests/ci/test_links.py
+          test -s tests/ci/test_catalog.py
+          test -s tests/ci/test_whitespace.py
+          python - <<'PY'
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests/ci", pattern="test_*.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped:
+              print("CI regression validation failed: skipped tests are not allowed.", file=sys.stderr)
+          if result.testsRun == 0:
+              print("CI regression validation failed: no tests ran.", file=sys.stderr)
+          sys.exit(0 if result.wasSuccessful() and result.testsRun > 0 and not result.skipped else 1)
+          PY

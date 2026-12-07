@@ -1,1 +1,4 @@
 .DS_Store
+/.venv_ci/
+/scripts/ci/__pycache__/
+/tests/ci/__pycache__/

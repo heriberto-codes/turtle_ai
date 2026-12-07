@@ -16,5 +16,7 @@
 
 - [x] strengthen turtle-engineer-test with requirements-grounded coverage
   - Brief: [Approved requirements](briefs/turtle_test_requirements_brief.md)
+- [ ] add GitHub Actions CI with required merge checks
+  - Brief: [Approved requirements](briefs/turtle_repository_ci_brief.md)
 
 ## Client Improvements

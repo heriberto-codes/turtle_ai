@@ -1,5 +1,5 @@
 ---
-name: turtle-engineer-execute
+name: invalid_ci_rollout_fixture
 description: Use this to implement exactly the first unchecked step in the active plan file, or apply minimal fixes after VERIFY fails. Do not skip steps, expand scope, modify plan state, update backlog status, test, review, or perform multi-step changes.
 ---
 

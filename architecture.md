@@ -42,16 +42,20 @@ There is no long-running Turtle process. Each invocation loads the applicable in
 | Foundation context | `architecture.md`, `repo_map.md` | Current system blueprint and repository navigation used by every Turtle phase. |
 | Workflow artifacts | Generated in adopting repositories | Requirements briefs, terminology, ADRs, backlog, design evidence, plans, analysis, and completed feature records that carry context and state between invocations. |
 | Public documentation | `README.md`, `docs/guides/`, `docs/releases/`, `assets/` | Product introduction, quick start, workflow summary, reader guides, release and migration notes, branding, and visual documentation. |
+| Repository maintenance | `scripts/ci/`, `tests/ci/`, `.github/workflows/repository_ci.yml` | Read-only Python inventory, metadata, local Markdown/HTML link/fragment, catalog/distribution, and whitespace validation with regression tests and CI wiring for the source repository; separate from the installed workflow. |
 
 ## Repository Structure
 
 ```text
 .
+|-- .github/workflows/    # Repository CI wiring; hosted execution/enforcement pending rollout
 |-- .agents/skills/       # 28 repo-scoped Codex skill contracts in working source
 |-- assets/               # README and brand imagery
 |-- docs/guides/          # Public workflow guides
 |-- docs/releases/        # Release status, changes, and migration notes
 |-- docs/system/          # Shared workflow and state contracts
+|-- scripts/ci/           # Local metadata/link/catalog/whitespace validation and pinned dependencies
+|-- tests/ci/             # Focused maintenance-validator regressions
 |-- AGENTS.md             # Always-active maintenance guardrails
 |-- architecture.md       # This system blueprint
 |-- repo_map.md           # High-level navigation map
@@ -63,6 +67,8 @@ Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/
 
 `docs/guides/` contains public reader guidance, including the Engineering Workflow guide covering planning, implementation, failure recovery, resumption, and feature finalization. These guides are separate from the four shared system documents copied during installation; they do not add installation requirements or change skill contracts.
 
+`docs/guides/repository_ci.md` documents source-maintainer setup, inventory, metadata validation, supported local link/fragment syntax, section-scoped catalog/installation rules, whitespace/binary-file policy, CI failure behavior, protection/readback rollout, and manual release readiness. `scripts/ci/` is repository maintenance infrastructure, not an installed Turtle runtime. Metadata, link, catalog, and whitespace regression tests exist under `tests/ci/`. Repository CI wiring exists; hosted execution and required merge enforcement remain pending the separately authorized rollout.
+
 `docs/releases/` records version scope, compatibility changes, upgrade guidance, and publication status. Unreleased notes describe a proposed release; Git tags and GitHub Releases remain separate publication actions.
 
 ## System Boundaries
@@ -73,7 +79,9 @@ Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/
 - Shared workflow, state, design, and safety documentation.
 - File naming, artifact ownership, and transition contracts.
 - Bounded staging, commit creation, single-branch push, optional GitHub Issue creation/linking, and optional GitHub PR creation procedures carried out through Codex and repository tooling.
-- CI/CD setup assessment and requirements authorship, with confirmed provider/hosting/release choices and a separate implementation handoff; no pipeline configuration or deployment operation.
+- CI/CD setup assessment and requirements authorship through `turtle-ci-cd`, with confirmed provider/hosting/release choices and a separate implementation handoff; that skill performs no pipeline configuration or deployment operation.
+- Source-repository maintenance checks with deterministic Git inventory, safe skill-frontmatter validation, local Markdown/HTML link/fragment validation, current catalog/distribution comparisons, and whitespace validation without network requests.
+- Source-repository GitHub Actions wiring for the validators and regression suite; hosted results and branch protection remain GitHub-owned and require separate rollout evidence.
 - Public usage documentation and brand assets.
 
 ### Outside Turtle AI
@@ -84,7 +92,7 @@ Turtle-generated feature artifacts such as `docs/briefs/`, `glossary.md`, `docs/
 - Application code, frameworks, databases, APIs, tests, and deployment systems in repositories that adopt Turtle.
 - Optional rendering or visual-inspection tools used when producing design mockups.
 
-Turtle does not provide an application runtime, API, database, authentication or authorization service, background worker, deployment target, package build, or telemetry service.
+Turtle's installed workflow does not provide an application runtime, API, database, authentication or authorization service, background worker, deployment target, package build, or telemetry service.
 
 ## Workflow Components
 
@@ -210,13 +218,24 @@ Turtle's security model is procedural. `AGENTS.md` and individual skill boundari
 
 ## Build, Run, and Deployment
 
-Turtle has no compilation, package installation, application startup, environment configuration, or deployment process. It is activated when a compatible Codex environment opens the repository and discovers `.agents/skills/`. Validation consists of checking skill metadata and contracts, Markdown links, repository references, and Git diffs.
+Turtle's installed workflow has no application compilation, startup, or deployment process. It is activated when a compatible Codex environment opens the repository and discovers `.agents/skills/`. Adopting projects install the workflow by copying skills, shared system documents, and the license; they do not need the source repository's maintenance dependencies.
+
+Source maintainers use Python 3.13 in a local `.venv_ci` environment with the runtime dependencies pinned in `scripts/ci/requirements.txt`. `python scripts/ci/check_metadata.py` validates the initial YAML frontmatter of inventoried Turtle skills. `python scripts/ci/check_links.py` validates inventoried Markdown/HTML references and supported heading/HTML anchors using Markdown tokens and standard-library HTML/URL utilities. `common.py` selects sorted Git-tracked paths, reads current working-tree UTF-8 inputs, rejects missing/empty inventories and unsafe input paths, and provides file/line diagnostics and counts. Isolated fixture roots and file lists are supported without changing the real index. New files and link targets must enter the Git inventory before they are included. See the [repository validation guide](docs/guides/repository_ci.md) for setup and exact rules.
+
+`python scripts/ci/check_catalog.py` compares discovered skills with the named current rosters, checks current installation counts and source-version agreement, and checks required system/license files and supporting-reference targets. Section-scoped comparisons preserve upgrade notes, release history, and the older overview illustration. It neither fetches releases nor executes installation instructions.
+
+`python scripts/ci/check_whitespace.py` checks inventoried UTF-8 text for final newlines and trailing spaces/tabs, allowing exactly two trailing spaces on nonblank Markdown lines. Explicit binary file types are skipped without decoding; SVG and extensionless text remain checked. It uses the shared reader and standard library without rewriting files.
+
+`.github/workflows/repository_ci.yml` defines one unconditional **Turtle repository CI** job on `ubuntu-24.04` for pull requests targeting `main` and pushes to `main`, without path/change filters. Full-SHA-pinned checkout/setup actions, checkout without persisted credentials, `contents: read`, Python 3.13, an isolated `.venv_ci`, and a 15-minute timeout bound its execution. Logs identify the event and checked-out revision; PRs check their merge revision and pushes check their pushed revision. After successful dependency setup, all four validators and the regression suite run in separate steps even after an earlier validation failure, unless cancelled; failures remain failed. Setup failures prevent validation and fail the job. No custom secrets, artifact uploads, cache service, release trigger, or deployment is added.
+
+Hosted PR/push results and strict required-check enforcement for administrators remain unverified pending separately authorized publication and protection rollout. The guide requires fresh settings/readback and blocked-merge evidence while preserving existing protections. Maintainers inspect passing checks for the exact source revision before manual release publication; CI does not mechanically gate releases. Contract/scenario review and Git diffs still require separate validation, and automated checks do not replace human workflow gates.
 
 ## Key Dependencies
 
 - A Codex environment that supports repository-scoped skills and `AGENTS.md` instructions.
 - A Git repository that stores skill definitions, system documentation, and generated workflow artifacts.
 - Markdown-compatible tooling for reading and reviewing the contracts.
+- Git, Python 3.13, and pinned PyYAML, markdown-it-py, and mdurl packages for source-maintainer validation only. Metadata validation uses PyYAML; link validation uses markdown-it-py and its mdurl dependency.
 - Host-repository tools required by the software being planned, implemented, tested, or reviewed.
 - Sufficient connected GitHub tools or authenticated GitHub CLI/API access when optional Issue or PR workflows are used; other workflows do not require GitHub.
 
@@ -224,7 +243,7 @@ Turtle has no compilation, package installation, application startup, environmen
 
 - **Contract drift:** duplicated concepts across skills and system documents can diverge without automated cross-contract checks.
 - **Stale foundation context:** inaccurate architecture or navigation files can misdirect every downstream phase that reads them.
-- **Limited automated validation:** this repository does not currently contain a repo-owned contract test harness or continuous-integration workflow.
+- **Limited automated validation:** local metadata/link/catalog/whitespace validation, focused regression tests, and repository CI wiring exist. Hosted results and required merge-check enforcement remain unverified until separate rollout; static success does not establish workflow-contract correctness.
 - **Conversational gate evidence:** some verification, comprehension, and testing results exist primarily in the active conversation rather than durable per-step records.
 - **Tool-dependent design verification:** preview rendering and visual inspection depend on capabilities available in the host environment.
 

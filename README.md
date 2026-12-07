@@ -261,7 +261,11 @@ Skill procedures define each phase's operational behavior. Repository files rema
 
 ## Current Limitations
 
-Turtle is an instruction-based workflow carried out by Codex, with human review and file-based state. It does not mechanically enforce every gate or guarantee bug-free or secure code. Some gate evidence lives in the conversation, so a new chat may need to re-establish it. This source repository currently has no automated contract-test suite or CI workflow, and mockup previews depend on the tools available in your environment. See [architectural risks](architecture.md#known-risks) for the current maintenance concerns.
+Turtle is an instruction-based workflow carried out by Codex, with human review and file-based state. It does not mechanically enforce every gate or guarantee bug-free or secure code. Some gate evidence lives in the conversation, so a new chat may need to re-establish it. This source repository provides static validators, focused regression tests, and a CI workflow; hosted execution and merge enforcement still require the separate rollout. Automated checks do not establish contract/scenario correctness, and mockup previews depend on the tools available in your environment. See [architectural risks](architecture.md#known-risks) for the current maintenance concerns.
+
+## Maintaining This Repository
+
+Source maintainers can follow the [Repository Validation guide](docs/guides/repository_ci.md) to set up Python 3.13, run all four validators and their regression suite locally, and follow the protection/readback runbook. The [Repository CI workflow](.github/workflows/repository_ci.yml) defines the **Turtle repository CI** job for PRs targeting `main` and pushes to `main`, with a read-only token and failure-preserving checks. Publication, hosted validation, and required checks including administrator enforcement remain separate pending rollout work. Maintainers must inspect passing CI for the exact revision before manually publishing a release; this workflow does not automate or mechanically gate releases. Maintenance dependencies are separate from the material installed into your project, and all human workflow gates remain required.
 
 ## Documentation
 
@@ -272,6 +276,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Workflow Reference](docs/system/workflow.md)
 - [Design Workflow](docs/system/design-workflow.md)
 - [Engineering Workflow](docs/guides/planning_workflow.md)
+- [Repository Validation](docs/guides/repository_ci.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
 - [v2.3.0 Release Notes and Upgrade Guide](docs/releases/v2_3_0.md)

@@ -1,0 +1,4 @@
+# Maintenance tooling for Python 3.13; no optional parser extras.
+PyYAML==6.0.4
+markdown-it-py==4.3.0
+mdurl==0.1.2

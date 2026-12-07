@@ -44,7 +44,7 @@ Both foundation documents are required. If either is missing, stop and route to 
 ## Top-Level
 - list relevant directories and key files
 
-## Client 
+## Client
 - list relevant directories and key files
 
 ## Server (API)

@@ -7,7 +7,10 @@ description: Review staged changes, generate an accurate commit message, and cre
 
 Own only committing: review the index, prepare an accurate message, create one ordinary commit, verify it, and stop. Invoking this skill authorizes that commit when scope is clear; do not request a second approval for the same action. Honor an explicit message-only request and platform permission requirements. Never stage files or push as part of this skill.
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

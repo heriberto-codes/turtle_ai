@@ -7,9 +7,13 @@ description: Create or reuse one GitHub Issue for a selected Turtle backlog item
 
 Turn one selected existing backlog item into a linked GitHub Issue, then stop. A normal invocation authorizes creation or unchanged reuse and the verified local association when scope and destination are clear; do not request another approval for that same action. Honor preview requests and platform permissions. This is optional and may run before planning or implementation; do not require completed gates, a clean checkout, or a published implementation branch.
 
+## Foundation context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 ## Read and select
 
-- Read `AGENTS.md` (legacy `agents.md` only if uppercase is absent), `architecture.md`, `repo_map.md`, `docs/backlog.md`, and the ticket sections of `docs/system/workflow.md` and `docs/system/state.md`.
+- Read `AGENTS.md` (legacy `agents.md` only if uppercase is absent), `docs/backlog.md`, and the ticket sections of `docs/system/workflow.md` and `docs/system/state.md`; load `architecture.md` and `repo_map.md` under the foundation context rule above.
 - Read [references/ticket_contract.md](references/ticket_contract.md) for identity, matching, artifact formats, and failure recovery before preparing a proposal or writing anything.
 - Use the explicitly selected item or a supplied feature identity that uniquely identifies one existing item. Otherwise use the conversation's clearly selected existing item only when unambiguous; ask when selection is missing or ambiguous. Never default to the first unchecked item, invent an item, batch work, or proceed to another item.
 - Inspect its metadata and associated requirements, including any matching unlinked brief. Resolve ambiguity rather than ignoring a possible brief. An associated brief must exist, be explicitly approved with status `approved`, and have no blocking questions or identity conflicts. Otherwise stop and route to `$turtle-clarify`. A sufficiently detailed item with no associated brief can stand alone; an implementation plan is not required. Preserve independent design and implementation gates; ticket creation grants neither approval.

@@ -7,7 +7,10 @@ description: Create a GitHub pull request for completed, pushed Turtle work, opt
 
 Own only preparing PR text and creating one GitHub pull request from an existing published branch. This is an optional finalization step; direct-push workflows remain valid. Invoking this skill authorizes PR creation when scope and destination are clear, without a second approval for the same action. Honor preview-only requests and platform permissions. Report the proposal, perform the named action once, verify it, and stop without automatically invoking another skill.
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

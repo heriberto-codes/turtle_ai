@@ -7,7 +7,10 @@ description: Inspect the current branch, destination, and outgoing commits, then
 
 Own only publishing existing commits on the current branch. Invoking this skill authorizes an ordinary single-branch push when the scope and destination are clear, including when the local or destination branch is `main` or `master`. Honor preview-only requests and platform permission requirements. Report the intended action, perform it once, verify the result, and stop; never automatically invoke another skill.
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

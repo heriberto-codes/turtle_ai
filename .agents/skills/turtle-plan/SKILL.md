@@ -3,7 +3,10 @@ name: turtle-plan
 description: Use this to generate a concise, repo-aligned implementation plan for a selected backlog item, or the next unchecked backlog item when none is provided. Produces atomic, checkbox-based steps scoped to the current feature. Do NOT write code or modify backlog state.
 ---
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - architecture.md
 - repo_map.md
@@ -115,7 +118,7 @@ Planning blocked. Complete $turtle-design-checkpoint for this feature first.
 Use `approved-design.md` as the source of truth for approved user experience, hierarchy, responsive behavior, components, assets, and accepted tradeoffs. Use `architecture.md` and repository code as the source of truth for technical implementation. Record conflicts or unresolved questions in the plan instead of silently overriding either source.
 
 ## Before planning
-- read `AGENTS.md`, `architecture.md`, `repo_map.md`, and `docs/backlog.md`
+- read `AGENTS.md` and `docs/backlog.md`; obtain `architecture.md` and `repo_map.md` under the foundation context rule above
 - determine `selected_backlog_item` using manual inputs or auto-selection
 - resolve and validate any associated requirements brief, then reconcile the canonical `feature_slug` before design lookup, plan path selection, or generating steps
 - extract the current system architecture from `architecture.md`
@@ -138,7 +141,7 @@ You are a Staff Software Engineer planning a feature.
 
 Before planning:
 - Inspect repository structure
-- Review `architecture.md`, `repo_map.md`, and `AGENTS.md`
+- Read `AGENTS.md`; review `architecture.md` and `repo_map.md` obtained under the foundation context rule above
 - Use these as the source of truth
 
 Responsibilities

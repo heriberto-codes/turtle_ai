@@ -18,5 +18,7 @@
   - Brief: [Approved requirements](briefs/turtle_test_requirements_brief.md)
 - [x] add GitHub Actions CI with required merge checks
   - Brief: [Approved requirements](briefs/turtle_repository_ci_brief.md)
+- [x] reduce Turtle foundation document size and repeated context loading
+  - Brief: [Approved requirements](briefs/turtle_token_efficiency_brief.md)
 
 ## Client Improvements

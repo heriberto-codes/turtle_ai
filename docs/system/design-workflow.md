@@ -10,6 +10,10 @@ DESIGN AUDIT -> SECTION MOCKUPS -> PAGE ASSEMBLY -> DESIGN CHECKPOINT -> BACKLOG
 
 The workflow preserves Turtle AI's ownership principle: AI may inspect, propose, and visualize, but the user decides which direction may move into planning.
 
+## Foundation context
+
+The controller and specialists apply [foundation context reuse](rules.md#foundation-context-reuse) only to `architecture.md` and `repo_map.md`, checking repository/file fingerprints on each invocation and reading fresh when matching context/evidence is unavailable. Preserve their existing missing-foundation fallbacks. This allowance does not cover `workflow-state.md`, audits, specifications, mockups, checkpoints, approval artifacts, or requirements briefs; current workspace inspection, explicit user decisions, and single-writer ownership remain required.
+
 ## When It Applies
 
 Use the design workflow when a feature materially changes a page, screen, user journey, visual system, or interaction pattern.

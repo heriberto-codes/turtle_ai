@@ -7,7 +7,10 @@ description: Stage reviewed changes relevant to the requested Turtle work using 
 
 Own only staging: inspect the requested work, identify its files, update the Git index, report the result, and stop. Invoking this skill authorizes staging when scope is clear; do not request a second approval for the same action. Honor explicit preview-only requests and platform permission requirements.
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

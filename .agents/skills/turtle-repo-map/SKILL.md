@@ -13,11 +13,14 @@ Use when creating or refreshing a high-level navigation map of the repository.
 - important entry points
 - documentation locations
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`
 
-Both foundation documents are required. If either is missing, stop and route to `turtle-agents` or `turtle-architecture` before creating the repository map.
+`AGENTS.md` and `architecture.md` are required. If either is missing, stop and route to `turtle-agents` or `turtle-architecture` before creating the repository map.
 
 ## Output expected
 - `repo_map.md`
@@ -28,7 +31,7 @@ Both foundation documents are required. If either is missing, stop and route to 
 
 ## Before writing
 - check if repo_map.md exists in the project root
-- if it exists, read it and preserve its structure while extending it incrementally
+- if it exists, obtain its contents under the foundation context rule above and preserve its structure while extending it incrementally
 - prefer editing existing sections over creating new ones; avoid duplication
 - if it does not exist, create it
 
@@ -38,6 +41,15 @@ Both foundation documents are required. If either is missing, stop and route to 
 - prioritize clarity and high-level navigation over detail
 - keep descriptions concise and scannable
 - if documentation conflicts with code, treat code as source of truth
+
+## Concise generation and refresh
+
+- Focus on actual paths, module responsibilities, entry points, generated-artifact locations, and protected paths. Distinguish existing source from conditional workflow outputs or planned components.
+- Use the section list below only where relevant; do not invent client/server/data folders or list generic protected paths as existing project directories.
+- Link to authoritative procedures and the architecture blueprint instead of repeating workflow steps or architectural explanations. Keep necessary navigation and protection constraints local when no authoritative reference exists.
+- On refresh, preserve valid project-specific facts, useful structure, and inbound anchors; consolidate duplicate descriptions and update only affected navigation.
+- Read linked detail only when relevant to the task. Links add no blanket reading requirement; preserve the required-context contract and bootstrap behavior above.
+- Keep the map concise for the project's needs; Turtle's source-repository character target is not a universal adopting-project cap.
 
 ## Repository Navigation Map
 

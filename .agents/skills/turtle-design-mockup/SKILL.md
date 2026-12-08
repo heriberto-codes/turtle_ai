@@ -3,7 +3,10 @@ name: turtle-design-mockup
 description: Use this after a Turtle design audit to create or revise isolated, editable visual mockups and an implementation-oriented design specification. Do not use it to modify production code or approve a design for planning.
 ---
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

@@ -28,6 +28,8 @@ This order is also the bootstrap contract for a new project:
 
 Begin a fresh Codex session after creating or changing repository instructions. When adopting Turtle in another project, copy the skill folders and all four shared system documents, then generate that project's foundation context; see the [README setup guide](https://github.com/heriberto-codes/turtle_ai#install-turtle-in-your-project).
 
+Foundation loading on every skill invocation follows [foundation context reuse](rules.md#foundation-context-reuse): fingerprint-check the same repository/file and reuse only matching available contents; otherwise read fresh, preserving bootstrap above. This applies only to `architecture.md` and `repo_map.md`; all current-artifact, code, approval/gate, Git, and remote checks retain their phase-specific freshness requirements. No blanket linked-document read is added.
+
 ## Discovery
 
 Use discovery when direction, scope, or repository context is unclear.

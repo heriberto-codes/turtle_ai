@@ -3,7 +3,10 @@ name: turtle-engineer-execute
 description: Use this to implement exactly the first unchecked step in the active plan file, or apply minimal fixes after VERIFY fails. Do not skip steps, expand scope, modify plan state, update backlog status, test, review, or perform multi-step changes.
 ---
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - architecture.md
 - repo_map.md
@@ -35,7 +38,7 @@ The current step remains unchecked until the full validation loop passes and `$t
 Implementation must follow the system structure documented in `architecture.md`.
 
 Before coding or fixing:
-- read `architecture.md`
+- obtain `architecture.md` under the foundation context rule above
 - confirm the current step aligns with the documented architecture
 - prefer existing repository patterns over introducing new patterns
 - do not introduce new frameworks, directories, abstractions, or architectural layers unless the current plan step explicitly requires it
@@ -101,7 +104,7 @@ Current step detection (REQUIRED):
 
 ## Before coding
 - read docs/plans/<feature_slug>_plan.md and identify the FIRST unchecked step
-- read architecture.md and repo_map.md
+- obtain architecture.md and repo_map.md under the foundation context rule above
 - inspect only the relevant existing code for this step
 - do not modify plan state; this step remains unchecked
 
@@ -235,7 +238,7 @@ Current step detection (REQUIRED):
 
 ## Before fixing
 - read docs/plans/<feature_slug>_plan.md and detect current step (first unchecked)
-- read `AGENTS.md`, `architecture.md`, and `repo_map.md`
+- read `AGENTS.md`; obtain `architecture.md` and `repo_map.md` under the foundation context rule above
 - review latest VERIFY findings and prior changes
 - do not modify plan state; this step remains unchecked
 

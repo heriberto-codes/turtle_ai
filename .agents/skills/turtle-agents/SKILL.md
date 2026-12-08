@@ -7,6 +7,10 @@ description: Use this when creating, migrating, or updating AGENTS.md to define 
 
 Use at repository setup time or whenever project rules, conventions, or safety constraints need to be created or refreshed.
 
+## Foundation context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 ## Inspect first
 
 - repository structure, configuration, and existing conventions

@@ -13,7 +13,10 @@ Use when creating or refreshing the system blueprint for the repository.
 - frameworks and services detected in repo
 - known integrations and constraints
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `repo_map.md` when present
 
@@ -34,7 +37,7 @@ This is a living document designed to give agents and engineers a fast, accurate
 
 Before writing:
 - check if architecture.md exists in the project root
-- if it exists, read it and preserve its structure while extending it incrementally
+- if it exists, obtain its contents under the foundation context rule above and preserve its structure while extending it incrementally
 - prefer editing existing sections over creating new ones; avoid duplication
 - if it does not exist, create it
 
@@ -50,6 +53,15 @@ Rules
 - do NOT assume future or planned features are implemented
 - prioritize actual code and repository structure over documentation
 - if architecture.md conflicts with code, treat code as source of truth
+
+## Concise generation and refresh
+
+- Focus on components, interactions, data/request flow, ownership, constraints, and dependencies that exist in this project.
+- Use the section list below as prompts, not a requirement to emit empty or irrelevant sections. State important absences briefly; do not invent components to fill a template.
+- Link to authoritative skills, runbooks, or system contracts for procedures instead of copying them. Keep a compact local statement of essential constraints/ownership; if no authoritative detail exists, preserve the necessary facts here.
+- On refresh, preserve valid project facts, useful structure, and inbound anchors while consolidating duplicated explanations. Prefer targeted edits; do not replace established content with a generic blueprint.
+- Keep navigation detail in `repo_map.md`. Read linked procedures only when relevant to the current task; links add no blanket reading requirement.
+- Size the document to the project's needs. Turtle's source-repository character target is not a universal limit for adopting projects. Preserve the required-context contract and missing-file/bootstrap behavior above.
 
 Save path:
 architecture.md

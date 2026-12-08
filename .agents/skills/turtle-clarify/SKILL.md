@@ -7,9 +7,13 @@ description: Clarify one selected feature idea or existing requirement through r
 
 Turn one selected idea into clear requirements. Ask one question at a time, preserve the user's decisions, and stop at a requirements handoff.
 
+## Foundation context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 ## Read and select
 
-- Read `AGENTS.md` (or legacy `agents.md` only when uppercase is absent), `architecture.md`, `repo_map.md`, and the discovery and requirements handoff sections of `docs/system/workflow.md`.
+- Read `AGENTS.md` (or legacy `agents.md` only when uppercase is absent) and the discovery and requirements handoff sections of `docs/system/workflow.md`; load `architecture.md` and `repo_map.md` under the foundation context rule above.
 - Accept a user idea, selected IDEATE output, existing backlog item, or existing feature brief. If several targets are plausible, ask which one to clarify before writing feature-specific artifacts. Do not invent a target or run ideation automatically.
 - Inspect the relevant implementation and existing requirements, terminology, and ADRs. Read `docs/system/design-workflow.md` and the matching design evidence when design work exists. Distinguish current behavior from proposed behavior and user choices from assumptions.
 - Resolve a concise snake_case `feature_slug`, reusing an existing feature identity when appropriate. Inspect `docs/briefs/<feature_slug>_brief.md` before writing; reuse it for the same feature and avoid overwriting an unrelated brief. Resume from recorded decisions and open questions instead of restarting the interview.

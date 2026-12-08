@@ -2,6 +2,10 @@
 
 Turtle AI has two explicit state systems: an optional Design Workflow State for pre-planning design decisions and the Plan-Driven State System for implementation.
 
+## Foundation context evidence
+
+[Foundation context reuse](rules.md#foundation-context-reuse) uses conversation-local repository/file identity, available contents, and matching SHA-256 evidence for `architecture.md` and `repo_map.md` only. It creates no persisted state or controller. Missing context/evidence or a repository switch requires fresh reads; preserve optional bootstrap. Plans, design/controller artifacts, briefs, gate evidence, Git state, and remote checks remain subject to their existing current-state detection and freshness rules.
+
 ## Requirements approval metadata
 
 Requirements briefs live at `docs/briefs/<feature_slug>_brief.md`. Optional `requirements_owner` is `turtle-clarify` or `turtle-ci-cd`; absence means legacy CLARIFY ownership without requiring a metadata rewrite. New CI/CD setup briefs explicitly record their owner. Validate ownership before edits, approval, or handoff; unknown, repeated/conflicting, or ambiguous ownership stops for reconciliation. Titles, subject matter, and slugs do not transfer ownership. CLARIFY dispatches CI/CD-owned briefs to CI/CD without rewriting them, including on indirect ticket fallback; CI/CD routes explicit/legacy CLARIFY briefs back without edits. Consumers route incomplete/materially changed requirements to the resolved owner, never silently change metadata or bypass an associated draft. Inaccessible briefs/ownership remain explicit blockers.

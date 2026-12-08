@@ -3,7 +3,10 @@ name: turtle-design-audit
 description: Use this to inspect an existing user interface, frontend implementation, or design system and create an evidence-based design audit before mockup work. Do not use it to generate mockups, approve a direction, or modify production code.
 ---
 
-## Always read
+## Required context
+
+Load `architecture.md` and `repo_map.md` under [foundation context reuse](../../../docs/system/rules.md#foundation-context-reuse) on every invocation: check repository/file fingerprints, reuse only matching available context, otherwise read fresh. This qualifies later foundation-read instructions too; preserve the missing-file rules below and all other input/gate freshness requirements.
+
 
 - `AGENTS.md` (or legacy `agents.md` only when `AGENTS.md` is absent)
 - `architecture.md`

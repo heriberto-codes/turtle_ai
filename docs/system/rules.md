@@ -2,6 +2,21 @@
 
 These rules protect the workflow from partial execution, unclear ownership, and invalid state transitions.
 
+## Foundation context reuse
+
+This rule applies only to `architecture.md` and `repo_map.md`. Read this section when loading those inputs for each skill invocation; it does not require reading every system document or following every foundation link.
+
+1. Resolve the current repository root and each applicable foundation file's identity (resolved root plus repository-relative file path). On every skill invocation, check a SHA-256 content fingerprint for each present file using available standard-library tooling. Hash only these two files; timestamps, size, or a remembered digest alone cannot establish reusable context.
+2. Reuse a file's contents only when they remain available in the current conversation and prior comparison evidence binds those exact contents to the same repository/file identity and matching current digest. On unchanged reuse, emit only repository/file identity and digest evidence, not the full document again. Evaluate each file independently.
+3. Otherwise read fresh contents and establish matching evidence. A fresh session, compaction losing contents, missing prior fingerprint evidence, a changed fingerprint, or a repository switch requires a fresh read. A switch requires fresh context even if filenames and digests match another repository. Never recover contents from a digest.
+4. Bind the digest to the contents actually read: read one byte snapshot, compute SHA-256 from that snapshot, decode it as UTF-8 for context, and retain its repository/file identity and digest in the conversation. Recheck the current file's digest after the read before treating that context as current. Do not attach a separately obtained digest to unrelated contents. A mismatch invalidates reuse; obtain a fresh matching snapshot. If edits keep the file unstable, report that current context could not be established and use the skill's existing stop/routing rule.
+5. If fingerprint checking fails, attempt a fresh read rather than claiming reuse. A successful fresh read can supply the current invocation's context; without matching digest evidence it cannot authorize later reuse. If required contents cannot be obtained, report the limitation and follow the owning skill's existing stop/routing rule. Preserve each skill's optional/missing-file behavior: AGENTS may run first without either file; ARCHITECTURE may precede the map; REPO MAP requires AGENTS and architecture, and may create its absent output. Existing design-skill missing-context fallbacks remain available.
+6. After editing a foundation file, prior contents/evidence no longer qualify. Obtain the edited contents and matching fingerprint evidence before later reuse; an edit or successful write alone does not establish that evidence.
+
+Fingerprints are temporary conversation evidence, not authorization, comprehension, workflow state, or a persistent cache. Add no cache file, registry, helper dependency, or state controller. Lost evidence falls back to a read.
+
+This allowance does not cover `AGENTS.md`, skill procedures, shared system documents (including this rule), active plans, changing code, briefs, design artifacts/approvals, gate evidence, Git state, or remote checks. Preserve every phase's existing reads, inspections, current-step detection, approvals, comprehension gate, single-writer ownership, and freshness checks for those inputs. Read linked detail only as needed for the current phase; foundation reuse cannot establish a passed gate.
+
 ## Requirements handoff
 
 - CLARIFY owns general requirements briefs, confirmed terminology, and qualifying ADRs. CI/CD owns its setup briefs and writes only that artifact. Neither writes backlog items, implementation plans, design approval, controller state, or production configuration during requirements work.

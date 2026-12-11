@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "turtle-agents": {
+      "purpose": "when-to-use",
+      "example_context": "inspect-first",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "README.md",
+        "section": "set-up-your-project-foundation"
+      }
+    },
+    "turtle-analyze": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": "state-awareness-critical"
+    },
+    "turtle-architecture": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "README.md",
+        "section": "set-up-your-project-foundation"
+      }
+    },
+    "turtle-backlog": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "planning"
+      },
+      "example_prompt": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "cicd-setup-requirements",
+        "first_line": "$turtle-backlog use the approved brief docs/briefs/billing_ci_cd_brief.md"
+      }
+    },
+    "turtle-ci-cd": {
+      "purpose": {
+        "section": "turtle-cicd-setup",
+        "stop_before": "foundation-context"
+      },
+      "example_context": "read-and-select",
+      "outputs": "brief-and-approval",
+      "handoff": "output-and-stop",
+      "example_prompt": {
+        "source": "README.md",
+        "section": "choose-your-workflow",
+        "first_line": "$turtle-ci-cd assess CI/CD setup for this repository"
+      }
+    },
+    "turtle-clarify": {
+      "purpose": {
+        "section": "turtle-clarify",
+        "stop_before": "foundation-context"
+      },
+      "example_context": "read-and-select",
+      "outputs": "owned-artifacts",
+      "handoff": "output-and-stop",
+      "example_prompt": {
+        "source": "README.md",
+        "section": "choose-your-workflow",
+        "first_line": "$turtle-clarify clarify classroom membership"
+      }
+    },
+    "turtle-design-audit": {
+      "purpose": "task",
+      "example_context": "inputs",
+      "outputs": "audit-content",
+      "handoff": "completion",
+      "example_prompt": {
+        "source": "docs/system/design-workflow.md",
+        "section": "getting-started",
+        "first_line": "$turtle-design-audit Audit the existing contact form on my portfolio for keyboard accessibility."
+      }
+    },
+    "turtle-design-checkpoint": {
+      "purpose": "purpose",
+      "example_context": "preconditions",
+      "outputs": "approval",
+      "handoff": "completion"
+    },
+    "turtle-design-mockup": {
+      "purpose": "task",
+      "example_context": "preconditions",
+      "outputs": "design-specification",
+      "handoff": "completion"
+    },
+    "turtle-design-next": {
+      "purpose": "purpose",
+      "example_context": "inputs",
+      "outputs": "completion",
+      "handoff": {
+        "source": "docs/system/design-workflow.md",
+        "section": "automated-mode"
+      },
+      "example_prompt": {
+        "source": "docs/system/design-workflow.md",
+        "section": "getting-started",
+        "first_line": "$turtle-design-next Design an accessible contact form for my portfolio."
+      }
+    },
+    "turtle-engineer-add": {
+      "purpose": {
+        "section": "stage-relevant-changes",
+        "stop_before": "required-context"
+      },
+      "example_context": "inspect-and-select",
+      "outputs": "verify-and-report",
+      "handoff": "verify-and-report"
+    },
+    "turtle-engineer-backlog-update": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "finalize-the-feature",
+        "stop_before": "if-you-get-stuck"
+      }
+    },
+    "turtle-engineer-checkpoint": {
+      "purpose": "goal",
+      "example_context": "before-interviewing",
+      "outputs": "final-outcomes",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "implementation-loop"
+      }
+    },
+    "turtle-engineer-commit": {
+      "purpose": {
+        "section": "commit-reviewed-changes",
+        "stop_before": "required-context"
+      },
+      "example_context": "review-the-staged-scope",
+      "outputs": "create-and-verify-one-commit",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "finalize-the-feature"
+      }
+    },
+    "turtle-engineer-debug": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": "core-principle"
+    },
+    "turtle-engineer-document": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "finalize-the-feature"
+      }
+    },
+    "turtle-engineer-execute": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "implementation-loop"
+      },
+      "example_prompt": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "build-one-plan-step-at-a-time",
+        "first_line": "$turtle-engineer-execute feature_slug: contact_form"
+      }
+    },
+    "turtle-engineer-performance": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "finalize-the-feature"
+      }
+    },
+    "turtle-engineer-plan-step-update": {
+      "purpose": "when-to-use",
+      "example_context": "before-updating",
+      "outputs": "output",
+      "handoff": "next-step"
+    },
+    "turtle-engineer-pull-request": {
+      "purpose": {
+        "section": "open-a-reviewed-pull-request",
+        "stop_before": "required-context"
+      },
+      "example_context": "inspect-and-resolve-the-comparison",
+      "outputs": "verify-and-report",
+      "handoff": "verify-and-report",
+      "example_prompt": {
+        "section": "select-the-mode",
+        "first_line": "$turtle-engineer-pull-request"
+      }
+    },
+    "turtle-engineer-push": {
+      "purpose": {
+        "section": "push-reviewed-commits",
+        "stop_before": "required-context"
+      },
+      "example_context": "inspect-the-repository",
+      "outputs": "push-once-and-verify",
+      "handoff": "push-once-and-verify"
+    },
+    "turtle-engineer-security": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "finalize-the-feature"
+      }
+    },
+    "turtle-engineer-test": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output-format",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "test-modes"
+      }
+    },
+    "turtle-engineer-verify": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "implementation-loop"
+      }
+    },
+    "turtle-ideate": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "docs/guides/planning_workflow.md",
+        "section": "choose-a-backlog-item-and-create-a-plan"
+      }
+    },
+    "turtle-plan": {
+      "purpose": {
+        "source": "docs/system/workflow.md",
+        "section": "planning"
+      },
+      "example_context": "backlog-item-selection",
+      "outputs": "output",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "implementation-loop"
+      }
+    },
+    "turtle-repo-map": {
+      "purpose": "when-to-use",
+      "example_context": "inputs-required",
+      "outputs": "output-expected",
+      "handoff": {
+        "source": "docs/system/workflow.md",
+        "section": "discovery"
+      }
+    },
+    "turtle-tickets": {
+      "purpose": {
+        "section": "turtle-tickets",
+        "stop_before": "foundation-context"
+      },
+      "example_context": "read-and-select",
+      "outputs": "verify-and-report",
+      "handoff": {
+        "source": ".agents/skills/turtle-tickets/references/ticket_contract.md",
+        "section": "failure-and-recovery"
+      },
+      "example_prompt": {
+        "source": "README.md",
+        "section": "choose-your-workflow",
+        "first_line": "$turtle-tickets add classroom membership"
+      }
+    }
+  }
+}

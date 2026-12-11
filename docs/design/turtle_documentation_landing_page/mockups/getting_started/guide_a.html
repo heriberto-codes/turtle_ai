@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup guide A — Turtle AI</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="getting_started.css">
+<script src="getting_started.js" defer></script>
+<script src="../navigation.js" defer>
+</script>
+</head>
+<body class="b getting_started option_a" data-variant="a">
+<a class="skip" href="#content">Skip to content</a>
+<div class="review">
+<span>SECTION 03 / GETTING STARTED <span class="detail"> · Option A · Onboarding guide</span>
+</span>
+<a href="../index.html">Compare directions ↗</a>
+</div>
+<div class="rail_layout">
+<aside class="rail" id="topics">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<p class="rail_label">Documentation</p>
+<nav aria-label="Documentation topics">
+<a href="../introduction/direction_b.html">Overview</a>
+<a href="direction_a.html" aria-current="page">Get started<span aria-hidden="true">→</span></a>
+<a href="../skill_catalog_and_reference/catalog_a.html">Skill catalog</a>
+<a href="../workflow_guides_and_reading_layout/direction_a.html">Workflow guides</a>
+<a href="../releases_and_upgrades/history.html">Releases</a>
+</nav>
+<div class="rail_note">
+<strong>Build with AI.<br>Keep understanding.</strong>Small steps. Explicit gates.<br>
+<a href="direction_a.html">Start with installation →</a>
+</div>
+</aside>
+<div class="workspace">
+<header class="work_top">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<span class="badge">v2.3.0 · Stable docs</span>
+<div class="links">
+<a href="https://github.com/heriberto-codes/turtle_ai">GitHub ↗</a>
+<button class="menu_button" id="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button>
+</div>
+</header>
+<div class="mobile_release">v2.3.0 · Stable documentation</div>
+<main class="context" id="content">
+<p class="crumb"><a href="direction_a.html">Get started</a> / <span data-path-label>Existing project</span></p><article class="setup_guide"><p class="eyebrow">Your project · Your workflow</p><h1 data-guide-title>Add Turtle to an existing project</h1><p class="lead" data-guide-lead>Keep your code and tools. Add Turtle’s skills, then refresh the documents that describe your project.</p><nav class="switch_path" aria-label="Project starting point"><a data-path-link="existing" href="guide_a.html?path=existing">Existing project</a><a data-path-link="new" href="guide_a.html?path=new">New repository</a></nav><nav class="on_this_page" aria-label="On this page"><strong>In this guide</strong><a href="#prepare">1. Prepare your project</a><a href="#install">2. Install Turtle</a><a href="#check_installation">3. Check your installation</a><a href="#foundation">4. Set up your foundation</a><a href="#first_workflow">5. Start your first workflow</a></nav><section class="guide_step" id="prepare" tabindex="-1"><p class="step_kicker">Step 01</p><h2>Prepare your project</h2><p data-path-copy>Open your existing project in Codex. Keep your application files and tools; Turtle’s foundation skills preserve valid existing documentation.</p><div class="new_repository" hidden><p>Create an empty project folder under Git, then open that folder in Codex. Replace <code>my_project</code> with your own folder name.</p><div class="code_block"><div class="code_label"><span>Terminal commands</span><button type="button" data-copy="new_repo_commands">Copy</button></div><pre tabindex="0" aria-label="Terminal commands"><code id="new_repo_commands">mkdir my_project
+cd my_project
+git init</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Foundation setup records what is known. It does not choose a framework or scaffold an application. Refresh the foundation after scaffolding.</p></div><p>Use a Codex environment with repository skills and <code>AGENTS.md</code> support. Your project supplies the tools to run and test its own software.</p></section><section class="guide_step" id="install" tabindex="-1"><p class="step_kicker">Step 02</p><h2>Install Turtle</h2><p>In your destination project, paste the following into <strong>Codex chat</strong>. This asks Codex to copy the published v2.3.0 workflow material. It is not a built-in installer.</p><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="install_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="install_prompt">Add Turtle AI to the project currently open in Codex:
+https://github.com/heriberto-codes/turtle_ai
+
+Confirm the destination project path before writing files.
+If the destination is ambiguous, ask me to identify it.
+
+Download or clone the v2.3.0 tag into a temporary
+location outside my project. Use one source revision throughout
+and report its commit ID.
+
+Copy only:
+- All 28 turtle-* skill directories, including their contents,
+  into this project&#x27;s .agents/skills/.
+- workflow.md, design-workflow.md, state.md, and rules.md from
+  Turtle&#x27;s docs/system/ into this project&#x27;s docs/system/.
+- Turtle&#x27;s LICENSE into docs/licenses/turtle-ai-LICENSE.txt.
+
+Inspect destination files before copying. Preserve unrelated
+skills, project documentation, and my project&#x27;s existing license.
+Leave identical files unchanged. If existing files differ, report
+the conflicts and ask before replacing or merging anything.
+
+Do not copy Turtle&#x27;s AGENTS.md, architecture.md, or repo_map.md;
+those describe Turtle itself, not my project.
+Do not modify application code, run downloaded scripts, generate
+foundation documents, install skills globally, commit, or push.
+
+Verify the installed files and report changes, missing files,
+and unresolved conflicts. Do not claim installation is complete
+if required files are missing or conflicts remain.
+
+Then explain how to start a fresh Codex session, check skill
+availability, and begin the existing foundation setup.</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Review Codex’s report and resolve any missing files or conflicts before continuing. Network access or file permissions may need your approval.</p><details class="manual"><summary>Prefer to copy the files manually?</summary><ol><li>Download the v2.3.0 source from the <a class="text_link" href="https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0">release page ↗</a>.</li><li>Copy all 28 <code>turtle-*</code> directories, including their contents, into your project’s <code>.agents/skills/</code>. Keep unrelated skills.</li><li>Copy <code>workflow.md</code>, <code>design-workflow.md</code>, <code>state.md</code>, and <code>rules.md</code> into <code>docs/system/</code>.</li><li>Copy Turtle’s <code>LICENSE</code> into <code>docs/licenses/turtle-ai-LICENSE.txt</code>. Keep your project’s own license.</li><li>Compare existing files before replacing them, preserve customizations, and resolve conflicts explicitly. Use one tagged revision throughout.</li></ol><p>Do not copy Turtle’s <code>AGENTS.md</code>, <code>architecture.md</code>, or <code>repo_map.md</code>. Generate your project’s own versions after installation.</p></details></section><section class="guide_step" id="check_installation" tabindex="-1"><p class="step_kicker">Step 03</p><h2>Check your installation</h2><p>Start a fresh Codex chat in your project so it can discover the copied skills. Paste this read-only check:</p><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="check_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="check_prompt">Check my Turtle AI installation without modifying files. Confirm that all
+28 turtle-* skill folders have a readable SKILL.md with a matching name,
+and report whether those skills are available in this Codex session.
+Check for workflow.md, design-workflow.md, state.md, and rules.md under
+docs/system/, plus docs/licenses/turtle-ai-LICENSE.txt. Report missing
+files or name conflicts. Do not run the skills or generate foundation files yet.</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p class="callout"><strong>Resolve missing files or conflicts first.</strong> Installation copies instructions. It does not create your project’s foundation documents.</p></section><section class="guide_step" id="foundation" tabindex="-1"><p class="step_kicker">Step 04</p><h2>Set up your foundation</h2><p>Enter these skill requests in <strong>Codex chat</strong>, one at a time. Wait for each to finish.</p><ol class="foundation_list"><li><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="agents_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="agents_prompt">$turtle-agents</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Create or refresh <code>AGENTS.md</code>. Ask it to include the plan-step order, comprehension gate, and state ownership rules from <code>docs/system/rules.md</code>.</p><p class="callout">After creating or changing <code>AGENTS.md</code>, start a <strong>fresh Codex chat</strong> before continuing.</p></li><li><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="architecture_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="architecture_prompt">$turtle-architecture</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Create or refresh <code>architecture.md</code>, the current system blueprint.</p></li><li><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="map_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="map_prompt">$turtle-repo-map</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Create or refresh <code>repo_map.md</code>, a guide to the project’s files and boundaries.</p></li></ol><p>Generate these from your project’s own files. Preserve valid existing content. If both uppercase and legacy lowercase agent-instruction files exist, reconcile them when the skill asks.</p></section><section class="guide_step" id="first_workflow" tabindex="-1"><p class="step_kicker">Step 05</p><h2>Start your first workflow</h2><p>Your foundation is ready when it accurately describes your project. Choose the next skill based on what you know about the feature.</p><div class="workflow_choices"><div><h3>Requirements need clarification</h3><p>Describe one feature in Codex chat:</p><div class="code_block"><div class="code_label"><span>Codex chat prompt</span><button type="button" data-copy="clarify_prompt">Copy</button></div><pre tabindex="0" aria-label="Codex chat prompt"><code id="clarify_prompt">$turtle-clarify define a contact form for this project</code></pre><p class="copy_status" role="status" aria-live="polite"></p></div><p>Answer its questions and explicitly approve the consolidated brief. Then invoke <code>$turtle-backlog</code> separately before design or planning.</p></div><div><h3>The feature is already clear</h3><p>Use <code>$turtle-backlog</code> to capture it. Explore a meaningful interface change with <code>$turtle-design-next</code>, or plan a feature whose intended design is clear with <code>$turtle-plan</code>.</p><p>Full design approval is required before planning when a design workspace exists. Implementation begins with a later explicit <code>$turtle-engineer-execute</code> request.</p></div></div><p class="callout">Move one gate at a time. Approving requirements or a design does not authorize implementation.</p></section></article><h2 class="find_heading">Find another documentation page</h2><section class="search_pane" aria-label="Documentation search">
+<form class="search_form" role="search">
+<label for="query">Search the documentation</label>
+<div class="field">
+<span aria-hidden="true">⌕</span>
+<input id="query" type="search" placeholder="Skills, commands, topics…" autocomplete="off" aria-describedby="search_hint" aria-controls="result_list">
+<button type="button" id="clear" hidden>Clear</button>
+</div>
+<p class="search_hint" id="search_hint">Try “install”, “checkpoint”, or “turtle-clarify”.</p>
+</form>
+<div class="results">
+<p class="result_status" id="result_status" role="status" aria-live="polite">
+</p>
+<ul id="result_list" aria-label="Search results">
+</ul>
+<div class="no_results" id="empty" hidden>
+<h3>No matching pages</h3>
+<p>Try a broader topic or a skill name. You can also browse the topic navigation.</p>
+</div>
+</div>
+<div class="search_bottom">
+<span>Current documentation only</span>
+<span>Tab to a result · Enter to open</span>
+</div>
+</section>
+<div class="destination" id="destination" aria-live="polite"></div>
+<p class="scope_note">Getting-started mockup. Instructions are readable examples; this website does not install Turtle or run commands. The selected introduction and later sections are reviewed separately.</p></main></div></div></body></html>

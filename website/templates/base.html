@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Turtle AI</title>
+  $static_resources
+</head>
+<body>
+  <a class="skip-link" href="#site_content">Skip to content</a>
+  <div class="site-layout">
+    <header class="site-header">
+      <a class="brand mobile-brand" href="/" aria-label="Turtle AI documentation home">$wordmark</a>
+      <p class="release-context"><strong>$release_status</strong><span>$release</span><span>$context</span></p>
+      <a class="repository-link" href="https://github.com/heriberto-codes/turtle_ai">GitHub <span aria-label="external link">↗</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site_navigation" hidden>Menu</button>
+    </header>
+    <aside class="site-sidebar" id="site_navigation">
+      <a class="brand desktop-brand" href="/" aria-label="Turtle AI documentation home">$wordmark</a>
+      <p class="sidebar-label">Documentation</p>
+      <nav class="topic-links" aria-label="Documentation topics">
+$navigation
+      </nav>
+      <div class="sidebar-note"><strong>Build with AI.<br>Keep understanding.</strong><p>Small steps. Explicit gates.</p>$getting_started_link</div>
+    </aside>
+    <div class="site-workspace">
+      <main class="reading-content" id="site_content" tabindex="-1">
+$content
+        <section class="search-pane" aria-labelledby="search_heading" data-documentation-search>
+          <h2 id="search_heading">Search the documentation</h2>
+          <form role="search" aria-label="Documentation" hidden>
+            <div class="search-field">
+              <input id="search_input" type="search" aria-labelledby="search_heading" aria-controls="search_results"
+                     aria-keyshortcuts="Control+k Meta+k" placeholder="Skills, commands, topics…" autocomplete="off">
+              <button type="button" hidden>Clear</button>
+            </div>
+          </form>
+          <noscript><p>Enable JavaScript to search, or browse the suggested pages.</p></noscript>
+          <p class="search-status" role="status"></p>
+          <ul class="search-results" id="search_results" aria-label="Search results" hidden></ul>
+          <nav class="search-topics" aria-label="Suggested pages">
+            <p>Suggested pages</p>
+$search_topics
+          </nav>
+        </section>
+$after_search
+      </main>
+      <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <a class="brand" href="/" aria-label="Turtle AI documentation home">$wordmark</a>
+              <p>Codex skills and workflow rules for small, reviewable steps.</p>
+            </div>
+            <nav class="footer-groups" aria-label="Footer">
+$footer_navigation
+            </nav>
+          </div>
+          <div class="footer-bottom">
+            <small><a class="footer-credit" href="https://heriberto.codes" target="_blank" rel="noopener noreferrer">© 2026 HROMAN CODES, LLC · Turtle AI</a></small>
+            <a href="#site_content">Back to top ↑</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "copy_prompts": true,
+  "readme_setup": [
+    {
+      "section": "install-turtle-in-your-project",
+      "stop_before": "upgrade-an-existing-installation"
+    },
+    {"section": "check-your-installation"},
+    {"section": "how-to-invoke-a-skill"},
+    {"section": "set-up-your-project-foundation"}
+  ],
+  "pages": [
+    {
+      "source": "docs/guides/introduction.md",
+      "route": "/",
+      "title": "Turtle AI Documentation"
+    },
+    {
+      "source": "README.md",
+      "route": "/guides/overview/",
+      "title": "Turtle AI README Reference"
+    },
+    {
+      "source": "README.md",
+      "route": "/getting_started/",
+      "title": "Find your setup path",
+      "section": "before-you-start"
+    },
+    {
+      "source": "docs/guides/getting_started_existing.md",
+      "route": "/getting_started/existing/",
+      "title": "Add Turtle to an existing project",
+      "readme_setup_before": "start-your-first-workflow"
+    },
+    {
+      "source": "docs/guides/getting_started_new.md",
+      "route": "/getting_started/new/",
+      "title": "Set up Turtle in a new repository",
+      "readme_setup_before": "start-your-first-workflow"
+    },
+    {
+      "source": "docs/guides/planning_workflow.md",
+      "route": "/guides/engineering/",
+      "title": "Engineering Workflow",
+      "article_sections": [
+        "getting-started",
+        "cicd-setup-requirements",
+        "choose-a-backlog-item-and-create-a-plan",
+        "build-one-plan-step-at-a-time",
+        "when-something-fails",
+        "resume-existing-work",
+        "finalize-the-feature",
+        "if-you-get-stuck",
+        "references"
+      ]
+    },
+    {
+      "source": "docs/guides/repository_ci.md",
+      "route": "/guides/repository_ci/",
+      "title": "Repository Validation"
+    },
+    {
+      "source": "docs/system/design-workflow.md",
+      "route": "/guides/design/",
+      "title": "Design Workflow",
+      "article_sections": [
+        "foundation-context",
+        "when-it-applies",
+        "getting-started",
+        "design-workspace",
+        "artifact-ownership",
+        "automated-mode",
+        "workflow-state-contract",
+        "stage-contracts",
+        "approved-design-contract",
+        "planning-handoff",
+        "invariants"
+      ]
+    },
+    {
+      "source": "docs/system/workflow.md",
+      "route": "/guides/workflow/",
+      "title": "Workflow Reference"
+    },
+    {
+      "source": "docs/system/state.md",
+      "route": "/guides/state/",
+      "title": "State System"
+    },
+    {
+      "source": "docs/system/rules.md",
+      "route": "/guides/rules/",
+      "title": "Global Rules"
+    },
+    {
+      "source": "README.md",
+      "route": "/skills/",
+      "title": "Skill catalog",
+      "section": "skill-catalog"
+    },
+    {
+      "source": ".agents/skills/turtle-agents/SKILL.md",
+      "route": "/skills/turtle-agents/",
+      "title": "turtle-agents"
+    },
+    {
+      "source": ".agents/skills/turtle-analyze/SKILL.md",
+      "route": "/skills/turtle-analyze/",
+      "title": "turtle-analyze"
+    },
+    {
+      "source": ".agents/skills/turtle-architecture/SKILL.md",
+      "route": "/skills/turtle-architecture/",
+      "title": "turtle-architecture"
+    },
+    {
+      "source": ".agents/skills/turtle-backlog/SKILL.md",
+      "route": "/skills/turtle-backlog/",
+      "title": "turtle-backlog"
+    },
+    {
+      "source": ".agents/skills/turtle-ci-cd/SKILL.md",
+      "route": "/skills/turtle-ci-cd/",
+      "title": "turtle-ci-cd"
+    },
+    {
+      "source": ".agents/skills/turtle-ci-cd/references/setup_specification.md",
+      "route": "/skills/turtle-ci-cd/references/setup_specification/",
+      "title": "Setup specification"
+    },
+    {
+      "source": ".agents/skills/turtle-clarify/SKILL.md",
+      "route": "/skills/turtle-clarify/",
+      "title": "turtle-clarify"
+    },
+    {
+      "source": ".agents/skills/turtle-clarify/references/artifact_formats.md",
+      "route": "/skills/turtle-clarify/references/artifact_formats/",
+      "title": "Artifact formats"
+    },
+    {
+      "source": ".agents/skills/turtle-design-audit/SKILL.md",
+      "route": "/skills/turtle-design-audit/",
+      "title": "turtle-design-audit"
+    },
+    {
+      "source": ".agents/skills/turtle-design-checkpoint/SKILL.md",
+      "route": "/skills/turtle-design-checkpoint/",
+      "title": "turtle-design-checkpoint"
+    },
+    {
+      "source": ".agents/skills/turtle-design-mockup/SKILL.md",
+      "route": "/skills/turtle-design-mockup/",
+      "title": "turtle-design-mockup"
+    },
+    {
+      "source": ".agents/skills/turtle-design-next/SKILL.md",
+      "route": "/skills/turtle-design-next/",
+      "title": "turtle-design-next"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-add/SKILL.md",
+      "route": "/skills/turtle-engineer-add/",
+      "title": "turtle-engineer-add"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-backlog-update/SKILL.md",
+      "route": "/skills/turtle-engineer-backlog-update/",
+      "title": "turtle-engineer-backlog-update"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-checkpoint/SKILL.md",
+      "route": "/skills/turtle-engineer-checkpoint/",
+      "title": "turtle-engineer-checkpoint"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-commit/SKILL.md",
+      "route": "/skills/turtle-engineer-commit/",
+      "title": "turtle-engineer-commit"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-debug/SKILL.md",
+      "route": "/skills/turtle-engineer-debug/",
+      "title": "turtle-engineer-debug"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-document/SKILL.md",
+      "route": "/skills/turtle-engineer-document/",
+      "title": "turtle-engineer-document"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-execute/SKILL.md",
+      "route": "/skills/turtle-engineer-execute/",
+      "title": "turtle-engineer-execute"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-performance/SKILL.md",
+      "route": "/skills/turtle-engineer-performance/",
+      "title": "turtle-engineer-performance"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-plan-step-update/SKILL.md",
+      "route": "/skills/turtle-engineer-plan-step-update/",
+      "title": "turtle-engineer-plan-step-update"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-pull-request/SKILL.md",
+      "route": "/skills/turtle-engineer-pull-request/",
+      "title": "turtle-engineer-pull-request"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-push/SKILL.md",
+      "route": "/skills/turtle-engineer-push/",
+      "title": "turtle-engineer-push"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-security/SKILL.md",
+      "route": "/skills/turtle-engineer-security/",
+      "title": "turtle-engineer-security"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-test/SKILL.md",
+      "route": "/skills/turtle-engineer-test/",
+      "title": "turtle-engineer-test"
+    },
+    {
+      "source": ".agents/skills/turtle-engineer-verify/SKILL.md",
+      "route": "/skills/turtle-engineer-verify/",
+      "title": "turtle-engineer-verify"
+    },
+    {
+      "source": ".agents/skills/turtle-ideate/SKILL.md",
+      "route": "/skills/turtle-ideate/",
+      "title": "turtle-ideate"
+    },
+    {
+      "source": ".agents/skills/turtle-plan/SKILL.md",
+      "route": "/skills/turtle-plan/",
+      "title": "turtle-plan"
+    },
+    {
+      "source": ".agents/skills/turtle-repo-map/SKILL.md",
+      "route": "/skills/turtle-repo-map/",
+      "title": "turtle-repo-map"
+    },
+    {
+      "source": ".agents/skills/turtle-tickets/SKILL.md",
+      "route": "/skills/turtle-tickets/",
+      "title": "turtle-tickets"
+    },
+    {
+      "source": ".agents/skills/turtle-tickets/references/ticket_contract.md",
+      "route": "/skills/turtle-tickets/references/ticket_contract/",
+      "title": "Ticket contract"
+    },
+    {
+      "source": "docs/guides/introduction.md",
+      "route": "/releases/",
+      "title": "Releases and upgrades",
+      "section": "one-current-documentation-set"
+    },
+    {
+      "source": "README.md",
+      "route": "/upgrades/",
+      "title": "Upgrade an existing installation",
+      "section": "upgrade-an-existing-installation"
+    },
+    {
+      "source": "docs/releases/v2_0_0.md",
+      "route": "/releases/v2_0_0/",
+      "title": "Turtle AI v2.0.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-major-version",
+        "breaking-changes",
+        "added",
+        "changed-and-clarified",
+        "upgrade-from-v110",
+        "validation-and-limits"
+      ]
+    },
+    {
+      "source": "docs/releases/v2_1_0.md",
+      "route": "/releases/v2_1_0/",
+      "title": "Turtle AI v2.1.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "added",
+        "changed-and-clarified",
+        "compatibility-and-limits",
+        "upgrade-from-v200",
+        "validation-and-limits"
+      ]
+    },
+    {
+      "source": "docs/releases/v2_2_0.md",
+      "route": "/releases/v2_2_0/",
+      "title": "Turtle AI v2.2.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "changed-and-clarified",
+        "compatibility-and-limits",
+        "upgrade-from-v210",
+        "validation-and-limits"
+      ]
+    },
+    {
+      "source": "docs/releases/v2_3_0.md",
+      "route": "/releases/v2_3_0/",
+      "title": "Turtle AI v2.3.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "added",
+        "changed-and-clarified",
+        "compatibility-and-limits",
+        "upgrade-from-v220",
+        "validation-and-limits"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "source": "assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-1024w.png",
+      "route": "/assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-1024w.png"
+    },
+    {
+      "source": "assets/turtleAI.png",
+      "route": "/assets/turtleAI.png"
+    }
+  ],
+  "external_sources": [
+    "LICENSE",
+    "architecture.md",
+    "repo_map.md",
+    ".github/workflows/repository_ci.yml",
+    "docs/features/git_finalization_skills.md",
+    "docs/features/pull_request_skill.md",
+    "docs/features/turtle_clarify.md",
+    "docs/features/turtle_tickets.md",
+    "docs/features/turtle_test_requirements.md",
+    "docs/features/turtle_ci_cd.md"
+  ]
+}

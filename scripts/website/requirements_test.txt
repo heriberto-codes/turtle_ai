@@ -1,0 +1,4 @@
+# Website validation for Python 3.13; includes the build dependencies.
+-r requirements.txt
+playwright==1.65.3
+greenlet==3.5.6

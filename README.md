@@ -46,7 +46,7 @@ Choose either option below; both install the published **v2.3.0 release with 28 
 
 Open **your destination project folder** in Codex—not the Turtle repository—and paste this into Codex chat:
 
-```text
+```text prompt
 Add Turtle AI to the project currently open in Codex:
 https://github.com/heriberto-codes/turtle_ai
 
@@ -135,7 +135,7 @@ your-project/
 
 Paste this into Codex chat to check the installation without changing files:
 
-```text
+```text prompt
 Check my Turtle AI installation without modifying files. Confirm that all
 28 turtle-* skill folders have a readable SKILL.md with a matching name,
 and report whether those skills are available in this Codex session.

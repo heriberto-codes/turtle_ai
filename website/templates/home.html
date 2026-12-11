@@ -1,0 +1,59 @@
+<p class="home-eyebrow">Turtle AI / Overview</p>
+<section class="home-intro" id="home_intro" aria-label="Welcome and workflow">
+  <div class="home-welcome">
+    $introduction
+    <div class="home-definition">$definition</div>
+    <div class="home-actions">
+      <a class="home-primary" href="#get_started">Get started <span aria-hidden="true">→</span></a>
+      <a href="#guides">How the workflow works <span aria-hidden="true">↓</span></a>
+    </div>
+    $understanding_link
+  </div>
+  <aside class="home-step-card" aria-labelledby="step_title">
+    <h2 id="step_title">Inside one plan step</h2>
+    <ol class="home-stages">
+$workflow_stages
+    </ol>
+    <div class="home-step-finish">$workflow_finish</div>
+  </aside>
+</section>
+<!-- search-placement -->
+<section class="home-unit" id="get_started" aria-labelledby="home_setup_title">
+  <p class="home-eyebrow">Getting started</p>
+  <h2 id="home_setup_title">Find your path</h2>
+  $setup_chooser
+  $prerequisites
+</section>
+<section class="home-unit" id="skills" aria-labelledby="home_catalog_title">
+  <p class="home-eyebrow">Skill catalog</p>
+  <h2 id="home_catalog_title">Browse the workflow</h2>
+  <p class="home-inventory">$skill_count skills · $category_count workflow categories</p>
+  <div class="home-cards">
+$categories
+  </div>
+  $catalog_action
+</section>
+<section class="home-unit" id="guides" aria-labelledby="home_guides_title">
+  <p class="home-eyebrow">Workflow guides</p>
+  <h2 id="home_guides_title">Choose a guide</h2>
+  <div class="home-cards">
+    <div class="home-card">
+      <h3>Design workflow</h3>
+      $design_summary
+      $design_link
+    </div>
+    <div class="home-card">
+      <h3>Engineering workflow</h3>
+      $engineering_summary
+      $engineering_link
+    </div>
+  </div>
+  $workflow_jumps
+</section>
+<section class="home-unit" id="releases" aria-labelledby="home_releases_title">
+  <p class="home-eyebrow">Releases and upgrades</p>
+  <h2 id="home_releases_title">Know what changed</h2>
+  $release_listing
+  <div id="one-current-documentation-set">$release_context</div>
+  $readme_link
+</section>

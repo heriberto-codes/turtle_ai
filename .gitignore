@@ -2,3 +2,7 @@
 /.venv_ci/
 /scripts/ci/__pycache__/
 /tests/ci/__pycache__/
+/.venv_website/
+/scripts/website/__pycache__/
+/tests/website/__pycache__/
+/website/dist/

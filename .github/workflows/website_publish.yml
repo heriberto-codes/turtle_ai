@@ -1,0 +1,215 @@
+name: Website Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website_publication
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  website_publish:
+    name: Publish Turtle documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the published tag at its event commit
+        # The checkout action uses the event ref and verifies it against the event SHA.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Select the current stable release
+        id: select
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          selection=$(python -B scripts/website/releases.py --repository "$GITHUB_REPOSITORY" \
+            select --event-name "$GITHUB_EVENT_NAME" --event "$GITHUB_EVENT_PATH")
+          printf '%s\n' "$selection"
+          case "$(jq -er .decision <<< "$selection")" in
+            skip) exit 0 ;;
+            build) ;;
+            *) exit 1 ;;
+          esac
+
+          tag=$(jq -er .release <<< "$selection")
+          commit=$(jq -er .commit <<< "$selection")
+          release_id=$(jq -er .release_id <<< "$selection")
+          if [[ "$GITHUB_REF" != "refs/tags/$tag" || "$GITHUB_SHA" != "$commit" || \
+                "$(git rev-parse HEAD)" != "$commit" ]]; then
+            echo "The selected release does not match the immutable event checkout." >&2
+            exit 1
+          fi
+          printf 'WEBSITE_RELEASE=%s\nWEBSITE_COMMIT=%s\nWEBSITE_RELEASE_ID=%s\n' \
+            "$tag" "$commit" "$release_id" >> "$GITHUB_ENV"
+          printf 'build=true\n' >> "$GITHUB_OUTPUT"
+
+      - name: Build and check the released documentation
+        if: steps.select.outputs.build == 'true'
+        run: |
+          venv=$(mktemp -d "$RUNNER_TEMP/turtle_website_venv.XXXXXXXX")
+          python -m venv "$venv"
+          python="$venv/bin/python"
+          "$python" -m pip install -r scripts/website/requirements_test.txt
+          printf '%s/bin\n' "$venv" >> "$GITHUB_PATH"
+
+          context=$(mktemp -d "$RUNNER_TEMP/turtle_website.XXXXXXXX")
+          args=(--source-root . --release "$WEBSITE_RELEASE" --source-commit "$WEBSITE_COMMIT"
+            --verified-release --output-root "$context" --output "$context/site")
+          "$python" -B scripts/website/build.py "${args[@]}"
+          "$python" -B scripts/website/check_site.py "${args[@]}"
+          printf 'WEBSITE_CONTEXT=%s\n' "$context" >> "$GITHUB_ENV"
+
+      - name: Run Python, Chromium, and Docker regressions
+        if: steps.select.outputs.build == 'true'
+        run: |
+          for suite_file in tests/website/test_browser.py tests/website/test_container.py; do
+            if [[ ! -s "$suite_file" ]]; then
+              printf 'Missing or empty regression suite: %s\n' "$suite_file" >&2
+              exit 1
+            fi
+          done
+          python -m playwright install --with-deps chromium
+          python -B - <<'PY'
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests/website", pattern="test_*.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped:
+              print("Website regression validation failed: skipped tests are not allowed.", file=sys.stderr)
+          if result.testsRun == 0:
+              print("Website regression validation failed: no tests ran.", file=sys.stderr)
+          sys.exit(0 if result.wasSuccessful() and result.testsRun > 0 and not result.skipped else 1)
+          PY
+
+      - name: Package and verify the release image
+        if: steps.select.outputs.build == 'true'
+        run: |
+          args=(--source-root . --release "$WEBSITE_RELEASE" --source-commit "$WEBSITE_COMMIT"
+            --verified-release --output-root "$WEBSITE_CONTEXT" --output "$WEBSITE_CONTEXT/site")
+          python -B scripts/website/check_site.py "${args[@]}"
+
+          for file in Dockerfile nginx.conf .dockerignore; do
+            git cat-file blob "$WEBSITE_COMMIT:website/$file" > "$WEBSITE_CONTEXT/$file"
+          done
+          config="$RUNNER_TEMP/website_fly.toml"
+          git cat-file blob "$WEBSITE_COMMIT:website/fly.toml" > "$config"
+          app=$(python -B - "$config" <<'PY'
+          import re
+          import sys
+          import tomllib
+
+          with open(sys.argv[1], "rb") as config:
+              app = tomllib.load(config).get("app")
+          if not isinstance(app, str) or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", app):
+              sys.exit("The release must specify a valid Fly app name in website/fly.toml.")
+          print(app)
+          PY
+          )
+
+          local_tag="turtle-website:$WEBSITE_COMMIT"
+          docker buildx build --platform linux/amd64 --provenance=false --load --tag "$local_tag" \
+            --label "org.opencontainers.image.version=$WEBSITE_RELEASE" \
+            --label "org.opencontainers.image.revision=$WEBSITE_COMMIT" "$WEBSITE_CONTEXT"
+          image_id=$(docker image inspect --format '{{.Id}}' "$local_tag")
+          [[ "$image_id" =~ ^sha256:[a-f0-9]{64}$ ]]
+          container=$(docker create "$image_id")
+          trap 'docker container rm "$container" >/dev/null' EXIT
+          packaged_site=$(mktemp -d "$RUNNER_TEMP/turtle_packaged_site.XXXXXXXX")
+          docker cp "$container:/srv/turtle_ai_docs/." "$packaged_site"
+          diff --recursive --no-dereference "$WEBSITE_CONTEXT/site" "$packaged_site"
+          printf 'FLY_APP=%s\nFLY_CONFIG=%s\nWEBSITE_IMAGE_ID=%s\n' \
+            "$app" "$config" "$image_id" >> "$GITHUB_ENV"
+
+      - name: Install the pinned Fly CLI
+        if: steps.select.outputs.build == 'true'
+        run: |
+          fly_bin=$(mktemp -d "$RUNNER_TEMP/turtle_flyctl.XXXXXXXX")
+          archive="$fly_bin/flyctl.tar.gz"
+          curl --fail --silent --show-error --location --max-time 60 --output "$archive" \
+            https://github.com/superfly/flyctl/releases/download/v0.5.31/flyctl_0.5.31_Linux_x86_64.tar.gz
+          # SHA-256 from the v0.5.31 GitHub release asset metadata.
+          printf '%s  %s\n' '12df9f489c830da10c9f762de65a65b2a5738635b836acae5d63bdee19d640bb' \
+            "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$fly_bin" flyctl
+          printf '%s\n' "$fly_bin" >> "$GITHUB_PATH"
+
+      - name: Publish and deploy the checked image
+        if: steps.select.outputs.build == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_NO_UPDATE_CHECK: '1'
+          WEBSITE_FIRST_DEPLOYMENT: ${{ vars.WEBSITE_FIRST_DEPLOYMENT }}
+        run: |
+          shopt -s inherit_errexit
+          site_url="https://$FLY_APP.fly.dev"
+
+          revalidate() {
+            local decision machines releases machine_count release_count
+            local -a bootstrap=()
+            if [[ "$WEBSITE_FIRST_DEPLOYMENT" == "$FLY_APP@$WEBSITE_COMMIT" ]]; then
+              : "${FLY_API_TOKEN:?Configure an app-scoped Fly deploy token}"
+              machines=$(env -u GITHUB_TOKEN flyctl machine list --app "$FLY_APP" --json)
+              releases=$(env -u GITHUB_TOKEN flyctl releases --app "$FLY_APP" --json)
+              machine_count=$(jq -er 'arrays | length' <<< "$machines")
+              release_count=$(jq -er 'if . == null then 0 else arrays | length end' <<< "$releases")
+              if [[ "$machine_count" == 0 && "$release_count" == 0 ]]; then
+                echo "Fly reports no Machines or release history for the authorized first deployment." >&2
+                bootstrap+=(--verified-empty-app)
+              fi
+            fi
+            decision=$(env -u FLY_API_TOKEN python -B scripts/website/releases.py \
+              --repository "$GITHUB_REPOSITORY" revalidate --release-id "$WEBSITE_RELEASE_ID" \
+              --release "$WEBSITE_RELEASE" --source-commit "$WEBSITE_COMMIT" \
+              --site-url "$site_url" "${bootstrap[@]}")
+            printf '%s\n' "$decision" >&2
+            jq -er '.decision | select(. == "deploy" or . == "skip")' <<< "$decision"
+          }
+
+          decision=$(revalidate)
+          [[ "$decision" == deploy ]] || exit 0
+
+          : "${FLY_API_TOKEN:?Configure an app-scoped Fly deploy token}"
+          export DOCKER_CONFIG
+          DOCKER_CONFIG=$(mktemp -d "$RUNNER_TEMP/turtle_docker_config.XXXXXXXX")
+          trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+          env -u GITHUB_TOKEN flyctl auth docker
+
+          repository="registry.fly.io/$FLY_APP"
+          tag="docs-$WEBSITE_COMMIT-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker image tag "$WEBSITE_IMAGE_ID" "$repository:$tag"
+          docker image push "$repository:$tag" | tee "$DOCKER_CONFIG/push.log"
+          digest=$(awk -v tag="$tag:" '$1 == tag && $2 == "digest:" { print $3 }' "$DOCKER_CONFIG/push.log")
+          if [[ ! "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
+            echo "Docker did not report a single manifest digest for the checked image." >&2
+            exit 1
+          fi
+          image="$repository@$digest"
+          docker image pull --platform linux/amd64 "$image"
+          if [[ "$(docker image inspect --format '{{.Id}}' "$image")" != "$WEBSITE_IMAGE_ID" ]]; then
+            echo "The registry digest does not resolve to the checked image." >&2
+            exit 1
+          fi
+          printf 'Release: %s\nSource commit: %s\nChecked image: %s\n' "$WEBSITE_RELEASE" "$WEBSITE_COMMIT" "$image"
+
+          decision=$(revalidate)
+          [[ "$decision" == deploy ]] || exit 0
+
+          env -u GITHUB_TOKEN flyctl deploy --app "$FLY_APP" --config "$FLY_CONFIG" \
+            --image "$image" --remote-only --ha=false --no-public-ips --deploy-retries 0 --yes

@@ -91,9 +91,9 @@ You MUST include in your DEBUG output:
 
 Always fix the correct layer:
 
-- Code → EXECUTE
-- Plan alignment → EXECUTE (VERIFY FIX MODE)
-- Tests → TEST
+- Code → [EXECUTE](../turtle-engineer-execute/SKILL.md)
+- Plan alignment → [EXECUTE](../turtle-engineer-execute/SKILL.md) (VERIFY FIX MODE)
+- Tests → [TEST](../turtle-engineer-test/SKILL.md)
 - Unresolved expectations/conflicts → clarification/reconciliation before an affected fix
 
 A clear requirement/code mismatch is an implementation issue even if existing tests encode the same mistake. TEST may add the requirement-based test and report the failure; do not weaken expectations, remove assertions, or skip relevant cases solely to obtain a pass. Code repairs repeat EXECUTE, VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs return to TEST for fresh applicable validation. Neither route bypasses explicit checkpoint PASS evidence or unresolved requirements blockers.

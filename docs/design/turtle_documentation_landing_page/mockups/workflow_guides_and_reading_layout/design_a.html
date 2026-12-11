@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design workflow A — Turtle AI</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="reading.css">
+<script src="reading.js" defer></script>
+<script src="../navigation.js" defer>
+</script>
+</head>
+<body class="b workflow_design option_a" data-page="entry" data-direction="a" data-variant="b">
+<a class="skip" href="#content">Skip to content</a>
+<div class="review">
+<span>SECTION 05 / WORKFLOW GUIDES <span class="detail"> · Option A · Guide article</span>
+</span>
+<a href="../index.html">Compare directions ↗</a>
+</div>
+<div class="rail_layout">
+<aside class="rail" id="topics">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<p class="rail_label">Documentation</p>
+<nav aria-label="Documentation topics">
+<a href="../introduction/direction_b.html">Overview</a>
+<a href="../getting_started/direction_b.html">Get started</a>
+<a href="../skill_catalog_and_reference/catalog_a.html">Skill catalog</a>
+<a href="direction_a.html" aria-current="page">Workflow guides<span aria-hidden="true">→</span></a>
+<a href="../releases_and_upgrades/history.html">Releases</a>
+</nav>
+<div class="rail_note">
+<strong>Build with AI.<br>Keep understanding.</strong>Small steps. Explicit gates.<br>
+<a href="../getting_started/direction_b.html">Start with installation →</a>
+</div>
+</aside>
+<div class="workspace">
+<header class="work_top">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<span class="badge">v2.3.0 · Stable docs</span>
+<div class="links">
+<a href="https://github.com/heriberto-codes/turtle_ai">GitHub ↗</a>
+<button class="menu_button" id="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button>
+</div>
+</header>
+<div class="mobile_release">v2.3.0 · Stable documentation</div>
+<main class="context" id="content"><p class="crumb"><a href="direction_a.html">Workflow guides</a> / Design workflow</p><p class="eyebrow">Audit · Choose · Approve · Plan</p><h1>Design workflow</h1><p class="reading_lead">Explore the experience before you build it.</p><div class="reading_layout"><details class="reading_contents" open><summary>On this page</summary><nav aria-label="On this guide page"><a href="#start">When to use this path</a><a href="#begin">Start with your objective</a><a href="#decide">Move through the decisions</a><a href="#resume">Return to an existing design</a><a href="#handoff">Continue with the same plan</a></nav></details><article class="reading_article"><section class="reading_section" id="start" tabindex="-1"><h2>When to use this path</h2><p>Use design exploration for meaningful changes to a page, screen, journey, or interaction. Backend changes and small copy edits with an established result can go directly to the <a href="engineering_a.html">engineering workflow</a>.</p><p>Begin with installed skills and project foundation. If requirements are unclear, clarify and approve them first. Requirements approval cannot replace design approval.</p></section><section class="reading_section" id="begin" tabindex="-1"><h2>Start with your objective</h2><p>Describe the experience and name a feature slug. The example below uses <code>contact_form</code>; replace it with your feature identifier.</p><div class="prompt_block"><div class="prompt_label"><span>Codex chat prompt</span><button type="button" data-copy="design_prompt" aria-describedby="design_prompt_status">Copy prompt</button></div><pre><code id="design_prompt">$turtle-design-next Design an accessible contact form for my portfolio.
+Use feature_slug: contact_form.</code></pre></div><p class="copy_status" id="design_prompt_status" role="status"></p><p>The controller reads the workspace state, performs one safe transition, and stops. Repeat the request with the feedback or confirmation it asks for.</p></section><section class="reading_section" id="decide" tabindex="-1"><h2>Move through the decisions</h2><ol class="design_decisions"><li><h3>Audit and confirm sections</h3><p>Review the repository-grounded audit, then confirm, reorder, add, remove, or rename the proposed sections.</p></li><li><h3>Compare one section at a time</h3><p>Inspect isolated mockups and explicitly select, combine, or revise a direction. Each selection is its own transition.</p></li><li><h3>Assemble the whole experience</h3><p>After all sections are selected, the next transition assembles them. It stops before the final checkpoint.</p></li><li><h3>Review and approve</h3><p>Answer the checkpoint one question at a time. Only explicit approval of the named complete design creates approved-design.md.</p></li><li><h3>Create backlog and plan</h3><p>Later controller invocations create or reuse the backlog item and create the plan, one transition each. Associated requirements gates still apply.</p></li></ol><aside class="gate_note"><h3>A pause is part of the workflow.</h3><p>The controller waits for your decision or next invocation. It never infers section selections or complete-design approval.</p></aside></section><section class="reading_section" id="resume" tabindex="-1"><h2>Return to an existing design</h2><p>Run <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-design-next"><code>$turtle-design-next</code></a> with the feature slug to resume its recorded state. If several workspaces are active, name the one you want.</p><div class="prompt_block"><div class="prompt_label"><span>Codex chat prompt</span><button type="button" data-copy="design_resume_prompt" aria-describedby="design_resume_prompt_status">Copy prompt</button></div><pre><code id="design_resume_prompt">$turtle-design-next feature_slug: contact_form</code></pre></div><p class="copy_status" id="design_resume_prompt_status" role="status"></p><p>The workspace lives under <code>docs/design/&lt;feature_slug&gt;/</code>. It contains the audit, isolated mockups, specification, and controller state. Approval artifacts appear only after explicit complete-design approval.</p></section><section class="reading_section" id="handoff" tabindex="-1"><h2>Continue with the same plan</h2><aside class="gate_note"><p class="eyebrow">Handoff to engineering</p><h3>Approval authorizes planning.</h3><p>The controller stops after planning and never starts production implementation. Review its plan, then explicitly invoke EXECUTE when you are ready.</p></aside><p>Continue at <a class="read_link" href="engineering_a.html#build">Build one plan step at a time →</a>. Both paths now use the same verify, understanding, test, recovery, and finalization rules. Do not repeat backlog creation or planning.</p></section><div class="source_note"><h2>Guide source</h2><p>This on-site example summarizes the public Turtle guide. The source link provides provenance.</p><a href="https://github.com/heriberto-codes/turtle_ai/blob/v2.3.0/docs/system/design-workflow.md">Read the released guide source on GitHub ↗</a></div></article></div><h2 class="find_heading">Find another documentation page</h2><section class="search_pane" aria-label="Documentation search">
+<form class="search_form" role="search">
+<label for="query">Search the documentation</label>
+<div class="field">
+<span aria-hidden="true">⌕</span>
+<input id="query" type="search" placeholder="Skills, commands, topics…" autocomplete="off" aria-describedby="search_hint" aria-controls="result_list">
+<button type="button" id="clear" hidden>Clear</button>
+</div>
+<p class="search_hint" id="search_hint">Try “install”, “checkpoint”, or “turtle-clarify”.</p>
+</form>
+<div class="results">
+<p class="result_status" id="result_status" role="status" aria-live="polite">
+</p>
+<ul id="result_list" aria-label="Search results">
+</ul>
+<div class="no_results" id="empty" hidden>
+<h3>No matching pages</h3>
+<p>Try a broader topic or a skill name. You can also browse the topic navigation.</p>
+</div>
+</div>
+<div class="search_bottom">
+<span>Current documentation only</span>
+<span>Tab to a result · Enter to open</span>
+</div>
+</section>
+<div class="destination" id="destination" aria-live="polite"></div><p class="scope_note">Isolated workflow-guide design review. Prompts are examples for Codex chat. Nothing runs or records progress here.</p></main></div></div></body></html>

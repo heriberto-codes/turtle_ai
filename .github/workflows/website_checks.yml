@@ -1,0 +1,72 @@
+name: Website Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  website_checks:
+    name: Turtle website checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the event revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Log the checked revision
+        run: |
+          printf 'Event: %s\nEvent SHA: %s\nChecked-out SHA: ' "$GITHUB_EVENT_NAME" "$GITHUB_SHA"
+          git rev-parse HEAD
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned website build and test dependencies
+        run: |
+          website_venv=$(mktemp -d "$RUNNER_TEMP/turtle_website_venv.XXXXXXXX")
+          python -m venv "$website_venv"
+          "$website_venv/bin/python" -m pip install -r scripts/website/requirements_test.txt
+          printf '%s/bin\n' "$website_venv" >> "$GITHUB_PATH"
+
+      - name: Build and check the documentation preview
+        run: |
+          output_root=$(mktemp -d "$RUNNER_TEMP/turtle_website.XXXXXXXX")
+          args=(--source-root . --release working_tree --output-root "$output_root" --output "$output_root/site")
+          python -B scripts/website/build.py "${args[@]}"
+          python -B scripts/website/check_site.py "${args[@]}"
+
+      - name: Install Chromium and its system dependencies
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run Python, Chromium, and Docker regressions
+        run: |
+          for suite_file in tests/website/test_browser.py tests/website/test_container.py; do
+            if [[ ! -s "$suite_file" ]]; then
+              printf 'Missing or empty regression suite: %s\n' "$suite_file" >&2
+              exit 1
+            fi
+          done
+          python -B - <<'PY'
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests/website", pattern="test_*.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped:
+              print("Website regression validation failed: skipped tests are not allowed.", file=sys.stderr)
+          if result.testsRun == 0:
+              print("Website regression validation failed: no tests ran.", file=sys.stderr)
+          sys.exit(0 if result.wasSuccessful() and result.testsRun > 0 and not result.skipped else 1)
+          PY

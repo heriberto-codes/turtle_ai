@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtle AI v2.1.0 release notes — Turtle AI</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="releases.css">
+<script src="releases.js" defer></script>
+<script src="../navigation.js" defer>
+</script>
+</head>
+<body class="b release_design" data-page="entry" data-direction="a" data-variant="b">
+<a class="skip" href="#content">Skip to content</a>
+<div class="review">
+<span>SECTION 06 / RELEASES &amp; UPGRADES <span class="detail"> · Release notes</span>
+</span>
+<a href="../index.html">Compare directions ↗</a>
+</div>
+<div class="rail_layout">
+<aside class="rail" id="topics">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<p class="rail_label">Documentation</p>
+<nav aria-label="Documentation topics">
+<a href="../introduction/direction_b.html">Overview</a>
+<a href="../getting_started/direction_b.html">Get started</a>
+<a href="../skill_catalog_and_reference/catalog_a.html">Skill catalog</a>
+<a href="../workflow_guides_and_reading_layout/direction_a.html">Workflow guides</a>
+<a href="history.html" aria-current="page">Releases<span aria-hidden="true">→</span></a>
+</nav>
+<div class="rail_note">
+<strong>Build with AI.<br>Keep understanding.</strong>Small steps. Explicit gates.<br>
+<a href="../getting_started/direction_b.html">Start with installation →</a>
+</div>
+</aside>
+<div class="workspace">
+<header class="work_top">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<span class="badge">v2.3.0 · Stable docs</span>
+<div class="links">
+<a href="https://github.com/heriberto-codes/turtle_ai">GitHub ↗</a>
+<button class="menu_button" id="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button>
+</div>
+</header>
+<div class="mobile_release">v2.3.0 · Stable documentation</div>
+<main class="context" id="content"><p class="crumb"><a href="history.html">Release history</a> / v2.1.0</p><div class="release_meta"><span class="release_pill">Historical release</span><span>Minor · 27 skills</span></div><h1>Turtle AI v2.1.0</h1><p class="release_lead">Optional GitHub ticketing.</p><p class="publication"><time datetime="2026-11-30">November 30, 2026</time> · Publication date in America/New_York</p><aside class="historical_notice"><strong>You’re reading historical release notes.</strong><p>The current documentation describes v2.3.0. These notes explain v2.1.0 at publication.</p><a href="v2_3_0.html">Read current release notes →</a></aside><details class="release_contents" open><summary>On this page</summary><nav aria-label="On this release page"><a href="#summary">Summary</a><a href="#changes">What changed</a><a href="#compatibility">Compatibility</a><a href="#upgrade">Upgrade from v2.0.0</a><a href="#validation">Validation and limits</a></nav></details><article class="release_article"><section class="release_section" id="summary" tabindex="-1"><h2>Summary</h2><p>Turtle grows from 26 to 27 skills with optional <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-tickets"><code>turtle-tickets</code></a>. Create or reuse one GitHub Issue for a selected backlog item and save its verified association before planning.</p></section><section class="release_section" id="changes" tabindex="-1"><h2>What changed</h2><ul><li>Normal invocation creates or reuses one Issue for an explicitly selected or unambiguously conversation-selected item.</li><li><code>$turtle-tickets preview</code> inspects the proposal without creating an Issue or writing local artifacts.</li><li>Save a stable <code>Feature:</code> identity and verified <code>Ticket:</code> link. BACKLOG preserves them; new plans include the association.</li><li>Verified exact matches support reuse across open and closed Issues. Similar titles require confirmation.</li><li>Stop after uncertain creation rather than retrying automatically. A remote success with failed local saving is partial success.</li></ul></section><section class="release_section" id="compatibility" tabindex="-1"><h2>Compatibility</h2><p>A minor addition with no breaking change to v2.0.0 workflows or state formats. Ticketing is optional; planning works without a ticket. Existing plans are not automatically synchronized and need no ticket backfill.</p><p>GitHub Issues only, one item per invocation. Run one ticket invocation per feature across chats/computers. Duplicate rechecks provide no distributed lock. Projects, labels, assignees, and milestones remain manual; Issue closure does not change Turtle completion state.</p></section><section class="release_section" id="upgrade" tabindex="-1"><h2>Upgrade from v2.0.0</h2><p>Use one tagged source revision for the coordinated upgrade; preserve local customizations.</p><ol><li>Obtain <a href="https://github.com/heriberto-codes/turtle_ai/tree/v2.1.0">v2.1.0 source on GitHub ↗</a>. Use that same revision for skills and shared documents.</li><li>Compare all 27 incoming Turtle skill folders, including supporting references. Preserve unrelated skills and reconcile local adaptations before replacement. Add <code>turtle-tickets</code> and reconcile changed consumers, including BACKLOG and PLAN. Ticketing remains optional.</li><li>Compare all four shared files: <code>workflow.md</code>, <code>design-workflow.md</code>, <code>state.md</code>, and <code>rules.md</code> under <code>docs/system/</code>. Preserve adaptations and Turtle’s license notice alongside your project’s license.</li><li>Keep your project’s own foundation documents and recorded workflow state. Refresh foundation context from your project when needed; do not replace it with Turtle’s own foundation files.</li><li>Start a fresh Codex chat and run the <a href="../getting_started/guide_b.html?path=existing">installation guide and check</a>. Continue through the applicable separate workflow gates.</li></ol><p>On an older installation? First read the <a href="v2_0_0.html#upgrade">v2.0.0 upgrade guidance</a> and the earlier migration notes it links to.</p></section><section class="release_section" id="validation" tabindex="-1"><h2>Validation and limits</h2><p>The source notes record passed static checks and manual instruction walkthroughs for this release. These establish documentation and contract evidence, not reliable future agent compliance or live provider behavior.</p><p>No permanent automated contract-test suite or hosted CI workflow was added by this release. Read the source notes for exact checks, scenario counts, and execution limits.</p></section><aside class="source_note"><h2>Release source</h2><p>This on-site reading example is adapted from the repository’s release notes. The source provides detailed provenance.</p><a href="https://github.com/heriberto-codes/turtle_ai/blob/v2.1.0/docs/releases/v2_1_0.md">Read v2.1.0 source notes on GitHub ↗</a></aside></article><p class="history_hint"><a href="history.html">← All release notes</a> · <a href="upgrade.html">Find upgrade guidance →</a></p><h2 class="find_heading">Find another documentation page</h2><section class="search_pane" aria-label="Documentation search">
+<form class="search_form" role="search">
+<label for="query">Search the documentation</label>
+<div class="field">
+<span aria-hidden="true">⌕</span>
+<input id="query" type="search" placeholder="Skills, commands, topics…" autocomplete="off" aria-describedby="search_hint" aria-controls="result_list">
+<button type="button" id="clear" hidden>Clear</button>
+</div>
+<p class="search_hint" id="search_hint">Try “install”, “checkpoint”, or “turtle-clarify”.</p>
+</form>
+<div class="results">
+<p class="result_status" id="result_status" role="status" aria-live="polite">
+</p>
+<ul id="result_list" aria-label="Search results">
+</ul>
+<div class="no_results" id="empty" hidden>
+<h3>No matching pages</h3>
+<p>Try a broader topic or a skill name. You can also browse the topic navigation.</p>
+</div>
+</div>
+<div class="search_bottom">
+<span>Current documentation only</span>
+<span>Tab to a result · Enter to open</span>
+</div>
+</section>
+<div class="destination" id="destination" aria-live="polite"></div><p class="scope_note">Isolated release design review. v2.3.0 is the stable release example identified by local source documentation. No live release check or installation change occurs here.</p></main></div></div></body></html>

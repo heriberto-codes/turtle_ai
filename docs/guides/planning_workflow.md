@@ -129,7 +129,7 @@ The checkbox stays unchecked throughout implementation and validation. Only `$tu
 
 Implementation stops if the active step requires work outside its scope or conflicts with `architecture.md`. Update the plan to resolve the issue before continuing; do not silently expand the work.
 
-The engineer checkpoint asks at most three questions, one at a time, about the actual change. A material gap allows one guided retry, then one multiple-choice recovery. An unresolved recovery stops the checkpoint; TEST begins only after a PASS. See the [Engineer Checkpoint skill](../../.agents/skills/turtle-engineer-checkpoint/SKILL.md) for the full interaction rules.
+> The engineer checkpoint asks at most three questions, one at a time, about the actual change. A material gap allows one guided retry, then one multiple-choice recovery. An unresolved recovery stops the checkpoint; TEST begins only after a PASS. See the [Engineer Checkpoint skill](../../.agents/skills/turtle-engineer-checkpoint/SKILL.md) for the full interaction rules.
 
 ### Review Coverage Against Requirements
 
@@ -168,6 +168,12 @@ See the [Workflow Reference](../system/workflow.md) for test/debug modes and the
 ## Resume Existing Work
 
 When you return in a new chat, name the feature slug and ask Codex to read `docs/plans/<feature_slug>_plan.md`, report the active step, and identify missing gate evidence without changing files. Resume the needed phase; an unchecked item alone does not prove earlier gates passed.
+
+For example, replace the feature slug and plan path with your own:
+
+```text prompt
+For feature_slug: contact_form, read docs/plans/contact_form_plan.md. Report the active step and identify missing gate evidence without changing files.
+```
 
 If the first unchecked step already appears implemented, `$turtle-engineer-execute` may report `already_satisfied` without editing code. This does not complete the step: VERIFY must review the existing implementation, the engineer checkpoint must PASS, and TEST must complete with applicable validation results before `$turtle-engineer-plan-step-update` can mark it `[x]`.
 

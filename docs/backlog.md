@@ -11,6 +11,8 @@
   - Brief: [Approved requirements](briefs/turtle_tickets_brief.md)
 - [x] add turtle-ci-cd CI/CD setup skill
   - Brief: [Approved requirements](briefs/turtle_ci_cd_brief.md)
+- [ ] add Turtle AI documentation website
+  - Brief: [Approved requirements](briefs/turtle_documentation_landing_page_brief.md)
 
 ## Architecture Improvements
 

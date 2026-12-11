@@ -1,0 +1,35 @@
+<article class="skill-reference" aria-labelledby="skill_title">
+  <nav class="skill-breadcrumb" aria-label="Breadcrumb">$catalog_link</nav>
+  <h1 id="skill_title"><code>$name</code></h1>
+  <p class="catalog-lead">$summary</p>
+  <details class="skill-contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page"><ul>$contents</ul></nav>
+  </details>
+  <section aria-labelledby="skill_use">
+    <h2 id="skill_use" tabindex="-1">When to use it</h2>
+    $purpose
+  </section>
+  <section aria-labelledby="skill_prompt">
+    <h2 id="skill_prompt" tabindex="-1">Example prompt</h2>
+    $example_context
+    $prompt
+  </section>
+  <section aria-labelledby="skill_outputs">
+    <h2 id="skill_outputs" tabindex="-1">What you get</h2>
+    $outputs
+  </section>
+  <section class="skill-handoff" aria-labelledby="skill_handoff">
+    <h2 id="skill_handoff" tabindex="-1">What happens next</h2>
+    $handoff
+  </section>
+  <section aria-labelledby="skill_source">
+    <h2 id="skill_source" tabindex="-1">Scope and source</h2>
+    <p><code>$source</code></p>
+    <details class="skill-contract">
+      <summary>Read the full skill contract</summary>
+      $contract
+    </details>
+    $supporting
+  </section>
+</article>

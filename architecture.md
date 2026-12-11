@@ -27,6 +27,7 @@ There is no long-running Turtle process.
 | Artifacts | Adopting repositories | Requirements, decisions, design, plans, records. |
 | Public docs | `README.md`, `docs/guides/`, `docs/releases/`, `assets/` | Usage, releases, branding. |
 | Maintenance | `scripts/ci/`, `tests/ci/`, `.github/workflows/` | Static checks, regressions, CI. |
+| Documentation website | `scripts/website/`, `website/`, `tests/website/`, `.github/workflows/website_*.yml` | Static documentation builds, independent preview validation, and release publication. |
 
 ## Repository Structure
 
@@ -37,7 +38,10 @@ docs/guides/         public guidance
 docs/releases/       release/migration history
 scripts/ci/          validators/dependencies
 tests/ci/            regressions
-.github/workflows/   CI wiring
+scripts/website/     static preview builder/pins
+tests/website/       preview regressions
+website/             content map, templates, static sources; dist/ ignored
+.github/workflows/   CI and website publication
 assets/              illustrations/logos
 AGENTS.md            guardrails
 architecture.md      blueprint
@@ -52,11 +56,11 @@ LICENSE              MIT license
 
 ### Inside Turtle AI
 
-Skill/shared contracts, artifact ownership, bounded changes, optional Issue/PR operations, and source validation. CI/CD requirements have a separate implementation handoff.
+Skill/shared contracts, artifact ownership, bounded changes, optional Issue/PR operations, and source validation. CI/CD requirements have a separate implementation handoff. Source-maintainer tooling builds static documentation previews and packages checked stable releases for publication.
 
 ### Outside Turtle AI
 
-Codex execution, Git/GitHub services and permissions, adopting applications, and design rendering. Turtle has no client/server, API, database, authentication, worker, build, deployment, or telemetry runtime.
+Codex execution, Git/GitHub services and permissions, adopting applications, and design rendering. The installed workflow has no client/server, API, database, authentication, worker, build, deployment, or telemetry runtime. The source documentation website is a separate presentation and deployment boundary. Live Fly hosting requires separate setup and rollout.
 
 ## Workflow Components
 
@@ -126,9 +130,25 @@ Installation copies skills, four shared documents, and the license for Codex act
 
 One **Turtle repository CI** job runs on PRs to/pushes to `main`: pinned actions, read-only permissions, 15-minute timeout. Checks continue after validation failures, preserving failure; setup failure/cancellation leaves validation incomplete. No custom secrets/uploads/cache/release automation/deployment. Hosted results/strict enforcement remain unverified pending separate rollout. Releases need passing checks for the exact revision; static checks cannot replace scenario review/human gates.
 
+### Documentation preview build
+
+`scripts/website/build.py` reads one explicit source tree, release display label, and new/empty contained output. `content.py` admits mapped public Markdown/assets and named external repository evidence; `render.py` extracts sections/tokens, assigns stable headings, safely reconstructs HTML, and rewrites source links. Internal tracking, symlinks, unsafe HTML/URLs, and unresolved references fail before output writes. Only named shell CSS/JavaScript and mapped raster assets are emitted; nothing is copied recursively. Source-tree output is restricted to ignored `website/dist/`, never deleted/overwritten.
+
+`website/content_map.json` maps the Markdown landing introduction at `/`, the complete README at `/guides/overview/`, public guides/system documents, skill contracts/supporting references, and explicitly released notes. `home.html` composes README definition/prerequisites/path summaries, catalog membership reconciled against every mapped whole-skill reference, and workflow-table gate purposes, conditional debug, and separately gated completion. Counts derive from that inventory. The README pointer supplies the featured release. The landing and `/releases/` list explicitly mapped released notes in descending numeric version order, with summaries and dates drawn from Markdown. Current and historical articles share inline contents and link to the applicable compatibility and upgrade headings. The reading routes at `/upgrades/` follow the source notes' upgrade headings; preview labels remain independent of the featured release. Complete README prompts/anchors remain on its reference route.
+
+`setup.html` and `setup.js` provide the path chooser on the landing and at `/getting_started/`, with ordinary links to both guides when JavaScript is unavailable. Each guide combines its path-specific Markdown with shared README stages in independent native disclosures. The build preserves Markdown headings, prompt text, and local fragment links.
+
+`base.html`, authored CSS, and `navigation.js` provide the responsive sidebar/Menu, cropped wordmark, preview context, keyboard/fragment focus, and shared resource footer. The exact company credit links safely in a new tab. Landing sections follow introduction → getting started → catalog → guides → releases, with paired desktop layouts and responsive stacking. Preview pages keep their unverified label. Verified release builds identify the selected stable tag.
+
+`website/skill_reference_map.json` selects purpose, example context, outputs, and handoff sections from the mapped skill contracts and public supporting Markdown. The build resolves the selectors against the same prepared documents used by the preview and rejects missing coverage or stale selectors. The landing links to grouped categories at `/skills/`. `catalog.html` and `skill.html` present source-mapped summaries, prompts, outputs, handoffs, full contracts, and links to supporting references within the shared shell. The design and engineering routes compose mapped Markdown sections in `article.html` with inline contents, stable anchors, and build/resume links. `copy.js` copies the displayed Codex chat prompts on guide, setup, and skill pages and reports success or manual-copy feedback. The build generates a search index from the rendered reading text and headings of every mapped page. The shared search pane follows the landing introduction or the reading content. The builder emits a 404 recovery page and public build metadata with the release label and a commit for verified builds. The read-only site checker checks artifacts against the mapped source, verifies landmarks and local targets, and checks search coverage. The local Docker build packages checked output in a staged context and serves it through digest-pinned, unprivileged NGINX on port 8080. The server returns the generated recovery page with HTTP 404 and uses the unchanged build metadata for its health check. The read-only release tool selects the highest eligible published stable version, resolves its tag to a commit, and refreshes that evidence before deployment alongside the served metadata. Verified builds use a clean checkout and compare consumed inputs with that commit. [Website maintenance](docs/guides/website_maintenance.md) owns setup, commands, source selectors, HTML/link/output policies, and current limits; adopting projects do not install this tooling.
+
+A separate **Turtle website checks** job uses a read-only event checkout on PRs targeting and pushes to `main`. It builds and checks a working-tree preview, then runs the website Python, Chromium, and Docker regressions. Website test pins in `scripts/website/requirements_test.txt` reuse the build requirements.
+
+**Website Publish** serializes stable release selection, build, checks, and deployment in one GitHub Actions workflow. It matches the selected tag and commit to the event checkout, checks the generated site, runs the website regressions, and verifies the image web root against the checked files. Before registry publication and again before deployment of the verified digest, it revalidates the GitHub release and deployed site metadata. An authorized first deployment uses authenticated evidence of an empty Fly app in place of site metadata. These operations use an app-scoped Fly token and require no separate deployment state store.
+
 ## Key Dependencies
 
-Codex, Git, Markdown tooling, project tools. Source validation uses Python 3.13/`.venv_ci` and pinned PyYAML, markdown-it-py, mdurl (`scripts/ci/requirements.txt`). Optional Issues/PRs need sufficient GitHub tools or authenticated CLI/API.
+Codex, Git, Markdown tooling, project tools. Source validation uses Python 3.13/`.venv_ci` and pinned PyYAML, markdown-it-py, mdurl (`scripts/ci/requirements.txt`). Documentation previews use a separate `.venv_website` environment and independently pinned markdown-it-py/mdurl (`scripts/website/requirements.txt`); no frontend framework or Node runtime. Local container validation also uses Docker. Optional Issues/PRs need sufficient GitHub tools or authenticated CLI/API.
 
 ## Known Risks
 

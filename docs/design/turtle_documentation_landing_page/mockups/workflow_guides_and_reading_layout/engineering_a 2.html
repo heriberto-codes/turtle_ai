@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering workflow A — Turtle AI</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="reading.css">
+<script src="reading.js" defer></script>
+<script src="../navigation.js" defer>
+</script>
+</head>
+<body class="b workflow_design option_a" data-page="entry" data-direction="a" data-variant="b">
+<a class="skip" href="#content">Skip to content</a>
+<div class="review">
+<span>SECTION 05 / WORKFLOW GUIDES <span class="detail"> · Option A · Guide article</span>
+</span>
+<a href="../index.html">Compare directions ↗</a>
+</div>
+<div class="rail_layout">
+<aside class="rail" id="topics">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<p class="rail_label">Documentation</p>
+<nav aria-label="Documentation topics">
+<a href="../introduction/direction_b.html">Overview</a>
+<a href="../getting_started/direction_b.html">Get started</a>
+<a href="../skill_catalog_and_reference/catalog_a.html">Skill catalog</a>
+<a href="direction_a.html" aria-current="page">Workflow guides<span aria-hidden="true">→</span></a>
+<a href="../releases_and_upgrades/history.html">Releases</a>
+</nav>
+<div class="rail_note">
+<strong>Build with AI.<br>Keep understanding.</strong>Small steps. Explicit gates.<br>
+<a href="../getting_started/direction_b.html">Start with installation →</a>
+</div>
+</aside>
+<div class="workspace">
+<header class="work_top">
+<a class="brand" href="../introduction/direction_b.html" aria-label="Turtle AI documentation home">
+<span class="logo_wordmark">
+<img src="../../../../../assets/Turtleai_logo/png/turtle-ai-logo-with-slogan-512w.png" alt="Turtle AI" width="512" height="205">
+</span>
+</a>
+<span class="badge">v2.3.0 · Stable docs</span>
+<div class="links">
+<a href="https://github.com/heriberto-codes/turtle_ai">GitHub ↗</a>
+<button class="menu_button" id="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button>
+</div>
+</header>
+<div class="mobile_release">v2.3.0 · Stable documentation</div>
+<main class="context" id="content"><p class="crumb"><a href="direction_a.html">Workflow guides</a> / Engineering workflow</p><p class="eyebrow">Plan · Build · Recover · Finish</p><h1>Engineering workflow</h1><p class="reading_lead">Build one small step. Understand it before moving on.</p><div class="reading_layout"><details class="reading_contents" open><summary>On this page</summary><nav aria-label="On this guide page"><a href="#start">Before you begin</a><a href="#plan">Choose a feature and make a plan</a><a href="#build">Build one plan step at a time</a><a href="#recover">When something fails</a><a href="#resume">Resume existing work</a><a href="#finish">Finalize the feature</a></nav></details><article class="reading_article"><section class="reading_section" id="start" tabindex="-1"><h2>Before you begin</h2><p>Install Turtle and create your project foundation first. Enter each skill request in Codex chat, one at a time.</p><p>This path suits backend changes, maintenance, and work with no meaningful design decision. If you need to explore an interface, follow the <a href="design_a.html">design workflow</a> first. Its plan joins this guide at the implementation loop.</p><p>Use <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-analyze"><code>$turtle-analyze</code></a> for unfamiliar code, <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-ideate"><code>$turtle-ideate</code></a> for ideas, or <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-clarify"><code>$turtle-clarify</code></a> when one idea needs clear requirements. Use <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-ci-cd"><code>$turtle-ci-cd</code></a> for setup requirements; it assesses rather than configures infrastructure.</p></section><section class="reading_section" id="plan" tabindex="-1"><h2>Choose a feature and make a plan</h2><ol><li>If the feature needs a backlog item, use <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-backlog"><code>$turtle-backlog</code></a> with suitable ideation output, an approved requirements brief, or an approved design.</li><li>Optionally use <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-tickets"><code>$turtle-tickets</code></a> for that selected item.</li><li>Run <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-plan"><code>$turtle-plan</code></a> for the selected item, then review the resulting plan.</li></ol><p>An associated requirements brief must be approved and free of blockers. Matching design work needs explicit approval too. If the design controller already created the plan, continue below without repeating backlog creation or planning.</p><p>The first unchecked item in <code>docs/plans/&lt;feature_slug&gt;_plan.md</code> is active. A feature slug is the file identifier, such as <code>contact_form</code>. For PR workflows, choose the appropriate feature branch before implementation.</p></section><section class="reading_section" id="build" tabindex="-1"><h2>Build one plan step at a time</h2><p>Invoke each phase separately. Keep the step unchecked through implementation, verification, the understanding checkpoint, and testing.</p><div class="table_wrap" role="region" aria-label="Implementation loop" tabindex="0"><table><caption>Run separately for the same active step</caption><thead><tr><th scope="col">Skill</th><th scope="col">Required result</th></tr></thead><tbody><tr><th scope="row"><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-execute"><code>$turtle-engineer-execute</code></a></th><td><strong>Implement.</strong> Change only the active plan step.</td></tr><tr><th scope="row"><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-verify"><code>$turtle-engineer-verify</code></a></th><td><strong>Verify.</strong> Review correctness and scope. Continue only with PASS.</td></tr><tr><th scope="row"><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-checkpoint"><code>$turtle-engineer-checkpoint</code></a></th><td><strong>Explain your understanding.</strong> Explain what changed, why it works, and how it fits. Continue only with checkpoint PASS.</td></tr><tr><th scope="row"><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-test"><code>$turtle-engineer-test</code></a></th><td><strong>Test.</strong> Review requirement-based coverage in Mode A. Request Mode B separately if tests need changes. Complete applicable validation with no unresolved blockers.</td></tr><tr><th scope="row"><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-plan-step-update"><code>$turtle-engineer-plan-step-update</code></a></th><td><strong>Update the plan.</strong> Check all gate evidence, then mark only this step complete and identify the next one.</td></tr></tbody></table></div><aside class="gate_note"><h3>Understanding is a required gate.</h3><p>A correct implementation still needs your understanding. VERIFY does not replace the engineer checkpoint. Only <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-plan-step-update"><code>$turtle-engineer-plan-step-update</code></a> may mark the step complete after the full loop passes.</p></aside><div class="prompt_block"><div class="prompt_label"><span>Codex chat prompt</span><button type="button" data-copy="execute_prompt" aria-describedby="execute_prompt_status">Copy prompt</button></div><pre><code id="execute_prompt">$turtle-engineer-execute feature_slug: contact_form</code></pre></div><p class="copy_status" id="execute_prompt_status" role="status"></p><p>Replace <code>contact_form</code> with your feature’s slug. This example begins only the active step; it does not run the whole loop.</p></section><section class="reading_section" id="recover" tabindex="-1"><h2>When something fails</h2><p>Stop advancing the step and keep it unchecked. If the cause is unclear, use <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-debug"><code>$turtle-engineer-debug</code></a> in Mode A with the full failure output.</p><dl class="recovery"><dt>Code or plan mismatch</dt><dd>Apply the scoped repair through EXECUTE, then repeat VERIFY, ENGINEER CHECKPOINT, and TEST.</dd><dt>Incorrect or missing tests</dt><dd>Return to TEST. Justify corrections from requirements and run fresh applicable validation.</dd><dt>Requirements unclear or conflicting</dt><dd>Request reconciliation through the requirements or plan owner. Continue only unaffected cases; completion stays blocked.</dd></dl><p>DEBUG is conditional recovery. Diagnosis or a fix never jumps directly to marking the step complete.</p></section><section class="reading_section" id="resume" tabindex="-1"><h2>Resume existing work</h2><p>In a new chat, name the feature and ask Codex to inspect the plan and missing evidence before changing files. An unchecked item alone does not prove any earlier gate passed.</p><div class="prompt_block"><div class="prompt_label"><span>Codex chat prompt</span><button type="button" data-copy="resume_prompt" aria-describedby="resume_prompt_status">Copy prompt</button></div><pre><code id="resume_prompt">For feature_slug: contact_form, read docs/plans/contact_form_plan.md. Report the active step and identify missing gate evidence without changing files.</code></pre></div><p class="copy_status" id="resume_prompt_status" role="status"></p><p>If the active step already appears implemented, EXECUTE may report <code>already_satisfied</code>. VERIFY, checkpoint PASS, and TEST still precede PLAN STEP UPDATE. If every step is checked, proceed to finalization.</p></section><section class="reading_section" id="finish" tabindex="-1"><h2>Finalize the feature</h2><p>After every plan step is complete, review security and relevant performance risks and address findings. Then invoke these skills separately:</p><ol class="finish_list"><li><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-backlog-update"><code>$turtle-engineer-backlog-update</code></a></li><li><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-document"><code>$turtle-engineer-document</code></a></li><li><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-add"><code>$turtle-engineer-add</code></a></li><li><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-commit"><code>$turtle-engineer-commit</code></a></li><li><a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-push"><code>$turtle-engineer-push</code></a></li></ol><p>For GitHub PR review, optionally run <a href="../skill_catalog_and_reference/reference_a.html?skill=turtle-engineer-pull-request"><code>$turtle-engineer-pull-request</code></a> after push. Each finalization skill owns its named operation; normal COMMIT creates a commit, PUSH publishes existing commits, and PR creation follows its completion gates.</p></section><div class="source_note"><h2>Guide source</h2><p>This on-site example summarizes the public Turtle guide. The source link provides provenance.</p><a href="https://github.com/heriberto-codes/turtle_ai/blob/v2.3.0/docs/guides/planning_workflow.md">Read the released guide source on GitHub ↗</a></div></article></div><h2 class="find_heading">Find another documentation page</h2><section class="search_pane" aria-label="Documentation search">
+<form class="search_form" role="search">
+<label for="query">Search the documentation</label>
+<div class="field">
+<span aria-hidden="true">⌕</span>
+<input id="query" type="search" placeholder="Skills, commands, topics…" autocomplete="off" aria-describedby="search_hint" aria-controls="result_list">
+<button type="button" id="clear" hidden>Clear</button>
+</div>
+<p class="search_hint" id="search_hint">Try “install”, “checkpoint”, or “turtle-clarify”.</p>
+</form>
+<div class="results">
+<p class="result_status" id="result_status" role="status" aria-live="polite">
+</p>
+<ul id="result_list" aria-label="Search results">
+</ul>
+<div class="no_results" id="empty" hidden>
+<h3>No matching pages</h3>
+<p>Try a broader topic or a skill name. You can also browse the topic navigation.</p>
+</div>
+</div>
+<div class="search_bottom">
+<span>Current documentation only</span>
+<span>Tab to a result · Enter to open</span>
+</div>
+</section>
+<div class="destination" id="destination" aria-live="polite"></div><p class="scope_note">Isolated workflow-guide design review. Prompts are examples for Codex chat. Nothing runs or records progress here.</p></main></div></div></body></html>

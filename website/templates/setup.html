@@ -1,0 +1,29 @@
+<div class="setup-chooser" data-setup-chooser>
+  <nav class="setup-paths" aria-label="Setup guides" data-setup-links>
+$path_links
+  </nav>
+  <form class="setup-form" action="/getting_started/" method="get" hidden>
+    <fieldset>
+      <legend>Where are you starting?</legend>
+      <div class="setup-choices">
+        <label><input type="radio" name="path" value="existing" required>
+          <span><strong>An existing project</strong><small>I already have code or project files.</small></span>
+        </label>
+        <label><input type="radio" name="path" value="new" required>
+          <span><strong>A new repository</strong><small>I’m starting with an empty project.</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="setup-preview" data-setup-preview hidden>
+      <${preview_heading}>Your setup path</${preview_heading}>
+      <ol>
+        <li><span data-path="existing">Open your existing project in Codex.</span><span data-path="new">Create a Git repository and open it in Codex.</span></li>
+        <li>Install Turtle and check the copied files.</li>
+        <li>Create or refresh your project foundation.</li>
+        <li>Choose your first workflow.</li>
+      </ol>
+    </div>
+    <button class="home-primary" type="submit">Open my setup guide <span aria-hidden="true">→</span></button>
+    <p class="setup-status" role="status" data-setup-status></p>
+  </form>
+</div>

@@ -1,0 +1,236 @@
+"""Local publication checks for the approved release and fail-closed deployment rules.
+
+Run the relevant workflow shell steps with fixture commands in place of Python,
+Docker and Fly. Bash 4.4+ and jq are required, as on the publication runner.
+"""
+
+import json
+import os
+from pathlib import Path
+import re
+from shlex import quote
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from textwrap import dedent
+import unittest
+
+from test_build import REPOSITORY
+
+
+BUILD = "Build and check the released documentation"
+REGRESSIONS = "Run Python, Chromium, and Docker regressions"
+PACKAGE = "Package and verify the release image"
+PUBLISH = "Publish and deploy the checked image"
+APP = "docs-fixture"
+COMMIT = "a" * 40
+IMAGE_ID = "sha256:" + "b" * 64
+DIGEST = "sha256:" + "c" * 64
+REGISTRY = f"registry.fly.io/{APP}"
+PUSH_TAG = f"docs-{COMMIT}-123-1"
+DEPLOY_IMAGE = f"{REGISTRY}@{DIGEST}"
+
+STUB = r"""
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+
+name, *args = sys.argv[1:]
+log = Path(os.environ["CALLS"])
+with log.open("a", encoding="utf-8") as target:
+    target.write(json.dumps([name, *args]) + "\n")
+
+match name, args:
+    case "python", ["-m", "venv", path]:
+        destination = Path(path) / "bin/python"
+        destination.parent.mkdir()
+        shutil.copyfile(Path(os.environ["STUB_BIN"]) / "python", destination)
+        destination.chmod(0o755)
+    case "python", ["-m", "pip", *_] | ["-m", "playwright", *_]:
+        pass
+    case "python", ["-B", "scripts/website/build.py", *_]:
+        sys.exit(7 if os.environ["FAIL_CHECK"] == "build" else 0)
+    case "python", ["-B", "scripts/website/check_site.py", *_]:
+        sys.exit(7 if os.environ["FAIL_CHECK"] == "links" else 0)
+    case "python", ["-B", "-"]:
+        sys.exit(7 if os.environ["FAIL_CHECK"] == "browser" else 0)
+    case "python", ["-B", "scripts/website/releases.py", *_]:
+        checks = sum("revalidate" in json.loads(line) for line in log.read_text().splitlines())
+        print(json.dumps({"decision": os.environ[f"DECISION_{checks}"]}))
+    case "flyctl", ["machine", "list", "--app", _, "--json"]:
+        print(os.environ["MACHINES"])
+        sys.exit(int(os.environ["MACHINES_STATUS"]))
+    case "flyctl", ["releases", "--app", _, "--json"]:
+        print(os.environ["RELEASES"])
+        sys.exit(int(os.environ["RELEASES_STATUS"]))
+    case "flyctl", ["auth", "docker"] | ["deploy", *_]:
+        pass
+    case "docker", ["image", "tag", *_] | ["image", "pull", *_]:
+        pass
+    case "docker", ["image", "push", reference]:
+        print(f"{reference.rsplit(':', 1)[1]}: digest: {os.environ['DIGEST']} size: 123")
+    case "docker", ["image", "inspect", *_]:
+        print(os.environ["REGISTRY_IMAGE_ID"])
+    case _:
+        sys.exit(f"Unexpected command: {name} {args}")
+"""
+
+
+class PublishWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bash = shutil.which("bash")
+        cls.jq = shutil.which("jq")
+        if cls.bash is None or cls.jq is None or subprocess.run(
+            [cls.bash, "--noprofile", "--norc", "-c", "shopt -s inherit_errexit"],
+            capture_output=True, timeout=10,
+        ).returncode:
+            raise RuntimeError("Publication workflow tests require Bash 4.4+ and jq on PATH")
+
+        cls.workflow = (REPOSITORY / ".github/workflows/website_publish.yml").read_text(encoding="utf-8")
+        parts = re.split(r"^      - name: (.+)\n", cls.workflow, flags=re.MULTILINE)
+        cls.steps = dict(zip(parts[1::2], parts[2::2], strict=True))
+
+    def run_steps(self, *steps, **overrides):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            bin_path = root / "bin"
+            bin_path.mkdir()
+            log = root / "calls.jsonl"
+            stub = root / "stub.py"
+            stub.write_text(dedent(STUB), encoding="utf-8")
+            for name in ("docker", "flyctl", "python"):
+                executable = bin_path / name
+                executable.write_text(
+                    f'#!/bin/sh\nexec {quote(sys.executable)} -B {quote(str(stub))} {name} "$@"\n',
+                    encoding="utf-8",
+                )
+                executable.chmod(0o755)
+            (bin_path / "jq").symlink_to(self.jq)
+            for name in ("test_browser.py", "test_container.py"):
+                suite = root / "tests/website" / name
+                suite.parent.mkdir(parents=True, exist_ok=True)
+                suite.write_text("# Stub suite\n", encoding="utf-8")
+
+            env = {
+                "PATH": os.pathsep.join((str(bin_path), os.defpath)),
+                "STUB_BIN": str(bin_path), "CALLS": str(log), "RUNNER_TEMP": str(root),
+                "GITHUB_ENV": str(root / "github_env"), "GITHUB_PATH": str(root / "github_path"),
+                "GITHUB_REPOSITORY": "fixture/turtle", "GITHUB_RUN_ID": "123",
+                "GITHUB_RUN_ATTEMPT": "1", "WEBSITE_RELEASE": "v2.4.0",
+                "WEBSITE_RELEASE_ID": "24", "WEBSITE_COMMIT": COMMIT, "WEBSITE_IMAGE_ID": IMAGE_ID,
+                "FLY_APP": APP, "FLY_CONFIG": str(root / "fly.toml"), "FLY_API_TOKEN": "fixture",
+                "WEBSITE_FIRST_DEPLOYMENT": "", "MACHINES": "[]", "RELEASES": "[]",
+                "MACHINES_STATUS": "0", "RELEASES_STATUS": "0", "DECISION_1": "deploy",
+                "DECISION_2": "deploy", "DIGEST": DIGEST, "REGISTRY_IMAGE_ID": IMAGE_ID,
+                "FAIL_CHECK": "", **overrides,
+            }
+            for step in steps:
+                _, marker, script = self.steps[step].partition("        run: |\n")
+                self.assertTrue(marker, step)
+                result = subprocess.run(
+                    [self.bash, "--noprofile", "--norc", "-eo", "pipefail"],
+                    input=dedent(script), cwd=root, env=env, capture_output=True, text=True, timeout=15,
+                )
+                if result.returncode:
+                    break
+            calls = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+            return result, calls
+
+    def assert_success(self, result):
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_failed_build_link_or_browser_check_stops_publication(self):
+        # With the default success() condition, failed check steps prevent publishing.
+        self.assertIn("    defaults:\n      run:\n        shell: bash\n", self.workflow)
+        self.assertNotRegex(self.workflow, r"(?m)^\s*continue-on-error:", msg=self.workflow)
+        ordered_steps = list(self.steps)
+        for step in (BUILD, REGRESSIONS, PACKAGE):
+            self.assertLess(ordered_steps.index(step), ordered_steps.index(PUBLISH))
+        for step in (BUILD, REGRESSIONS, PACKAGE, PUBLISH):
+            metadata = self.steps[step].split("        run: |", 1)[0]
+            self.assertRegex(metadata, r"(?m)^        if: steps\.select\.outputs\.build == 'true'$")
+        for failure, last_command in (
+            ("build", ["python", "-B", "scripts/website/build.py"]),
+            ("links", ["python", "-B", "scripts/website/check_site.py"]),
+            ("browser", ["python", "-B", "-"]),
+        ):
+            with self.subTest(failure=failure):
+                result, calls = self.run_steps(BUILD, REGRESSIONS, PUBLISH, FAIL_CHECK=failure)
+                self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+                self.assertEqual(calls[-1][:3], last_command)
+                self.assertFalse(any(call[0] in {"docker", "flyctl"} for call in calls))
+
+    def test_verified_empty_app_requires_exact_authorization_and_both_empty_inventories(self):
+        for authorization, machines, releases, bypass in (
+            (f"{APP}@{COMMIT}", "[]", "[]", True),
+            (f"{APP}@{COMMIT}", "[]", "null", True),
+            (f"other-app@{COMMIT}", "[]", "[]", False),
+            (f"{APP}@{'d' * 40}", "[]", "[]", False),
+            (f"{APP}@{COMMIT}", '[{"id":"machine"}]', "[]", False),
+            (f"{APP}@{COMMIT}", "[]", '[{"Version":1}]', False),
+        ):
+            with self.subTest(authorization=authorization, machines=machines, releases=releases):
+                result, calls = self.run_steps(
+                    PUBLISH, WEBSITE_FIRST_DEPLOYMENT=authorization,
+                    MACHINES=machines, RELEASES=releases, DECISION_1="skip",
+                )
+                self.assert_success(result)
+                checks = [call for call in calls if "revalidate" in call]
+                self.assertEqual(len(checks), 1)
+                self.assertEqual("--verified-empty-app" in checks[0], bypass)
+                if authorization == f"{APP}@{COMMIT}":
+                    self.assertEqual(calls[:2], [
+                        ["flyctl", "machine", "list", "--app", APP, "--json"],
+                        ["flyctl", "releases", "--app", APP, "--json"],
+                    ])
+                self.assertEqual(calls[-1], checks[0])
+                self.assertFalse(any(call[0] == "docker" for call in calls))
+
+    def test_bad_fly_inventory_stops_before_publication(self):
+        for override in (
+            {"MACHINES_STATUS": "1"}, {"RELEASES_STATUS": "1"},
+            {"MACHINES": "null"}, {"RELEASES": '{"unexpected":[]}'},
+        ):
+            with self.subTest(override=override):
+                result, calls = self.run_steps(
+                    PUBLISH, WEBSITE_FIRST_DEPLOYMENT=f"{APP}@{COMMIT}", **override,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(calls[0][:3], ["flyctl", "machine", "list"])
+                self.assertTrue(all(call[0] == "flyctl" and call[1] in {"machine", "releases"} for call in calls))
+
+    def test_registry_image_mismatch_or_superseded_release_prevents_deploy(self):
+        for overrides, expected_status, last_call in (
+            ({"REGISTRY_IMAGE_ID": DIGEST}, 1, "inspect"),
+            ({"DECISION_2": "skip"}, 0, "revalidate"),
+        ):
+            with self.subTest(overrides=overrides):
+                result, calls = self.run_steps(PUBLISH, **overrides)
+                self.assertEqual(result.returncode, expected_status, result.stdout + result.stderr)
+                self.assertIn(["docker", "image", "push", f"{REGISTRY}:{PUSH_TAG}"], calls)
+                self.assertIn(last_call, calls[-1])
+                self.assertFalse(any(call[:2] == ["flyctl", "deploy"] for call in calls))
+
+    def test_deploy_uses_checked_digest_after_fresh_release_and_empty_app_checks(self):
+        result, calls = self.run_steps(PUBLISH, WEBSITE_FIRST_DEPLOYMENT=f"{APP}@{COMMIT}")
+        self.assert_success(result)
+        self.assertEqual([(call[0], " ".join(call[1:3])) for call in calls], [
+            ("flyctl", "machine list"), ("flyctl", "releases --app"),
+            ("python", "-B scripts/website/releases.py"), ("flyctl", "auth docker"),
+            ("docker", "image tag"), ("docker", "image push"),
+            ("docker", "image pull"), ("docker", "image inspect"),
+            ("flyctl", "machine list"), ("flyctl", "releases --app"),
+            ("python", "-B scripts/website/releases.py"), ("flyctl", "deploy --app"),
+        ])
+        self.assertEqual(calls[2], calls[10])
+        self.assertIn("--verified-empty-app", calls[10])
+        self.assertEqual(calls[4][3:], [IMAGE_ID, f"{REGISTRY}:{PUSH_TAG}"])
+        self.assertEqual(calls[6][-1], DEPLOY_IMAGE)
+        self.assertEqual(calls[7][-1], DEPLOY_IMAGE)
+        deploy = calls[-1]
+        self.assertEqual(deploy[deploy.index("--app") + 1], APP)
+        self.assertEqual(deploy[deploy.index("--image") + 1], DEPLOY_IMAGE)

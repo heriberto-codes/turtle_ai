@@ -1,0 +1,105 @@
+/* Isolated workflow-guide proposals, layered on the selected B shell. */
+.workflow_design .workspace { min-width: 0; }
+.workflow_design .context > h1 { font-size: 44px; line-height: 1.12; letter-spacing: -1.5px; max-width: 700px; }
+.workflow_design .reading_lead { font-size: 18px; line-height: 1.7; max-width: 630px; margin-bottom: 32px; }
+.workflow_design .guide_cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+.workflow_design .guide_card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; padding: 26px; background: white; }
+.workflow_design .guide_card:hover { background: var(--mint); text-decoration: none; border-color: var(--green); }
+.workflow_design .guide_card h2 { font-size: 25px; line-height: 1.3; margin: 20px 0 6px; }
+.workflow_design .guide_card p { font-size: 15px; line-height: 1.8; color: var(--muted); }
+.workflow_design .guide_card .eyebrow { font-size: 11px; }
+.workflow_design .read_link { color: var(--green); font-weight: 650; font-size: 14px; }
+.workflow_design .guide_card .read_link { margin-top: auto; padding-top: 28px; }
+.workflow_design .soft_note, .workflow_design .gate_note { background: var(--mint); border-left: 3px solid var(--green); padding: 22px 24px; margin: 26px 0; border-radius: 0 10px 10px 0; }
+.workflow_design .soft_note h2 { font-size: 20px; margin: 0 0 8px; }
+.workflow_design .soft_note p { font-size: 15px; margin: 0; color: var(--muted); }
+.workflow_design .soft_note a, .workflow_design .setup_hint a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.workflow_design .setup_hint { font-size: 14px; margin-top: 32px; }
+.workflow_design .journey { border: 1px solid var(--line); border-radius: 16px; background: white; overflow: hidden; }
+.workflow_design .journey_stage { display: flex; gap: 22px; padding: 28px; }
+.workflow_design .journey_stage:hover { background: var(--mint); text-decoration: none; }
+.workflow_design .stage_number { display: grid; place-items: center; background: var(--green); color: white; border-radius: 50%; width: 38px; height: 38px; flex: 0 0 38px; font-size: 13px; font-weight: 650; }
+.workflow_design .journey_stage .eyebrow { margin: 0 0 10px; font-size: 11px; }
+.workflow_design .journey_stage h2 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; }
+.workflow_design .journey_stage p:not(.eyebrow) { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.workflow_design .handoff_note { padding: 20px 28px; display: flex; gap: 22px; align-items: center; background: var(--mint); border-block: 1px solid var(--line); }
+.workflow_design .handoff_note > span { font-size: 28px; width: 38px; flex: 0 0 38px; text-align: center; color: var(--green); }
+.workflow_design .handoff_note p { font-size: 13px; margin: 0; line-height: 1.8; color: var(--muted); }
+.workflow_design .handoff_note strong { color: var(--ink); }
+.workflow_design .quick_routes { display: grid; gap: 4px; margin-top: 20px; }
+.workflow_design .quick_routes a { padding: 10px 0; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--green); }
+.workflow_design .reading_layout { margin-top: 36px; }
+.workflow_design .reading_contents { border: 1px solid var(--line); border-radius: 10px; background: white; padding: 0 18px; margin-bottom: 28px; }
+.workflow_design .reading_contents summary { padding: 14px 0; min-height: 48px; font-size: 14px; font-weight: 650; cursor: pointer; }
+.workflow_design .reading_contents nav { display: grid; padding-bottom: 12px; }
+.workflow_design .reading_contents a { font-size: 13px; color: var(--green); padding: 10px 0; min-height: 44px; line-height: 1.6; }
+.workflow_design .reading_article { min-width: 0; font-size: 15px; line-height: 1.85; }
+.workflow_design .reading_section { scroll-margin-top: 24px; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.workflow_design .reading_article h2 { font-size: 25px; letter-spacing: -.4px; line-height: 1.3; margin: 0 0 18px; }
+.workflow_design .reading_article h3 { font-size: 17px; line-height: 1.5; margin: 0 0 8px; }
+.workflow_design .reading_article p { margin: 14px 0; }
+.workflow_design .reading_article a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.workflow_design .reading_article code { font-size: 13px; overflow-wrap: anywhere; }
+.workflow_design .reading_article ol { padding-left: 22px; }
+.workflow_design .reading_article li { padding-left: 3px; margin-bottom: 14px; }
+.workflow_design .gate_note { margin-block: 24px; }
+.workflow_design .gate_note p { margin-bottom: 0; }
+.workflow_design .gate_note .eyebrow { margin-top: 0; }
+.workflow_design .table_wrap { max-width: 100%; overflow-x: auto; margin: 24px 0; }
+.workflow_design table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.workflow_design caption { text-align: left; color: var(--muted); font-size: 12px; padding-bottom: 10px; }
+.workflow_design th, .workflow_design td { text-align: left; padding: 16px 14px; border: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.workflow_design thead th { background: var(--mint); font-size: 12px; }
+.workflow_design th:first-child { width: 42%; }
+.workflow_design tbody th { font-weight: 500; }
+.workflow_design .prompt_block { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f5f8f1; margin-top: 24px; }
+.workflow_design .prompt_label { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: white; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+.workflow_design .prompt_label button { min-height: 44px; padding: 8px 12px; background: white; border: 1px solid #afc0ae; border-radius: 7px; color: var(--green); font-size: 12px; }
+.workflow_design pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace; padding: 20px; margin: 0; }
+.workflow_design .copy_status { font-size: 12px; color: var(--green); min-height: 24px; }
+.workflow_design .recovery { margin: 24px 0; }
+.workflow_design .recovery dt { font-weight: 650; margin: 20px 0 6px; }
+.workflow_design .recovery dd { margin: 0; color: var(--muted); }
+.workflow_design .source_note { background: white; padding: 24px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.workflow_design .source_note h2 { font-size: 18px; }
+.workflow_design .find_heading { margin: 48px 0 0; font-size: 20px; }
+.workflow_design .chapter_label { display: block; color: var(--green); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 650; margin-bottom: 14px; }
+.workflow_design.option_b .reading_layout { display: grid; grid-template-columns: minmax(0,1fr) 164px; gap: 28px; align-items: start; }
+.workflow_design.option_b .reading_contents { grid-column: 2; grid-row: 1; position: sticky; top: 24px; padding-inline: 14px; }
+.workflow_design.option_b .reading_article { grid-column: 1; grid-row: 1; }
+.workflow_design.option_b .reading_section { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: white; margin-bottom: 20px; }
+.workflow_design .reading_article .gate_list { list-style: none; padding: 0; margin: 24px 0; }
+.workflow_design .gate_list > li { display: flex; align-items: start; gap: 14px; padding: 18px 0; margin: 0; border-bottom: 1px solid var(--line); }
+.workflow_design .gate_index { display: grid; place-items: center; flex: 0 0 27px; height: 27px; border-radius: 50%; border: 1px solid #a7bca7; color: var(--green); font-size: 12px; }
+.workflow_design .gate_list h3 { font-size: 17px; margin: 0 0 6px; }
+.workflow_design .gate_list p { font-size: 14px; }
+.workflow_design .gate_list > li.understanding_gate { padding: 18px 14px; border: 1px solid #99b75e; background: #f3f9e7; border-radius: 10px; margin-top: 12px; }
+.workflow_design .understanding_gate .gate_index { background: var(--lime); border-color: var(--green); color: var(--ink); }
+@media(max-width:1080px) {
+  .workflow_design .context > h1 { font-size: 38px; }
+  .workflow_design .guide_cards { grid-template-columns: 1fr; }
+  .workflow_design.option_b .reading_layout { display: block; }
+  .workflow_design.option_b .reading_contents { position: static; }
+}
+@media(max-width:760px) {
+  .workflow_design .context > h1 { font-size: 34px; letter-spacing: -1px; }
+  .workflow_design .reading_lead { font-size: 16px; margin-bottom: 28px; }
+  .workflow_design .guide_card { padding: 24px; }
+  .workflow_design .guide_card h2 { font-size: 23px; }
+  .workflow_design .journey_stage { padding: 24px 18px; gap: 14px; }
+  .workflow_design .journey_stage h2 { font-size: 23px; }
+  .workflow_design .handoff_note { padding: 20px 18px; gap: 14px; }
+  .workflow_design .stage_number, .workflow_design .handoff_note > span { flex-basis: 28px; width: 28px; }
+  .workflow_design .stage_number { height: 28px; font-size: 11px; }
+  .workflow_design .reading_article { font-size: 14px; }
+  .workflow_design .reading_article h2 { font-size: 23px; }
+  .workflow_design .reading_article code { font-size: 12px; }
+  .workflow_design.option_b .reading_section { padding: 22px 18px; }
+  .workflow_design .gate_note, .workflow_design .soft_note { padding: 20px 18px; }
+  .workflow_design .prompt_label { padding: 8px 12px; gap: 8px; }
+  .workflow_design pre { padding: 16px; font-size: 12px; }
+  .workflow_design th, .workflow_design td { padding: 12px 9px; font-size: 13px; }
+  .workflow_design th:first-child { width: 45%; }
+  .workflow_design .gate_list > li { gap: 10px; }
+  .workflow_design .gate_list > li.understanding_gate { padding-inline: 10px; }
+}

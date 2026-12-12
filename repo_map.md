@@ -10,7 +10,7 @@ Source navigation for maintainers/skills; generated outputs are separate. Founda
 | --- | --- |
 | `README.md`, `LICENSE` | Public entry point and MIT license. |
 | `AGENTS.md`, `architecture.md`, `repo_map.md` | Guardrails, blueprint, navigation. |
-| `.agents/skills/` | 28 repo-scoped skill contracts, published in v2.3.0. |
+| `.agents/skills/` | 28 repo-scoped skill contracts. |
 | `docs/system/`, `docs/guides/`, `docs/releases/` | Shared contracts, public guides, release history. |
 | `assets/` | Illustrations and logos. |
 | `scripts/ci/`, `tests/ci/` | Source validators, dependency pins, regressions. |
@@ -117,7 +117,7 @@ The map admits the introduction at `/`, complete README at `/guides/overview/`, 
 
 ## Release Notes
 
-Published [v2.3.0](docs/releases/v2_3_0.md): CI/CD/ownership, 28 skills. Earlier: [v2.2.0](docs/releases/v2_2_0.md) TEST safeguards; [v2.1.0](docs/releases/v2_1_0.md) tickets; [v2.0.0](docs/releases/v2_0_0.md) v1.1.0 migration. Notes retain dates, compatibility, validation limits, upgrades. Git tags/Releases are separate.
+Published release history: [v2.5.0](docs/releases/v2_5_0.md) documentation website; [v2.4.0](docs/releases/v2_4_0.md) foundation-context reuse and repository CI; [v2.3.0](docs/releases/v2_3_0.md) CI/CD requirements and ownership. Earlier: [v2.2.0](docs/releases/v2_2_0.md) TEST safeguards; [v2.1.0](docs/releases/v2_1_0.md) tickets; [v2.0.0](docs/releases/v2_0_0.md) v1.1.0 migration. Notes retain dates, compatibility, validation limits, upgrades. Git tags/Releases are separate.
 
 ## Shared System Documentation
 

@@ -10,11 +10,9 @@
 
 # Turtle AI
 
-**Version:** v2.3.0 — [Release notes and upgrade guide](docs/releases/v2_3_0.md)
+**Version:** v2.5.0 — [Release notes and upgrade guide](docs/releases/v2_5_0.md)
 
-Turtle AI v2.3.0 includes 28 skills and adds CI/CD setup assessment through `turtle-ci-cd`. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0) for a reproducible installation.
-
-The optional `turtle-ci-cd` Discovery skill guides platform, hosting, and release choices into approved requirements before separate implementation work. Upgrade its affected consumer skills and shared contracts together; copying only the new skill into v2.2.0 is insufficient.
+Turtle AI v2.5.0 includes 28 skills and introduces a [documentation website](https://turtle-ai-docs.fly.dev) with setup guides, a searchable skill reference, and release history. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.5.0) for a reproducible installation.
 
 > Build with AI without losing understanding.
 
@@ -40,7 +38,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Choose either option below; both install the published **v2.3.0 release with 28 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. Keep all skills and shared system documents on the same tagged revision.
+Choose either option below; both install the published **v2.5.0 release with 28 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. Keep all skills and shared system documents on the same tagged revision.
 
 ### Option A: Ask Codex to Install Turtle
 
@@ -53,7 +51,7 @@ https://github.com/heriberto-codes/turtle_ai
 Confirm the destination project path before writing files.
 If the destination is ambiguous, ask me to identify it.
 
-Download or clone the v2.3.0 tag into a temporary
+Download or clone the v2.5.0 tag into a temporary
 location outside my project. Use one source revision throughout
 and report its commit ID.
 
@@ -86,10 +84,10 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 
 ### Option B: Install Manually
 
-1. Get the [v2.3.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.3.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0). Or run this in a terminal from a folder where you keep source repositories:
+1. Get the [v2.5.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.5.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.5.0). Or run this in a terminal from a folder where you keep source repositories:
 
    ```bash
-   git clone --branch v2.3.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
+   git clone --branch v2.5.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
@@ -101,6 +99,10 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+From v2.4.0, compare all 28 skills and four shared system documents against the v2.5.0 tag, and preserve your project's customizations and workflow state. Follow the [v2.5.0 upgrade guidance](docs/releases/v2_5_0.md#upgrade-from-v240).
+
+From v2.3.0, v2.4.0 adds foundation-context reuse across all 28 skills. Follow the [v2.4.0 upgrade guidance](docs/releases/v2_4_0.md#upgrade-from-v230) to update all installed skills and shared system documents together.
 
 From v2.2.0, v2.3.0 adds optional CI/CD setup assessment and requirements ownership. Compare all 28 skill folders and update the changed CLARIFY, BACKLOG, and PLAN consumers together with all four shared system documents from the same tagged revision, preserving local customizations. Read the [v2.3.0 upgrade guidance](docs/releases/v2_3_0.md#upgrade-from-v220). Existing unmarked briefs remain CLARIFY-owned; no ownership backfill or plan/design state conversion is required.
 
@@ -116,7 +118,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-For the v2.3.0 installation, your copied files should look like this; the other 26 skill folders are omitted from the picture:
+For the v2.5.0 installation, your copied files should look like this; the other 26 skill folders are omitted from the picture:
 
 ```text
 your-project/
@@ -211,7 +213,7 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; it does not depict the `turtle-ci-cd` addition in v2.3.0.
 
-- **28 skills in v2.3.0** for focused development tasks.
+- **28 skills in v2.5.0** for focused development tasks.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
 - **CI/CD setup requirements** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
@@ -221,7 +223,7 @@ The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; 
 
 ## Skill Catalog
 
-Turtle AI v2.3.0 includes 28 project-local skills in `.agents/skills/`, including `turtle-ci-cd`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
+Turtle AI v2.5.0 includes 28 project-local skills in `.agents/skills/`, including `turtle-ci-cd`. Their names describe focused responsibilities; you do not need to memorize the full catalog to begin.
 
 | Category | Skills |
 | --- | --- |
@@ -279,6 +281,8 @@ The README is the starting guide. These documents explain the system and its det
 - [Repository Validation](docs/guides/repository_ci.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.5.0 Release Notes and Upgrade Guide](docs/releases/v2_5_0.md)
+- [v2.4.0 Release Notes and Upgrade Guide](docs/releases/v2_4_0.md)
 - [v2.3.0 Release Notes and Upgrade Guide](docs/releases/v2_3_0.md)
 - [v2.2.0 Release Notes and Upgrade Guide](docs/releases/v2_2_0.md)
 - [v2.1.0 Release Notes and Upgrade Guide](docs/releases/v2_1_0.md)

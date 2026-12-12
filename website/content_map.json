@@ -320,6 +320,32 @@
         "upgrade-from-v220",
         "validation-and-limits"
       ]
+    },
+    {
+      "source": "docs/releases/v2_4_0.md",
+      "route": "/releases/v2_4_0/",
+      "title": "Turtle AI v2.4.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "changed-and-clarified",
+        "added-for-source-maintainers",
+        "compatibility-and-limits",
+        "upgrade-from-v230",
+        "validation-and-publication-readiness"
+      ]
+    },
+    {
+      "source": "docs/releases/v2_5_0.md",
+      "route": "/releases/v2_5_0/",
+      "title": "Turtle AI v2.5.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "added",
+        "compatibility-and-limits",
+        "upgrade-from-v240"
+      ]
     }
   ],
   "assets": [

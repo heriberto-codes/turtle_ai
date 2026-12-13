@@ -346,6 +346,17 @@
         "compatibility-and-limits",
         "upgrade-from-v240"
       ]
+    },
+    {
+      "source": "docs/releases/v2_5_1.md",
+      "route": "/releases/v2_5_1/",
+      "title": "Turtle AI v2.5.1 release notes",
+      "article_sections": [
+        "summary",
+        "changes",
+        "compatibility-and-limits",
+        "upgrade-from-v250"
+      ]
     }
   ],
   "assets": [

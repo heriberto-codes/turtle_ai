@@ -1,7 +1,7 @@
 """Local publication checks for the approved release and fail-closed deployment rules.
 
 Run the relevant workflow shell steps with fixture commands in place of Python,
-Docker and Fly. Bash 4.4+ and jq are required, as on the publication runner.
+Git, Docker and Fly. Bash 4.4+ and jq are required, as on the publication runner.
 """
 
 import json
@@ -19,11 +19,15 @@ import unittest
 from test_build import REPOSITORY
 
 
+SELECT = "Select the current stable release"
+VERIFY_CHECKOUT = "Verify the selected release checkout"
 BUILD = "Build and check the released documentation"
 REGRESSIONS = "Run Python, Chromium, and Docker regressions"
 PACKAGE = "Package and verify the release image"
 PUBLISH = "Publish and deploy the checked image"
 APP = "docs-fixture"
+RELEASE = "v2.4.0"
+RELEASE_ID = 24
 COMMIT = "a" * 40
 IMAGE_ID = "sha256:" + "b" * 64
 DIGEST = "sha256:" + "c" * 64
@@ -57,9 +61,17 @@ match name, args:
         sys.exit(7 if os.environ["FAIL_CHECK"] == "links" else 0)
     case "python", ["-B", "-"]:
         sys.exit(7 if os.environ["FAIL_CHECK"] == "browser" else 0)
+    case "python", ["-B", "scripts/website/releases.py", "--repository", "fixture/turtle",
+                    "select", "--event-name", "release", "--event", event] if event == os.environ["GITHUB_EVENT_PATH"]:
+        print(os.environ["SELECTION"])
+        sys.exit(int(os.environ["SELECTION_STATUS"]))
     case "python", ["-B", "scripts/website/releases.py", *_]:
         checks = sum("revalidate" in json.loads(line) for line in log.read_text().splitlines())
         print(json.dumps({"decision": os.environ[f"DECISION_{checks}"]}))
+    case "git", ["rev-parse", "--verify", "HEAD"]:
+        print(os.environ["CHECKOUT_HEAD"])
+    case "git", ["rev-parse", "--verify", tag] if tag == os.environ["GITHUB_REF"] + "^{commit}":
+        print(os.environ["CHECKOUT_TAG_COMMIT"])
     case "flyctl", ["machine", "list", "--app", _, "--json"]:
         print(os.environ["MACHINES"])
         sys.exit(int(os.environ["MACHINES_STATUS"]))
@@ -91,10 +103,15 @@ class PublishWorkflowTests(unittest.TestCase):
             raise RuntimeError("Publication workflow tests require Bash 4.4+ and jq on PATH")
 
         cls.workflow = (REPOSITORY / ".github/workflows/website_publish.yml").read_text(encoding="utf-8")
-        parts = re.split(r"^      - name: (.+)\n", cls.workflow, flags=re.MULTILINE)
-        cls.steps = dict(zip(parts[1::2], parts[2::2], strict=True))
+        cls.workflow_header, jobs = cls.workflow.split("\njobs:\n", 1)
+        parts = re.split(r"^  ([\w-]+):\n", jobs, flags=re.MULTILINE)
+        cls.jobs = dict(zip(parts[1::2], parts[2::2], strict=True))
+        cls.job_steps = {}
+        for job, body in cls.jobs.items():
+            parts = re.split(r"^      - name: (.+)\n", body, flags=re.MULTILINE)
+            cls.job_steps[job] = dict(zip(parts[1::2], parts[2::2], strict=True))
 
-    def run_steps(self, *steps, **overrides):
+    def run_steps(self, *steps, job="website_publish", **overrides):
         with TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             bin_path = root / "bin"
@@ -102,7 +119,7 @@ class PublishWorkflowTests(unittest.TestCase):
             log = root / "calls.jsonl"
             stub = root / "stub.py"
             stub.write_text(dedent(STUB), encoding="utf-8")
-            for name in ("docker", "flyctl", "python"):
+            for name in ("docker", "flyctl", "git", "python"):
                 executable = bin_path / name
                 executable.write_text(
                     f'#!/bin/sh\nexec {quote(sys.executable)} -B {quote(str(stub))} {name} "$@"\n',
@@ -114,26 +131,32 @@ class PublishWorkflowTests(unittest.TestCase):
                 suite = root / "tests/website" / name
                 suite.parent.mkdir(parents=True, exist_ok=True)
                 suite.write_text("# Stub suite\n", encoding="utf-8")
+            event = root / "event.json"
+            event.write_text(json.dumps({"release": {"id": RELEASE_ID}}), encoding="utf-8")
 
             env = {
                 "PATH": os.pathsep.join((str(bin_path), os.defpath)),
                 "STUB_BIN": str(bin_path), "CALLS": str(log), "RUNNER_TEMP": str(root),
                 "GITHUB_ENV": str(root / "github_env"), "GITHUB_PATH": str(root / "github_path"),
                 "GITHUB_REPOSITORY": "fixture/turtle", "GITHUB_RUN_ID": "123",
-                "GITHUB_RUN_ATTEMPT": "1", "WEBSITE_RELEASE": "v2.4.0",
-                "WEBSITE_RELEASE_ID": "24", "WEBSITE_COMMIT": COMMIT, "WEBSITE_IMAGE_ID": IMAGE_ID,
-                "FLY_APP": APP, "FLY_CONFIG": str(root / "fly.toml"), "FLY_API_TOKEN": "fixture",
+                "GITHUB_RUN_ATTEMPT": "1", "GITHUB_EVENT_NAME": "release", "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_REF": f"refs/tags/{RELEASE}", "GITHUB_SHA": COMMIT,
+                "WEBSITE_RELEASE": RELEASE, "WEBSITE_RELEASE_ID": str(RELEASE_ID),
+                "WEBSITE_COMMIT": COMMIT, "WEBSITE_IMAGE_ID": IMAGE_ID,
+                "CHECKOUT_HEAD": COMMIT, "CHECKOUT_TAG_COMMIT": COMMIT,
+                "FLY_APP": APP, "FLY_CONFIG": str(root / "fly.toml"),
                 "WEBSITE_FIRST_DEPLOYMENT": "", "MACHINES": "[]", "RELEASES": "[]",
                 "MACHINES_STATUS": "0", "RELEASES_STATUS": "0", "DECISION_1": "deploy",
                 "DECISION_2": "deploy", "DIGEST": DIGEST, "REGISTRY_IMAGE_ID": IMAGE_ID,
                 "FAIL_CHECK": "", **overrides,
             }
             for step in steps:
-                _, marker, script = self.steps[step].partition("        run: |\n")
+                _, marker, script = self.job_steps[job][step].partition("        run: |\n")
                 self.assertTrue(marker, step)
+                step_env = {**env, "FLY_API_TOKEN": "fixture"} if step == PUBLISH else env
                 result = subprocess.run(
                     [self.bash, "--noprofile", "--norc", "-eo", "pipefail"],
-                    input=dedent(script), cwd=root, env=env, capture_output=True, text=True, timeout=15,
+                    input=dedent(script), cwd=root, env=step_env, capture_output=True, text=True, timeout=15,
                 )
                 if result.returncode:
                     break
@@ -143,16 +166,78 @@ class PublishWorkflowTests(unittest.TestCase):
     def assert_success(self, result):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_only_eligible_selection_reaches_the_production_environment(self):
+        self.assertIn("\non:\n  release:\n    types: [published]\n\n", self.workflow_header)
+        self.assertIn("\npermissions:\n  contents: read\n\n", self.workflow_header)
+        self.assertIn(
+            "\nconcurrency:\n  group: website_publication\n  queue: max\n  cancel-in-progress: false\n",
+            self.workflow_header,
+        )
+        self.assertNotRegex(self.workflow, r"(?m)^ +permissions:")
+        selection = self.jobs["select_release"].split("    steps:\n", 1)[0]
+        for output in ("build", "release", "commit", "release_id"):
+            self.assertIn(f"      {output}: ${{{{ steps.select.outputs.{output} }}}}\n", selection)
+
+        production = self.jobs["website_publish"].split("    steps:\n", 1)[0]
+        self.assertIn("    needs: select_release\n", production)
+        self.assertIn("    if: needs.select_release.outputs.build == 'true'\n", production)
+        self.assertIn("    environment: website-production\n", production)
+        self.assertEqual(re.findall(r"(?m)^ +environment: .+$", self.workflow),
+                         ["    environment: website-production"])
+        for variable, output in (("WEBSITE_RELEASE", "release"), ("WEBSITE_COMMIT", "commit"),
+                                 ("WEBSITE_RELEASE_ID", "release_id")):
+            self.assertIn(f"      {variable}: ${{{{ needs.select_release.outputs.{output} }}}}\n", production)
+
+        token = "${{ secrets.WEBSITE_FLY_DEPLOY_TOKEN }}"
+        publish = self.job_steps["website_publish"][PUBLISH].split("        run: |\n", 1)[0]
+        self.assertIn(f"          FLY_API_TOKEN: {token}\n", publish)
+        self.assertEqual(re.findall(r"\$\{\{[^\n]*\bsecrets\b[^\n]*\}\}", self.workflow, re.IGNORECASE), [token])
+
+    def test_selection_only_emits_outputs_for_an_eligible_release(self):
+        eligible = {"decision": "build", "release": RELEASE, "commit": COMMIT, "release_id": RELEASE_ID}
+        for selection, status, expected_outputs in (
+            (eligible, 0, ["build=true", f"release={RELEASE}", f"commit={COMMIT}", f"release_id={RELEASE_ID}"]),
+            ({"decision": "skip"}, 0, []),
+            (eligible, 7, []),
+        ):
+            with self.subTest(decision=selection["decision"], status=status), TemporaryDirectory() as directory:
+                output_file = Path(directory) / "github_output"
+                output_file.touch()
+                result, _ = self.run_steps(
+                    SELECT, job="select_release", GITHUB_OUTPUT=str(output_file),
+                    SELECTION=json.dumps(selection), SELECTION_STATUS=str(status),
+                )
+                self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                self.assertCountEqual(output_file.read_text(encoding="utf-8").splitlines(), expected_outputs)
+
+    def test_checkout_mismatch_stops_before_the_build(self):
+        result, calls = self.run_steps(VERIFY_CHECKOUT, BUILD)
+        self.assert_success(result)
+        self.assertIn(["git", "rev-parse", "--verify", f"refs/tags/{RELEASE}^{{commit}}"], calls)
+        self.assertIn(["python", "-B", "scripts/website/build.py"], [call[:3] for call in calls])
+
+        for override in (
+            {"WEBSITE_RELEASE_ID": str(RELEASE_ID + 1)}, {"GITHUB_REF": "refs/tags/v2.3.0"},
+            {"GITHUB_SHA": "d" * 40}, {"CHECKOUT_HEAD": "d" * 40}, {"CHECKOUT_TAG_COMMIT": "d" * 40},
+        ):
+            with self.subTest(override=override):
+                result, calls = self.run_steps(VERIFY_CHECKOUT, BUILD, PUBLISH, **override)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("does not match the immutable event checkout", result.stderr)
+                self.assertTrue(all(call[0] == "git" for call in calls), calls)
+
     def test_failed_build_link_or_browser_check_stops_publication(self):
         # With the default success() condition, failed check steps prevent publishing.
-        self.assertIn("    defaults:\n      run:\n        shell: bash\n", self.workflow)
+        self.assertIn("    defaults:\n      run:\n        shell: bash\n", self.jobs["website_publish"])
         self.assertNotRegex(self.workflow, r"(?m)^\s*continue-on-error:", msg=self.workflow)
-        ordered_steps = list(self.steps)
+        steps = self.job_steps["website_publish"]
+        ordered_steps = list(steps)
+        self.assertLess(ordered_steps.index(VERIFY_CHECKOUT), ordered_steps.index(BUILD))
         for step in (BUILD, REGRESSIONS, PACKAGE):
             self.assertLess(ordered_steps.index(step), ordered_steps.index(PUBLISH))
         for step in (BUILD, REGRESSIONS, PACKAGE, PUBLISH):
-            metadata = self.steps[step].split("        run: |", 1)[0]
-            self.assertRegex(metadata, r"(?m)^        if: steps\.select\.outputs\.build == 'true'$")
+            metadata = steps[step].split("        run: |", 1)[0]
+            self.assertNotRegex(metadata, r"(?m)^        if:")
         for failure, last_command in (
             ("build", ["python", "-B", "scripts/website/build.py"]),
             ("links", ["python", "-B", "scripts/website/check_site.py"]),

@@ -17,6 +17,7 @@ from threading import Thread
 import unittest
 
 from test_build import BuildFixtureCase, REPOSITORY, website_build
+from test_container import WAKATIME_BADGE, stage_checked_site, start_website_container
 
 
 def release_reading_expectations(source):
@@ -61,6 +62,16 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def serve(directory, add_cleanup):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(directory)))
+    add_cleanup(server.server_close)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    add_cleanup(lambda: thread.join(timeout=2))
+    add_cleanup(server.shutdown)
+    return f"http://127.0.0.1:{server.server_port}"
+
+
 class BrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -71,7 +82,7 @@ class BrowserTests(unittest.TestCase):
         cls.root = Path(temporary.name).resolve()
         corpus = cls.root / "corpus"
         website_build.build(REPOSITORY, "working_tree", cls.root, corpus)
-        cls.corpus_origin = cls.serve(corpus)
+        cls.corpus_origin = serve(corpus, cls.addClassCleanup)
         cls.release_version, cls.release_route, cls.compatibility_anchor, cls.upgrades = (
             release_reading_expectations(REPOSITORY)
         )
@@ -90,21 +101,11 @@ class BrowserTests(unittest.TestCase):
         ))
         fixture.complete_shell()
         website_build.build(fixture.source, "working_tree", fixture.boundary, fixture.output)
-        cls.fixture_origin = cls.serve(fixture.output)
+        cls.fixture_origin = serve(fixture.output, cls.addClassCleanup)
         cls.playwright = sync_playwright().start()
         cls.addClassCleanup(cls.playwright.stop)
         cls.browser = cls.playwright.chromium.launch()
         cls.addClassCleanup(cls.browser.close)
-
-    @classmethod
-    def serve(cls, directory):
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(directory)))
-        cls.addClassCleanup(server.server_close)
-        thread = Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        cls.addClassCleanup(lambda: thread.join(timeout=2))
-        cls.addClassCleanup(server.shutdown)
-        return f"http://127.0.0.1:{server.server_port}"
 
     def setUp(self):
         self.context = self.browser.new_context(viewport={"width": 390, "height": 900})
@@ -877,6 +878,131 @@ class BrowserTests(unittest.TestCase):
                     self.assertTrue(page.locator("main h1").is_visible())
                 finally:
                     context.close()
+
+
+class NginxBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from playwright.sync_api import sync_playwright
+
+        temporary = TemporaryDirectory()
+        cls.addClassCleanup(temporary.cleanup)
+        context = Path(temporary.name).resolve() / "context"
+        stage_checked_site(context)
+        _, _, port = start_website_container(context, cls.addClassCleanup)
+        cls.origin = f"http://127.0.0.1:{port}"
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        cls.browser = playwright.chromium.launch()
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        self.context = self.browser.new_context()
+        self.addCleanup(self.context.close)
+        self.context.set_default_timeout(5000)
+        self.page = self.context.new_page()
+
+    def assert_no_csp_violations(self):
+        self.assertEqual(self.page.evaluate("window.cspViolations"), [], self.page.url)
+
+    def test_enforced_policy_preserves_reader_journeys(self):
+        from playwright.sync_api import expect
+
+        self.context.add_init_script("""
+            window.cspViolations = [];
+            document.addEventListener("securitypolicyviolation", event => {
+                window.cspViolations.push({
+                    directive: event.effectiveDirective,
+                    disposition: event.disposition,
+                    resource: event.blockedURI,
+                });
+            });
+        """)
+        badge_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+        # Keep the published URL in the policy check without depending on a live badge response.
+        self.context.route(WAKATIME_BADGE, lambda route: route.fulfill(
+            content_type="image/svg+xml", body=badge_svg,
+        ))
+        self.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.origin)
+
+        self.page.goto(self.origin + "/")
+        expect(self.page.locator(".site-layout")).to_have_css("display", "grid")
+        self.assert_no_csp_violations()
+        self.page.get_by_role("link", name=re.compile("Read the engineering guide")).click()
+        self.page.wait_for_url(self.origin + "/guides/engineering/")
+        jump = "#build-one-plan-step-at-a-time"
+        self.page.locator(f'a[href="{jump}"]').first.click()
+        self.page.wait_for_url(self.origin + "/guides/engineering/" + jump)
+        expect(self.page.locator(jump)).to_be_in_viewport()
+
+        search = self.page.get_by_role("searchbox", name="Search the documentation")
+        with self.page.expect_response(self.origin + "/search_index.json") as index:
+            search.fill("turtle-agents repository")
+        self.assertTrue(index.value.ok)
+        results = self.page.get_by_role("list", name="Search results")
+        result = results.locator('a[href^="/skills/turtle-agents/#"]')
+        expect(result).to_be_visible()
+        self.assert_no_csp_violations()
+        result.click()
+        self.page.wait_for_url("**/skills/turtle-agents/#*")
+
+        prompt = self.page.locator('section[aria-labelledby="skill_prompt"] [data-copy-prompt]').first
+        prompt.get_by_role("button", name="Copy prompt").click()
+        expect(prompt.get_by_role("status")).to_have_text("Prompt copied.")
+        self.assertEqual(self.page.evaluate("navigator.clipboard.readText()"),
+                         prompt.locator("code").text_content())
+        self.assert_no_csp_violations()
+
+        with self.page.expect_response(WAKATIME_BADGE) as badge_response:
+            self.page.goto(self.origin + "/guides/overview/")
+        self.assertTrue(badge_response.value.ok)
+        for source in (WAKATIME_BADGE, "/assets/turtleAI.png"):
+            with self.subTest(asset=source):
+                image = self.page.locator(f'img[src="{source}"]')
+                self.assertGreater(image.evaluate("image => image.naturalWidth"), 0)
+        self.assert_no_csp_violations()
+
+        missing = self.page.goto(self.origin + "/missing/")
+        self.assertEqual(missing.status, 404)
+        expect(self.page.get_by_role("heading", name="Page not found")).to_be_visible()
+        self.assert_no_csp_violations()
+
+        # A disallowed data image must be blocked on the custom error page.
+        decode_error = self.page.evaluate("""svg => {
+            const image = document.createElement("img");
+            image.src = "data:image/svg+xml," + encodeURIComponent(svg);
+            document.body.append(image);
+            return image.decode().then(() => null, error => error.name);
+        }""", badge_svg)
+        self.assertEqual(decode_error, "EncodingError")
+        self.page.wait_for_function("window.cspViolations.length > 0")
+        violation, = self.page.evaluate("window.cspViolations")
+        self.assertEqual(violation["directive"], "img-src")
+        self.assertEqual(violation["disposition"], "enforce")
+        self.assertTrue(violation["resource"].startswith("data"), violation)
+
+    def test_nginx_blocks_same_and_cross_origin_framing(self):
+        target = self.origin + "/guides/engineering/"
+        html = f'<iframe src="{target}"></iframe>'
+        parent_file = "frame-parent.html"
+        same_origin_parent = f"{self.origin}/{parent_file}"
+        self.context.route(same_origin_parent, lambda route: route.fulfill(
+            content_type="text/html", body=html,
+        ))
+        # Serve the other parent from a real loopback origin so Chromium's local network
+        # access checks let the frame request reach NGINX.
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        directory = Path(temporary.name)
+        (directory / parent_file).write_text(html, encoding="utf-8")
+        other_origin = serve(directory, self.addCleanup)
+        for parent in (same_origin_parent, f"{other_origin}/{parent_file}"):
+            with self.subTest(parent=parent):
+                with self.page.expect_event(
+                    "requestfailed", predicate=lambda request: request.url == target,
+                ) as blocked:
+                    self.assertEqual(self.page.goto(parent).status, 200)
+                self.assertEqual(blocked.value.failure, "net::ERR_BLOCKED_BY_RESPONSE")
 
 
 if __name__ == "__main__":

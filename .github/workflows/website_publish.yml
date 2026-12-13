@@ -13,21 +13,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  website_publish:
-    name: Publish Turtle documentation
+  select_release:
+    name: Select the current stable release
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 5
     defaults:
       run:
         shell: bash
+    outputs:
+      build: ${{ steps.select.outputs.build }}
+      release: ${{ steps.select.outputs.release }}
+      commit: ${{ steps.select.outputs.commit }}
+      release_id: ${{ steps.select.outputs.release_id }}
     steps:
-      - name: Check out the published tag at its event commit
+      - name: Check out the release selector at the event commit
         # The checkout action uses the event ref and verifies it against the event SHA.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Set up Python 3.13
+      - name: Set up Python 3.13 for release selection
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
@@ -49,17 +54,48 @@ jobs:
           tag=$(jq -er .release <<< "$selection")
           commit=$(jq -er .commit <<< "$selection")
           release_id=$(jq -er .release_id <<< "$selection")
-          if [[ "$GITHUB_REF" != "refs/tags/$tag" || "$GITHUB_SHA" != "$commit" || \
-                "$(git rev-parse HEAD)" != "$commit" ]]; then
+          printf 'release=%s\ncommit=%s\nrelease_id=%s\nbuild=true\n' \
+            "$tag" "$commit" "$release_id" >> "$GITHUB_OUTPUT"
+
+  website_publish:
+    name: Publish Turtle documentation
+    needs: select_release
+    if: needs.select_release.outputs.build == 'true'
+    environment: website-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      WEBSITE_RELEASE: ${{ needs.select_release.outputs.release }}
+      WEBSITE_COMMIT: ${{ needs.select_release.outputs.commit }}
+      WEBSITE_RELEASE_ID: ${{ needs.select_release.outputs.release_id }}
+    steps:
+      - name: Check out the published tag at its event commit
+        # Keep the event tag in the local checkout for verified release builds.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the selected release checkout
+        run: |
+          event_release_id=$(jq -er .release.id "$GITHUB_EVENT_PATH")
+          if [[ "$event_release_id" != "$WEBSITE_RELEASE_ID" || \
+                "$GITHUB_REF" != "refs/tags/$WEBSITE_RELEASE" || \
+                "$GITHUB_SHA" != "$WEBSITE_COMMIT" || \
+                "$(git rev-parse --verify HEAD)" != "$WEBSITE_COMMIT" || \
+                "$(git rev-parse --verify "$GITHUB_REF^{commit}")" != "$WEBSITE_COMMIT" ]]; then
             echo "The selected release does not match the immutable event checkout." >&2
             exit 1
           fi
-          printf 'WEBSITE_RELEASE=%s\nWEBSITE_COMMIT=%s\nWEBSITE_RELEASE_ID=%s\n' \
-            "$tag" "$commit" "$release_id" >> "$GITHUB_ENV"
-          printf 'build=true\n' >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
 
       - name: Build and check the released documentation
-        if: steps.select.outputs.build == 'true'
         run: |
           venv=$(mktemp -d "$RUNNER_TEMP/turtle_website_venv.XXXXXXXX")
           python -m venv "$venv"
@@ -75,7 +111,6 @@ jobs:
           printf 'WEBSITE_CONTEXT=%s\n' "$context" >> "$GITHUB_ENV"
 
       - name: Run Python, Chromium, and Docker regressions
-        if: steps.select.outputs.build == 'true'
         run: |
           for suite_file in tests/website/test_browser.py tests/website/test_container.py; do
             if [[ ! -s "$suite_file" ]]; then
@@ -98,7 +133,6 @@ jobs:
           PY
 
       - name: Package and verify the release image
-        if: steps.select.outputs.build == 'true'
         run: |
           args=(--source-root . --release "$WEBSITE_RELEASE" --source-commit "$WEBSITE_COMMIT"
             --verified-release --output-root "$WEBSITE_CONTEXT" --output "$WEBSITE_CONTEXT/site")
@@ -137,7 +171,6 @@ jobs:
             "$app" "$config" "$image_id" >> "$GITHUB_ENV"
 
       - name: Install the pinned Fly CLI
-        if: steps.select.outputs.build == 'true'
         run: |
           fly_bin=$(mktemp -d "$RUNNER_TEMP/turtle_flyctl.XXXXXXXX")
           archive="$fly_bin/flyctl.tar.gz"
@@ -150,10 +183,9 @@ jobs:
           printf '%s\n' "$fly_bin" >> "$GITHUB_PATH"
 
       - name: Publish and deploy the checked image
-        if: steps.select.outputs.build == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_API_TOKEN: ${{ secrets.WEBSITE_FLY_DEPLOY_TOKEN }}
           FLY_NO_UPDATE_CHECK: '1'
           WEBSITE_FIRST_DEPLOYMENT: ${{ vars.WEBSITE_FIRST_DEPLOYMENT }}
         run: |

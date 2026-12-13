@@ -668,10 +668,13 @@ class BuildTests(BuildFixtureCase):
                           if section["fragment"] == "summary")
         self.assertEqual(historical["title"], "Summary")
         self.assertIn(summary, historical["text"])
-        for route in ("/", "/releases/"):
-            with self.subTest(search_history=route):
-                history = next(section for section in sections[route] if section["fragment"] == "release_history")
-                self.assertIn(f"v2.2.0 {summary} {publication}", history["text"])
+        historical_entry = f"v2.2.0 {summary} {publication}"
+        full_history = next(section for section in sections["/releases/"]
+                            if section["fragment"] == "release_history")
+        landing_history = next(section for section in sections["/"]
+                               if section["fragment"] == "release_history")
+        self.assertIn(historical_entry, full_history["text"])
+        self.assertNotIn(historical_entry, landing_history["text"])
 
     def test_actual_repository_mapped_corpus_smoke_build(self):
         result = subprocess.run(

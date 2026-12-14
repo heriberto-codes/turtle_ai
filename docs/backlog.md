@@ -11,7 +11,7 @@
   - Brief: [Approved requirements](briefs/turtle_tickets_brief.md)
 - [x] add turtle-ci-cd CI/CD setup skill
   - Brief: [Approved requirements](briefs/turtle_ci_cd_brief.md)
-- [ ] add Turtle AI documentation website
+- [x] add Turtle AI documentation website
   - Brief: [Approved requirements](briefs/turtle_documentation_landing_page_brief.md)
 
 ## Architecture Improvements
@@ -22,5 +22,7 @@
   - Brief: [Approved requirements](briefs/turtle_repository_ci_brief.md)
 - [x] reduce Turtle foundation document size and repeated context loading
   - Brief: [Approved requirements](briefs/turtle_token_efficiency_brief.md)
+- [x] harden Turtle AI website publishing and browser headers
+  - Brief: [Approved requirements](briefs/turtle_website_security_hardening_brief.md)
 
 ## Client Improvements

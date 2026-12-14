@@ -10,6 +10,8 @@
 
 # Turtle AI
 
+[Read the Turtle AI documentation](https://turtle-ai-docs.fly.dev/)
+
 **Version:** v2.5.1 — [Release notes and upgrade guide](docs/releases/v2_5_1.md)
 
 Turtle AI v2.5.1 includes 28 skills and hardens the [documentation website](https://turtle-ai-docs.fly.dev), which provides setup guides, a searchable skill reference, and release history. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.5.1) for a reproducible installation.

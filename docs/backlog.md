@@ -13,6 +13,8 @@
   - Brief: [Approved requirements](briefs/turtle_ci_cd_brief.md)
 - [x] add Turtle AI documentation website
   - Brief: [Approved requirements](briefs/turtle_documentation_landing_page_brief.md)
+- [x] add standalone site QA skill
+  - Brief: [Approved requirements](briefs/turtle_site_qa_brief.md)
 
 ## Architecture Improvements
 

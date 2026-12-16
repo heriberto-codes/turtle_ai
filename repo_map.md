@@ -10,7 +10,7 @@ Source navigation for maintainers/skills; generated outputs are separate. Founda
 | --- | --- |
 | `README.md`, `LICENSE` | Public entry point and MIT license. |
 | `AGENTS.md`, `architecture.md`, `repo_map.md` | Guardrails, blueprint, navigation. |
-| `.agents/skills/` | 28 repo-scoped skill contracts. |
+| `.agents/skills/` | 29 repo-scoped skill contracts. |
 | `docs/system/`, `docs/guides/`, `docs/releases/` | Shared contracts, public guides, release history. |
 | `assets/` | Illustrations and logos. |
 | `scripts/ci/`, `tests/ci/` | Source validators, dependency pins, regressions. |
@@ -78,6 +78,9 @@ Every tracked skill lives at `.agents/skills/<skill-name>/SKILL.md`.
 - `.agents/skills/turtle-engineer-push/SKILL.md`
 - `.agents/skills/turtle-engineer-pull-request/SKILL.md`
 
+### Standalone QA
+
+- `.agents/skills/turtle-site-qa/SKILL.md`
 
 ## Public Workflow Guides
 

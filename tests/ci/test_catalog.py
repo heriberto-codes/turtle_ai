@@ -24,6 +24,7 @@ finally:
 
 EXAMPLE = ".agents/skills/turtle-example/SKILL.md"
 CONTROLLER = ".agents/skills/turtle-design-next/SKILL.md"
+SITE_QA = ".agents/skills/turtle-site-qa/SKILL.md"
 SUPPORT = ".agents/skills/turtle-example/references/detail.md"
 WORKFLOW = "docs/system/workflow.md"
 SYSTEM_FILES = ("workflow.md", "design-workflow.md", "state.md", "rules.md")
@@ -38,39 +39,41 @@ class CatalogFixtureCase(FixtureCase):
         )
         self.documents = {
             "README.md": (
-                "# Fixture\n\n## What's Included\n- 2 skills\n\n"
+                "# Fixture\n\n## What's Included\n- 3 skills\n\n"
                 "Older illustration: 27 skills from v1.0.0.\n\n"
-                "## Install Turtle in Your Project\n2 skills from v2.3.0.\n\n"
+                "## Install Turtle in Your Project\n4 skills from v2.3.0.\n\n"
                 "### Option A: Ask Codex to Install Turtle\n```text\n"
-                "Copy 2 skills from v2.3.0 and the source `LICENSE` to destination.\n"
+                "Copy 4 skills from v2.3.0 and the source `LICENSE` to destination.\n"
                 "Copy four system documents.\n" + install_files + "```\n\n"
                 "### Option B: Install Manually\n"
-                "Copy 2 skills from v2.3.0 and the source `LICENSE` to destination.\n"
+                "Copy 4 skills from v2.3.0 and the source `LICENSE` to destination.\n"
                 "Copy four files from docs/system/.\n" + install_files +
                 "[source](https://github.com/heriberto-codes/turtle_ai/tree/v2.3.0)\n"
                 "[release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.3.0)\n"
                 "```sh\ngit clone --branch v2.3.0 --single-branch "
                 "https://github.com/heriberto-codes/turtle_ai.git\n```\n\n"
                 "### Check Your Installation\nv2.3.0\n```text\n" + install_files +
-                "turtle-example/SKILL.md\nother 1 skill folders\n```\n\n"
+                "turtle-example/SKILL.md\nother 3 skill folders\n```\n\n"
                 "## Upgrade an Existing Installation\n27 skills from v1.0.0.\n\n"
-                "## Skill Catalog\n2 skills\n\n"
+                "## Skill Catalog\n3 skills\n\n"
                 "| Category | Skills |\n| --- | --- |\n"
                 "| Foundation | `turtle-example` |\n"
-                "| Design | `turtle-design-next` |\n\n"
+                "| Design | `turtle-design-next` |\n"
+                "| Standalone QA | `turtle-site-qa` |\n\n"
                 "### Invocation examples\n| Command | Meaning |\n| --- | --- |\n"
                 "| `$turtle-example` | Invoke the example |\n"
             ),
             "architecture.md": (
-                "# Architecture\n\n## Architectural Layers\n2 skills\n\n"
-                "## Repository Structure\n```text\n2 skills\n```\n\n"
+                "# Architecture\n\n## Architectural Layers\n3 skills\n\n"
+                "## Repository Structure\n```text\n3 skills\n```\n\n"
                 "## Workflow Components\n| Phase | Skills |\n| --- | --- |\n"
                 "| Foundation | `turtle-example` |\n"
                 "| Design | `turtle-design-next` |\n"
+                "| Standalone QA | `turtle-site-qa` |\n"
             ),
             "repo_map.md": (
-                "# Map\n\n## Top-Level\n2 skills\n\n## Skill Contracts\n"
-                f"- `{EXAMPLE}`\n- `{CONTROLLER}`\n"
+                "# Map\n\n## Top-Level\n3 skills\n\n## Skill Contracts\n"
+                f"- `{EXAMPLE}`\n- `{CONTROLLER}`\n- `{SITE_QA}`\n"
             ),
             "LICENSE": "Fixture license\n",
             WORKFLOW: (
@@ -78,14 +81,17 @@ class CatalogFixtureCase(FixtureCase):
                 "| Foundation | `turtle-example` |\n\n## Discovery\n\n"
                 "## Optional Design\nUse `$turtle-design-next` to coordinate.\n\n"
                 "## Planning\n\n## Implementation Loop\n\n## Hardening\n\n"
-                "## Finalization\n\n## Recommended Project Structure\n```text\n"
-                "turtle-example/\nturtle-design-next/\n```\n"
+                "## Finalization\n\n## Standalone QA\n| Role | Skills |\n| --- | --- |\n"
+                "| Browser QA | `$turtle-site-qa` |\n\n"
+                "## Recommended Project Structure\n```text\n"
+                "turtle-example/\nturtle-design-next/\nturtle-site-qa/\n```\n"
             ),
             EXAMPLE: (
                 "---\nname: turtle-example\ndescription: Example\n---\n"
                 "[detail](references/detail.md)\n"
             ),
             CONTROLLER: "---\nname: turtle-design-next\ndescription: Controller\n---\n",
+            SITE_QA: "---\nname: turtle-site-qa\ndescription: Browser QA\n---\n",
             SUPPORT: "# Detail\n",
         }
         for name in SYSTEM_FILES[1:]:
@@ -114,9 +120,9 @@ class CatalogFixtureCase(FixtureCase):
 class CatalogRosterTests(CatalogFixtureCase):
     def test_valid_distribution_and_historical_claims(self):
         repository = self.fixture({"docs/releases/old.md": "27 skills from v0.1.0.\n"})
-        self.assertEqual(catalog.check_catalog(repository), (11, []))
+        self.assertEqual(catalog.check_catalog(repository), (12, []))
         readme = self.documents["README.md"].replace("27 skills from v1.0.0", "99 skills from v0.0.1")
-        self.assertEqual(catalog.check_catalog(self.fixture({"README.md": readme})), (11, []))
+        self.assertEqual(catalog.check_catalog(self.fixture({"README.md": readme})), (12, []))
 
     def test_each_roster_rejects_missing_extra_and_duplicate_entries(self):
         targets = (
@@ -151,7 +157,7 @@ class CatalogRosterTests(CatalogFixtureCase):
         _, errors = catalog.check_catalog(self.fixture(omit=(CONTROLLER,)))
         self.assert_diagnostic(errors, "README.md", "extra skill in Skill Catalog: turtle-design-next")
         count, errors = catalog.check_catalog(self.fixture(omit=(EXAMPLE,)))
-        self.assertEqual(count, 11)
+        self.assertEqual(count, 12)
         self.assert_diagnostic(errors, EXAMPLE, "absent from the inventory")
 
     def test_readme_table_context_excludes_examples_labels_prose_and_code(self):
@@ -162,9 +168,9 @@ class CatalogRosterTests(CatalogFixtureCase):
             "```md\n| Category | Skills |\n| --- | --- |\n"
             "| Fake | `turtle-unlisted` |\n```\n\n"
         )
-        changed = original.replace("2 skills\n\n| Category", "2 skills\n\n" + noise + "| Category")
+        changed = original.replace("3 skills\n\n| Category", "3 skills\n\n" + noise + "| Category")
         changed = changed.replace("| Foundation | `turtle-example` |", "| `turtle-example` | `$turtle-example` |")
-        self.assertEqual(catalog.check_catalog(self.fixture({"README.md": changed})), (11, []))
+        self.assertEqual(catalog.check_catalog(self.fixture({"README.md": changed})), (12, []))
         changed = changed.replace("| `turtle-example` | `$turtle-example` |", "| `turtle-example` | omitted |")
         _, errors = catalog.check_catalog(self.fixture({"README.md": changed}))
         self.assert_diagnostic(errors, "README.md", "missing skill in Skill Catalog: turtle-example")
@@ -173,7 +179,8 @@ class CatalogRosterTests(CatalogFixtureCase):
         for path, title in (("README.md", "Skill Catalog"),
                             ("architecture.md", "Workflow Components"),
                             ("repo_map.md", "Skill Contracts"),
-                            (WORKFLOW, "Foundation")):
+                            (WORKFLOW, "Foundation"),
+                            (WORKFLOW, "Standalone QA")):
             for replacement in (f"## Renamed {title}", f"```md\n## {title}\n```", f"## {title}\n\n## {title}"):
                 with self.subTest(path=path, replacement=replacement):
                     changed = self.documents[path].replace(f"## {title}", replacement, 1)
@@ -208,7 +215,7 @@ class CatalogInstallationTests(CatalogFixtureCase):
                         changed_body = body.replace("source `LICENSE` to destination.", "source file to destination.", 1)
                         changed_body = changed_body.rstrip() + "\n\nCopy source LICENSE."
                     changed = original[:start] + changed_body + original[end:]
-                    self.assertEqual(catalog.check_catalog(self.fixture({"README.md": changed})), (11, []))
+                    self.assertEqual(catalog.check_catalog(self.fixture({"README.md": changed})), (12, []))
 
     def test_source_license_requires_complete_filename(self):
         original = self.documents["README.md"]
@@ -223,29 +230,44 @@ class CatalogInstallationTests(CatalogFixtureCase):
                     changed_body = body.replace("source `LICENSE`", f"source `{name}`", 1)
                     changed = original[:start] + changed_body + original[end:]
                     self.assertEqual(catalog.check_catalog(self.fixture({"README.md": changed})), (
-                        11, [common.Diagnostic("README.md", f"{title} must copy the source LICENSE", line)],
+                        12, [common.Diagnostic("README.md", f"{title} must copy the source LICENSE", line)],
                     ))
 
     def test_current_skill_counts_and_pictured_remainder(self):
         claims = (
-            ("README.md", "- 2 skills", "What's Included"),
-            ("README.md", "2 skills from v2.3.0.", "Install Turtle in Your Project"),
-            ("README.md", "Copy 2 skills", "Option A: Ask Codex to Install Turtle"),
-            ("README.md", "## Skill Catalog\n2 skills", "Skill Catalog"),
-            ("architecture.md", "## Architectural Layers\n2 skills", "Architectural Layers"),
-            ("architecture.md", "2 skills\n```", "Repository Structure"),
-            ("repo_map.md", "## Top-Level\n2 skills", "Top-Level"),
+            ("README.md", "- 3 skills", "What's Included"),
+            ("README.md", "## Skill Catalog\n3 skills", "Skill Catalog"),
+            ("architecture.md", "## Architectural Layers\n3 skills", "Architectural Layers"),
+            ("architecture.md", "3 skills\n```", "Repository Structure"),
+            ("repo_map.md", "## Top-Level\n3 skills", "Top-Level"),
         )
         for path, claim, label in claims:
-            for replacement, message in ((claim.replace("2 skills", "3 skills"), f"{label} skill count must be 2"),
-                                         (claim.replace("2 skills", "several skills"), f"missing current skill count in {label}")):
+            for replacement, message in ((claim.replace("3 skills", "4 skills"), f"{label} skill count must be 3"),
+                                         (claim.replace("3 skills", "several skills"), f"missing current skill count in {label}")):
                 with self.subTest(path=path, label=label, replacement=replacement):
                     changed = self.documents[path].replace(claim, replacement, 1)
                     _, errors = catalog.check_catalog(self.fixture({path: changed}))
                     self.assert_diagnostic(errors, path, message)
-        changed = self.documents["README.md"].replace("other 1 skill folders", "other 2 skill folders")
-        _, errors = catalog.check_catalog(self.fixture({"README.md": changed}))
-        self.assert_diagnostic(errors, "README.md", "Check Your Installation skill count must be 1")
+        original = self.documents["README.md"]
+        published_claim = "4 skills from v2.3.0."
+        invalid_total = "Install Turtle in Your Project must declare one positive published skill count"
+        installation_claims = (
+            (published_claim, "5 skills from v2.3.0.",
+             "Option A: Ask Codex to Install Turtle skill count must be 5"),
+            (published_claim, "several skills from v2.3.0.", invalid_total),
+            (published_claim, "-4 skills from v2.3.0.", invalid_total),
+            (published_claim, "2.4 skills from v2.3.0.", invalid_total),
+            (published_claim, "0 skills from v2.3.0.", invalid_total),
+            (published_claim, "4 skills and 5 skills from v2.3.0.", invalid_total),
+            ("Copy 4 skills", "Copy 3 skills", "Option A: Ask Codex to Install Turtle skill count must be 4"),
+            ("Copy 4 skills", "Copy several skills", "missing current skill count in Option A: Ask Codex to Install Turtle"),
+            ("other 3 skill folders", "other 2 skill folders", "Check Your Installation skill count must be 3"),
+        )
+        for claim, replacement, message in installation_claims:
+            with self.subTest(claim=claim, replacement=replacement):
+                changed = original.replace(claim, replacement, 1)
+                _, errors = catalog.check_catalog(self.fixture({"README.md": changed}))
+                self.assert_diagnostic(errors, "README.md", message)
 
     def test_system_counts_words_digits_formatting_and_compounds(self):
         original = self.documents["README.md"]
@@ -257,7 +279,7 @@ class CatalogInstallationTests(CatalogFixtureCase):
             with self.subTest(count=count):
                 changed = original.replace(claim, f"Copy {count} files from docs/system/.")
                 attempted, errors = catalog.check_catalog(self.fixture({"README.md": changed}))
-                self.assertEqual(attempted, 11)
+                self.assertEqual(attempted, 12)
                 if count in valid:
                     self.assertEqual(errors, [])
                 else:
@@ -267,8 +289,8 @@ class CatalogInstallationTests(CatalogFixtureCase):
     def test_source_versions_missing_or_inconsistent_fail_in_each_current_section(self):
         original = self.documents["README.md"]
         bodies = (
-            "2 skills from v2.3.0.",
-            "Copy 2 skills from v2.3.0 and the source `LICENSE` to destination.",
+            "4 skills from v2.3.0.",
+            "Copy 4 skills from v2.3.0 and the source `LICENSE` to destination.",
             "### Option B: Install Manually",
             "### Check Your Installation\nv2.3.0",
         )
@@ -299,7 +321,7 @@ class CatalogInstallationTests(CatalogFixtureCase):
             *((name, "omitted-path", f"must include {name}") for name in
               (".agents/skills/", "docs/system/", "docs/licenses/", "turtle-ai-LICENSE.txt")),
             ("source `LICENSE`", "source omitted", "must copy the source LICENSE"),
-            ("Copy 2 skills", "Copy 3 skills", "Option B: Install Manually skill count must be 2"),
+            ("Copy 4 skills", "Copy 3 skills", "Option B: Install Manually skill count must be 4"),
         )
         for old, new, message in requirements:
             with self.subTest(old=old):
@@ -320,7 +342,7 @@ class CatalogDistributionTests(CatalogFixtureCase):
                     elif failure in {"empty", "invalid_utf8"}:
                         self.write(path, " \n" if failure == "empty" else b"\xffprivate-body")
                     # Independently invalid current claim proves checking continues.
-                    self.write("repo_map.md", self.documents["repo_map.md"].replace("2 skills", "3 skills"))
+                    self.write("repo_map.md", self.documents["repo_map.md"].replace("3 skills", "4 skills"))
                     original_read = repository.read_text
 
                     def read(name):
@@ -330,13 +352,13 @@ class CatalogDistributionTests(CatalogFixtureCase):
 
                     with patch.object(repository, "read_text", side_effect=read):
                         count, errors = catalog.check_catalog(repository)
-                    self.assertEqual(count, 11)
+                    self.assertEqual(count, 12)
                     self.assertTrue(any(error.path == path for error in errors), errors)
-                    self.assert_diagnostic(errors, "repo_map.md", "Top-Level skill count must be 2")
+                    self.assert_diagnostic(errors, "repo_map.md", "Top-Level skill count must be 3")
                     self.assertNotIn("private-body", "\n".join(map(str, errors)))
 
     def test_empty_skill_inventory_is_not_a_pass(self):
-        repository = self.fixture(omit=(EXAMPLE, CONTROLLER, SUPPORT))
+        repository = self.fixture(omit=(EXAMPLE, CONTROLLER, SITE_QA, SUPPORT))
         _, errors = catalog.check_catalog(repository)
         self.assert_diagnostic(errors, ".agents/skills", "required Turtle skill inventory is empty")
 
@@ -353,7 +375,7 @@ class CatalogDistributionTests(CatalogFixtureCase):
             html: '<a href="../turtle-example/references/detail.md">back</a>\n',
             binary: b"\xff\x00\xfe",
         }
-        self.assertEqual(catalog.check_catalog(self.fixture(changes)), (12, []))
+        self.assertEqual(catalog.check_catalog(self.fixture(changes)), (13, []))
         for target in ("references/private-marker.md", "references/detail.md/", "references/detail.md%2F"):
             with self.subTest(target=target):
                 source = self.documents[EXAMPLE] + f"\n[private-body]({target})\n"
@@ -389,7 +411,7 @@ class CatalogDistributionTests(CatalogFixtureCase):
         )
         with patch.object(socket, "create_connection", side_effect=AssertionError("network forbidden")) as connect:
             with patch.object(socket, "getaddrinfo", side_effect=AssertionError("network forbidden")) as resolve:
-                self.assertEqual(catalog.check_catalog(self.fixture({EXAMPLE: source})), (11, []))
+                self.assertEqual(catalog.check_catalog(self.fixture({EXAMPLE: source})), (12, []))
         connect.assert_not_called()
         resolve.assert_not_called()
 
@@ -442,7 +464,7 @@ class CatalogCommandTests(CatalogFixtureCase):
                     cwd=cwd, capture_output=True, text=True, check=False,
                 )
                 self.assertEqual(result.returncode, 0 if valid else 1, result.stdout + result.stderr)
-                self.assertIn(f"catalog: checked 11 file(s); {0 if valid else 1} error(s)", result.stdout)
+                self.assertIn(f"catalog: checked 12 file(s); {0 if valid else 1} error(s)", result.stdout)
                 self.assertEqual(result.stderr, "")
                 if not valid:
                     line = changed.splitlines().index("Copy three files from docs/system/.") + 1

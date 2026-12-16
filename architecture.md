@@ -21,7 +21,7 @@ There is no long-running Turtle process.
 | Layer | Location | Responsibility |
 | --- | --- | --- |
 | Guardrails | `AGENTS.md` | Safety, hierarchy, invariants. |
-| Skills | `.agents/skills/` | 28 skill procedures and boundaries. |
+| Skills | `.agents/skills/` | 29 skill procedures and boundaries. |
 | Shared contracts | `docs/system/` | Workflow, state, design, rules. |
 | Foundation | `architecture.md`, `repo_map.md` | Blueprint and navigation. |
 | Artifacts | Adopting repositories | Requirements, decisions, design, plans, records. |
@@ -32,7 +32,7 @@ There is no long-running Turtle process.
 ## Repository Structure
 
 ```text
-.agents/skills/       28 skill contracts
+.agents/skills/       29 skill contracts
 docs/system/         four installed contracts
 docs/guides/         public guidance
 docs/releases/       release/migration history
@@ -73,10 +73,13 @@ Codex execution, Git/GitHub services and permissions, adopting applications, and
 | Implementation | `turtle-engineer-execute`, `turtle-engineer-verify`, `turtle-engineer-checkpoint`, `turtle-engineer-test`, `turtle-engineer-debug`, `turtle-engineer-plan-step-update` | Execution and gates. |
 | Hardening | `turtle-engineer-security`, `turtle-engineer-performance` | Risk review. |
 | Finalization | `turtle-engineer-backlog-update`, `turtle-engineer-document`, `turtle-engineer-add`, `turtle-engineer-commit`, `turtle-engineer-push`, `turtle-engineer-pull-request` | Records and Git/PR. |
+| Standalone QA | `turtle-site-qa` | Bounded browser checks and observed results in chat. |
 
 ## Request and Control Flow
 
 Foundation -> Discovery -> Optional Design -> Planning -> Implementation Loop -> Hardening -> Finalization.
+
+[Site QA](.agents/skills/turtle-site-qa/SKILL.md) runs independently and uses browser automation provided by the Codex environment. Its checks and results are scoped to the site and pages sampled in that run.
 
 Skills read `AGENTS.md` and required contracts/current artifacts; the two foundation files use [fingerprint-based context reuse](docs/system/rules.md#foundation-context-reuse), preserving bootstrap and dynamic-state/gate checks. Each derives state, performs its owned task, then stops/routes. Code establishes current behavior; plans/approved requirements establish test expectations. [Sequencing](docs/system/workflow.md); [usage](docs/guides/planning_workflow.md).
 

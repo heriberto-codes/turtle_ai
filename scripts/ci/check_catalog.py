@@ -14,7 +14,7 @@ SYSTEM_FILES = ("workflow.md", "design-workflow.md", "state.md", "rules.md")
 SKILL_NAME = re.compile(r"turtle-[a-z0-9]+(?:-[a-z0-9]+)*")
 VERSION = re.compile(r"\bv\d+\.\d+\.\d+\b")
 COUNT = re.compile(
-    r"\b(?:(other)\s+)?(\d+)\s+"
+    r"(?<![\w.−-])(?:(other)\s+)?([-−]?(?:\d*\.)?\d+)\s+"
     r"(?:(?:project-local|repo-scoped|working-source|Turtle|Codex)\s+)*"
     r"(?:turtle-\s+)?(?:skills?\b|folders\b)"
 )
@@ -103,37 +103,52 @@ def compare_roster(path, label, entries, expected, errors):
         errors.append(Diagnostic(path, f"missing skill in {label}: {name}"))
 
 
-def check_counts(path, label, selected, expected, errors, *, omitted=None):
+def skill_count_claims(selected):
     text, offset = selected
-    claims = 0
     for index, line in enumerate(text.splitlines(), offset + 1):
         # Formatting is immaterial to numeric claims; the wildcard in turtle-*
         # is removed too. Only explicitly selected current sections reach here.
         for match in COUNT.finditer(line.replace("*", "").replace("`", "")):
-            claims += 1
-            wanted = expected - omitted if match[1] and omitted is not None else expected
-            if int(match[2]) != wanted:
-                errors.append(Diagnostic(path, f"{label} skill count must be {wanted}", index))
+            token = match[2]
+            # Keep malformed numeric claims visible to the validator.
+            count = int(token) if token.isdecimal() else None
+            yield count, bool(match[1]), index
+
+
+def check_counts(path, label, selected, expected, errors, *, omitted=None):
+    claims = list(skill_count_claims(selected))
+    for count, other, index in claims:
+        wanted = expected - omitted if other and omitted is not None else expected
+        if count != wanted:
+            errors.append(Diagnostic(path, f"{label} skill count must be {wanted}", index))
     if not claims:
-        errors.append(Diagnostic(path, f"missing current skill count in {label}", offset + 1))
+        errors.append(Diagnostic(path, f"missing current skill count in {label}", selected[1] + 1))
 
 
-def check_installation(parser, text, expected, errors):
+def check_installation(parser, text, errors):
     path = "README.md"
     titles = (
         "Install Turtle in Your Project", "Option A: Ask Codex to Install Turtle",
         "Option B: Install Manually", "Check Your Installation",
     )
+    published_count = None
     versions = []
     for title in titles:
         selected = section(parser, text, title, path, errors, introductory=True)
         if selected is None:
             continue
         body, offset = selected
-        # The check picture deliberately shows only two skill folders. Derive
-        # its omission count from those entries rather than hard-coding 26.
-        pictured = len(re.findall(r"\bturtle-[a-z0-9-]+/SKILL\.md\b", body))
-        check_counts(path, title, selected, expected, errors, omitted=pictured)
+        if title == titles[0]:
+            totals = {count for count, other, _ in skill_count_claims(selected) if not other}
+            if len(totals) == 1 and totals.isdisjoint({None, 0}):
+                published_count = totals.pop()
+            else:
+                errors.append(Diagnostic(path, f"{title} must declare one positive published skill count", offset + 1))
+        if published_count is not None:
+            pictured = len(re.findall(r"\bturtle-[a-z0-9-]+/SKILL\.md\b", body))
+            if pictured > published_count:
+                errors.append(Diagnostic(path, f"{title} shows more skill folders than the published count", offset + 1))
+            check_counts(path, title, selected, published_count, errors, omitted=pictured)
         matches = list(VERSION.finditer(body))
         if not matches:
             errors.append(Diagnostic(path, f"missing source version in {title}", offset + 1))
@@ -265,7 +280,7 @@ def check_catalog(repository: Repository) -> tuple[int, list[Diagnostic]]:
     if contents[path] is not None:
         roles = []
         for title in ("Foundation", "Discovery", "Optional Design", "Planning",
-                      "Implementation Loop", "Hardening", "Finalization"):
+                      "Implementation Loop", "Hardening", "Finalization", "Standalone QA"):
             selected = section(parser, contents[path], title, path, errors)
             if selected is not None:
                 roles.extend(table_entries(parser, selected))
@@ -304,7 +319,7 @@ def check_catalog(repository: Repository) -> tuple[int, list[Diagnostic]]:
                 check_counts(path, title, selected, len(expected), errors)
     if contents["README.md"] is not None:
         text = contents["README.md"]
-        check_installation(parser, text, len(expected), errors)
+        check_installation(parser, text, errors)
         selected = section(parser, text, "What's Included", "README.md", errors)
         if selected is not None:
             body, offset = selected

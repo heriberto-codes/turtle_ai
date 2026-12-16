@@ -245,6 +245,11 @@
       "title": "turtle-repo-map"
     },
     {
+      "source": ".agents/skills/turtle-site-qa/SKILL.md",
+      "route": "/skills/turtle-site-qa/",
+      "title": "turtle-site-qa"
+    },
+    {
       "source": ".agents/skills/turtle-tickets/SKILL.md",
       "route": "/skills/turtle-tickets/",
       "title": "turtle-tickets"

@@ -267,6 +267,16 @@
         "section": "discovery"
       }
     },
+    "turtle-site-qa": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": "completion",
+      "example_prompt": {
+        "section": "inputs",
+        "first_line": "$turtle-site-qa http://localhost:3000"
+      }
+    },
     "turtle-tickets": {
       "purpose": {
         "section": "turtle-tickets",

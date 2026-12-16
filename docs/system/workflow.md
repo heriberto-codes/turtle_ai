@@ -222,6 +222,14 @@ PR creation requires sufficient connected GitHub tools or authenticated GitHub C
 
 Rejected operations stop without automatic history repair or retries. Never force-push, push tags or all branches, amend commits, bypass hooks, automatically pull/rebase, or resolve conflicts in these skills. ADD, COMMIT, and PUSH never open PRs; only PULL REQUEST owns creation. None merges PRs, enables auto-merge, or publishes releases. See each skill's contract for inspection, verification, and failure handling.
 
+## Standalone QA
+
+| Skill | When useful | Purpose |
+| --- | --- | --- |
+| `$turtle-site-qa` | You have a site URL and want a browser-based functional check. | Sample navigation and report observed page loads, broken links, browser errors, layout, and keyboard focus. |
+
+Invoke Site QA independently of the implementation loop. Use its chat results to understand the pages and checks covered during that run. [Site QA skill](../../.agents/skills/turtle-site-qa/SKILL.md).
+
 ## Recommended Project Structure
 
 This is the recommended structure after adopting Turtle AI. It is not necessarily the literal file tree of this repository.
@@ -287,7 +295,9 @@ project-root
 |       |   `-- SKILL.md
 |       |-- turtle-engineer-push/
 |       |   `-- SKILL.md
-|       `-- turtle-engineer-pull-request/
+|       |-- turtle-engineer-pull-request/
+|       |   `-- SKILL.md
+|       `-- turtle-site-qa/
 |           `-- SKILL.md
 |-- docs/
 |   |-- analysis/

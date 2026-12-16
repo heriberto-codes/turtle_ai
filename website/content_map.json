@@ -362,6 +362,18 @@
         "compatibility-and-limits",
         "upgrade-from-v250"
       ]
+    },
+    {
+      "source": "docs/releases/v2_6_0.md",
+      "route": "/releases/v2_6_0/",
+      "title": "Turtle AI v2.6.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "added",
+        "compatibility-and-limits",
+        "upgrade-from-v251"
+      ]
     }
   ],
   "assets": [

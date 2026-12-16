@@ -12,9 +12,9 @@
 
 [Read the Turtle AI documentation](https://turtle-ai-docs.fly.dev/)
 
-**Version:** v2.5.1 — [Release notes and upgrade guide](docs/releases/v2_5_1.md)
+**Version:** v2.6.0 — [Release notes and upgrade guide](docs/releases/v2_6_0.md)
 
-Turtle AI v2.5.1 includes 28 skills and hardens the [documentation website](https://turtle-ai-docs.fly.dev), which provides setup guides, a searchable skill reference, and release history. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.5.1) for a reproducible installation.
+Turtle AI v2.6.0 includes 29 skills and adds standalone Site QA for checking public and signed-in pages in a browser. Get the [published release](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.6.0) for a reproducible installation.
 
 > Build with AI without losing understanding.
 
@@ -40,7 +40,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Choose either option below; both install the published **v2.5.1 release with 28 skills**. Installation only copies the workflow material. Generating your project's foundation documents is a separate step afterward. Keep all skills and shared system documents on the same tagged revision.
+Either option installs the published **v2.6.0 release with 29 skills**. Installation copies the workflow material. Generate your project's foundation documents afterward. Keep all skills and shared system documents on the same tagged revision.
 
 ### Option A: Ask Codex to Install Turtle
 
@@ -53,12 +53,12 @@ https://github.com/heriberto-codes/turtle_ai
 Confirm the destination project path before writing files.
 If the destination is ambiguous, ask me to identify it.
 
-Download or clone the v2.5.1 tag into a temporary
+Download or clone the v2.6.0 tag into a temporary
 location outside my project. Use one source revision throughout
 and report its commit ID.
 
 Copy only:
-- All 28 turtle-* skill directories, including their contents,
+- All 29 turtle-* skill directories, including their contents,
   into this project's .agents/skills/.
 - workflow.md, design-workflow.md, state.md, and rules.md from
   Turtle's docs/system/ into this project's docs/system/.
@@ -86,14 +86,14 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 
 ### Option B: Install Manually
 
-1. Get the [v2.5.1 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.5.1). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.5.1). Or run this in a terminal from a folder where you keep source repositories:
+1. Get the [v2.6.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.6.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.6.0). Or run this in a terminal from a folder where you keep source repositories:
 
    ```bash
-   git clone --branch v2.5.1 --single-branch https://github.com/heriberto-codes/turtle_ai.git
+   git clone --branch v2.6.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
-3. In your own project folder, create `.agents/skills/` if needed. Copy all **28 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
+3. In your own project folder, create `.agents/skills/` if needed. Copy all **29 `turtle-*` folders**, including their contents, into it. Keep any unrelated skills already there.
 4. Create `docs/system/` in your project if needed. Copy these four files from Turtle's `docs/system/`: `workflow.md`, `design-workflow.md`, `state.md`, and `rules.md`. The design skills read these shared documents directly.
 5. Preserve Turtle's license notice: create `docs/licenses/` and copy Turtle's root `LICENSE` into it as `turtle-ai-LICENSE.txt`. Keep your project's own license file as it is.
 6. Open **your project folder** in Codex and continue to [Check Your Installation](#check-your-installation).
@@ -101,6 +101,8 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+From v2.5.1, follow the [v2.6.0 upgrade guidance](docs/releases/v2_6_0.md#upgrade-from-v251) to install Site QA and refresh the shared workflow reference from the same tag.
 
 From v2.5.0, see the [v2.5.1 upgrade guidance](docs/releases/v2_5_1.md#upgrade-from-v250). The website patch requires no changes to an existing Turtle installation.
 
@@ -122,7 +124,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-For the v2.5.1 installation, your copied files should look like this; the other 26 skill folders are omitted from the picture:
+The v2.6.0 installation should follow this layout. The tree shows two examples and omits the other 27 skill folders.
 
 ```text
 your-project/
@@ -143,7 +145,7 @@ Paste this into Codex chat to check the installation without changing files:
 
 ```text prompt
 Check my Turtle AI installation without modifying files. Confirm that all
-28 turtle-* skill folders have a readable SKILL.md with a matching name,
+29 turtle-* skill folders have a readable SKILL.md with a matching name,
 and report whether those skills are available in this Codex session.
 Check for workflow.md, design-workflow.md, state.md, and rules.md under
 docs/system/, plus docs/licenses/turtle-ai-LICENSE.txt. Report missing
@@ -217,11 +219,9 @@ Use `$turtle-site-qa http://localhost:3000` to check a site in a real browser. T
 
 ## What's Included
 
-![Earlier Turtle AI overview: 27 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
+![Turtle AI overview with 29 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; it does not depict the `turtle-ci-cd` addition in v2.3.0.
-
-- **29 skills in the working source**, including standalone browser QA.
+- **29 skills in v2.6.0**, including standalone browser QA.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
 - **CI/CD setup requirements** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
@@ -231,7 +231,7 @@ The unchanged overview illustrates the earlier 27-skill catalog used by v2.2.0; 
 
 ## Skill Catalog
 
-The working-source catalog contains 29 project-local skills in `.agents/skills/`. For a tagged installation, consult the catalog at that tag.
+Turtle AI v2.6.0 includes 29 project-local skills in `.agents/skills/`.
 
 | Category | Skills |
 | --- | --- |
@@ -290,6 +290,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Repository Validation](docs/guides/repository_ci.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.6.0 Release Notes and Upgrade Guide](docs/releases/v2_6_0.md)
 - [v2.5.1 Release Notes and Upgrade Guide](docs/releases/v2_5_1.md)
 - [v2.5.0 Release Notes and Upgrade Guide](docs/releases/v2_5_0.md)
 - [v2.4.0 Release Notes and Upgrade Guide](docs/releases/v2_4_0.md)

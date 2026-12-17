@@ -28,7 +28,5 @@
   - Brief: [Approved requirements](briefs/turtle_website_security_hardening_brief.md)
 - [x] require verifiable engineer checkpoint evidence before advancing
   - Brief: [Approved requirements](briefs/turtle_engineer_checkpoint_brief.md)
-- [ ] pilot required checkpoint approval before merging
-  - Brief: [Approved requirements](briefs/turtle_checkpoint_merge_gate_brief.md)
 
 ## Client Improvements

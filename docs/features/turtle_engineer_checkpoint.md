@@ -22,4 +22,3 @@ Turtle requires engineers to resolve the checkpoint questions, including the sou
 ## Follow-ups / Accepted Risks
 
 - The security review found that a VERIFY report can omit a reference to the exact source it reviewed. Recording that reference in VERIFY would make it easier to confirm the review when work resumes.
-- The separate GitHub merge approval pilot is on hold. [Pilot plan](../plans/turtle_checkpoint_merge_gate_plan.md)

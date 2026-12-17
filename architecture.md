@@ -107,6 +107,8 @@ TICKETS owns one backlog item's Feature/Ticket association; GitHub owns Issue co
 
 The first unchecked plan item stays active through EXECUTE -> VERIFY -> ENGINEER CHECKPOINT -> TEST and necessary DEBUG. Only PLAN STEP UPDATE completes it after all gates; existing code alone is insufficient. No unchecked steps permits hardening/finalization.
 
+TEST and PLAN STEP UPDATE require [verifiable checkpoint evidence](docs/system/rules.md#checkpoint-pass-evidence) for the active step and implementation. The checkpoint keeps the evaluated answers and result in the workflow conversation. If the result cannot be verified when work resumes, repeat the checkpoint.
+
 [Rules](docs/system/rules.md) and [TEST modes](docs/system/workflow.md#test-modes) define requirement-grounded coverage, code/test repair, and validation evidence. Unresolved requirements/brief blockers, failures, and required unrun checks block completion. No persisted TEST schema exists.
 
 ### Git and PR finalization

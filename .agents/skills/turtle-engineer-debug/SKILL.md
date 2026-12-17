@@ -96,7 +96,7 @@ Always fix the correct layer:
 - Tests → [TEST](../turtle-engineer-test/SKILL.md)
 - Unresolved expectations/conflicts → clarification/reconciliation before an affected fix
 
-A clear requirement/code mismatch is an implementation issue even if existing tests encode the same mistake. TEST may add the requirement-based test and report the failure; do not weaken expectations, remove assertions, or skip relevant cases solely to obtain a pass. Code repairs repeat EXECUTE, VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs return to TEST for fresh applicable validation. Neither route bypasses explicit checkpoint PASS evidence or unresolved requirements blockers.
+A clear requirement/code mismatch is an implementation issue even if existing tests encode the same mistake. TEST may add the requirement-based test and report the failure; do not weaken expectations, remove assertions, or skip relevant cases solely to obtain a pass. Code repairs repeat EXECUTE, VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs return to TEST for fresh applicable validation. Test repairs can reuse a checkpoint only when it meets the [shared PASS rule](../../../docs/system/rules.md#checkpoint-pass-evidence) for the implementation under test. Unresolved requirements still block advancement.
 
 Never mix layers.
 

@@ -140,6 +140,8 @@ EXECUTE -> VERIFY -> ENGINEER CHECKPOINT -> TEST -> PLAN STEP UPDATE
 
 This loop runs repeatedly until all plan steps are complete.
 
+ENGINEER CHECKPOINT evaluates the engineer's answers and leaves the current question pending if asked to waive it. Both TEST modes and PLAN STEP UPDATE require [verifiable checkpoint evidence](rules.md#checkpoint-pass-evidence) for the active step and implementation. When a new chat cannot verify the evaluated answers and PASS, repeat the checkpoint before advancing.
+
 DEBUG is a recovery path only when needed. Failed reviews, checkpoints, or tests stop advancement; they do not authorize updating the checkbox. Diagnose unclear causes, route code or plan-alignment fixes through EXECUTE and test fixes through TEST, and repeat the affected validation gates before PLAN STEP UPDATE. After code changes, return through VERIFY, ENGINEER CHECKPOINT, and TEST. A checkpoint misunderstanding follows its bounded recovery conversation; it does not automatically require a code fix.
 
 ## Test Modes
@@ -185,7 +187,7 @@ Mode A stays read-only; mode B requires actionable mode A output. Existing suffi
 - Apply only the minimal fix identified in diagnose mode.
 - Fix the correct layer: code, plan alignment, or tests.
 - Do not introduce unrelated scope.
-- Apply only a diagnosed fix with clear expectations through the selected EXECUTE or TEST route. Code repairs repeat VERIFY, ENGINEER CHECKPOINT, and TEST; test repairs require fresh applicable validation. Unresolved requirements remain blocking, and checkpoint PASS evidence is still required.
+- Apply only a diagnosed fix with clear expectations through the selected EXECUTE or TEST route. Code repairs repeat VERIFY, ENGINEER CHECKPOINT, and TEST. Test repairs require fresh applicable validation and [checkpoint evidence](rules.md#checkpoint-pass-evidence) that still applies to the reviewed implementation. Unresolved requirements remain blocking.
 
 Use `$turtle-engineer-debug` when a workflow or runtime/manual validation failure needs diagnosis. Follow its selected repair route; diagnosis or a fix alone is not evidence that the step is complete.
 

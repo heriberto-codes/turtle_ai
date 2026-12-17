@@ -18,7 +18,7 @@ Use ONLY after the current plan step has successfully passed:
 
 - EXECUTE
 - VERIFY (PASS)
-- ENGINEER CHECKPOINT (PASS)
+- ENGINEER CHECKPOINT (verifiable PASS)
 - TEST (coverage satisfied, applicable validation passed, no unresolved blockers)
 - DEBUG (if needed)
 
@@ -31,7 +31,7 @@ Do NOT run this step unless ALL of the following have completed successfully:
 
 - EXECUTE
 - VERIFY returned PASS
-- ENGINEER CHECKPOINT returned PASS
+- ENGINEER CHECKPOINT meets the [shared PASS rule](../../../docs/system/rules.md#checkpoint-pass-evidence) for the first unchecked step and its current implementation
 - TEST completed with passing applicable validation and no unresolved expectations, requirement conflicts, or associated-brief blockers
 - DEBUG completed (if required)
 
@@ -41,6 +41,8 @@ If ANY of these are incomplete, failed, or blocked (including required checks th
 - Do NOT update the plan
 - Return control to the appropriate step:
   → EXECUTE / VERIFY / ENGINEER CHECKPOINT / TEST / DEBUG
+
+If the evaluated answers or explicit checkpoint PASS are missing, unverifiable, or stale, leave the checkbox unchecked and return to ENGINEER CHECKPOINT. Return to VERIFY first if its review is missing or stale. Apply this guard even when PLAN STEP UPDATE is invoked directly or TEST completed in a prior chat.
 
 Implemented tests or a passing subset alone do not establish TEST completion. Missing/conflicting expectations or associated-brief approval/access blockers require clarification/reconciliation through the owning skills, even if every executed test passes. Do not infer intended results or rewrite requirements to clear this gate. No additional controller or persisted TEST status is required; use the existing loop evidence.
 
@@ -92,7 +94,7 @@ Mark the current plan step as complete.
      - no partial implementation
      - no missing behavior
      - VERIFY has no unresolved issues
-     - ENGINEER CHECKPOINT returned PASS
+     - evaluated engineer answers and an explicit checkpoint PASS meet the shared rule for this step and implementation
      - TEST has no failing results
      - relevant coverage is satisfied and applicable validation has actually passed; no required check is unrun
      - TEST has no unresolved expectations, requirement conflicts, or associated-brief approval/access blockers
@@ -145,7 +147,7 @@ Mark the current plan step as complete.
 - If multiple unchecked steps exist, update ONLY the FIRST unchecked step
 - If step validation fails → DO NOT update
 - If mismatch detected → DO NOT update
-- do NOT invent completion; require an explicit checkpoint PASS and base the remaining decision on VERIFY and TEST results
+- Require verifiable checkpoint evidence under the shared rule. Use VERIFY and TEST results to assess their respective gates.
 
 ---
 

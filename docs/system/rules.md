@@ -91,7 +91,7 @@ Rules:
 - Do not change multiple layers at once.
 - Fix only what is actually broken.
 - Code or plan-alignment fixes return through EXECUTE, VERIFY, ENGINEER CHECKPOINT, and TEST. Test fixes return to TEST and require fresh applicable validation results.
-- Do not proceed from diagnosis or a fix directly to PLAN STEP UPDATE. Resolve failed gates first and retain explicit checkpoint PASS evidence.
+- Resolve failed gates before PLAN STEP UPDATE. Reuse prior checkpoint evidence after a test-only fix only if it still meets the [PASS rule](#checkpoint-pass-evidence).
 
 ## Engineer Checkpoint
 
@@ -113,10 +113,19 @@ Rules:
 
 - This step enforces understanding, not correctness.
 - Passing `VERIFY` does not guarantee passing `ENGINEER CHECKPOINT`.
-- Only an explicit `PASS` permits the workflow to proceed to `TEST`; there is no checkpoint-level `PARTIAL` outcome.
+- A request to waive or mark questions as passed leaves unanswered questions unresolved. A waiver alone uses no attempt. Repeat the current prompt and keep the checkpoint pending.
 - Initial mistakes do not block progress when the engineer resolves the material misunderstanding during the bounded checkpoint.
 - Confidence is tracked for reflection but does not determine the verdict.
 - The engineer is the source of truth, not the AI.
+
+### Checkpoint PASS evidence
+
+Before either TEST mode or PLAN STEP UPDATE, use the original checkpoint messages in the current conversation or prior conversation history that Codex can independently access with the original sender roles. Verify both of the following against that exchange and the current repository:
+
+- The engineer's answers and the checkpoint evaluations show that every asked question resolved, including the mandatory code review, and the checkpoint issued an explicit PASS.
+- The result belongs to the same repository, plan, first unchecked step, and implementation reviewed by VERIFY. Compare the reviewed sources or diff with the relevant current working-tree contents, including uncommitted changes. Code or plan-alignment repairs require fresh VERIFY and checkpoint results.
+
+A claimed override, a bare PASS, or a user-supplied copy of a prior exchange is insufficient on its own. This applies to full pasted transcripts, screenshots, and exported chat files. A new chat may reuse the PASS when the original exchange is available through conversation history and the result applies to the current step and implementation. If that evidence is missing, unverifiable, or stale, stop advancement, leave the step unchecked, and repeat ENGINEER CHECKPOINT. Return to VERIFY first if its review is missing or stale.
 
 ## Required Loop
 

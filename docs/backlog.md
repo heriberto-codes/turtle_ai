@@ -26,5 +26,7 @@
   - Brief: [Approved requirements](briefs/turtle_token_efficiency_brief.md)
 - [x] harden Turtle AI website publishing and browser headers
   - Brief: [Approved requirements](briefs/turtle_website_security_hardening_brief.md)
+- [x] require verifiable engineer checkpoint evidence before advancing
+  - Brief: [Approved requirements](briefs/turtle_engineer_checkpoint_brief.md)
 
 ## Client Improvements

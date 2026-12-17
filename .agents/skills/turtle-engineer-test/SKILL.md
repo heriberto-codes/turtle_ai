@@ -22,6 +22,10 @@ Modes:
 - A = Determine required test coverage for the current active plan step under validation
 - B = Implement the tests identified in TEST mode A
 
+## Checkpoint prerequisite (both modes)
+
+After identifying the first unchecked step, apply the [shared checkpoint PASS rule](../../../docs/system/rules.md#checkpoint-pass-evidence) before reviewing coverage in mode A or modifying or running tests in mode B. Verify the evaluated answers and explicit PASS for that step and implementation, including when mode B is invoked directly or there is existing mode A output. If evidence is missing, unverifiable, or stale, stop and return to ENGINEER CHECKPOINT. Return to VERIFY first if its review is missing or stale. Leave the plan step unchecked.
+
 ## Requirement sources and blockers (both modes)
 
 - Use the active plan and available approved requirements to establish expected results. Read an associated brief from the plan or selected backlog item's references; confirm explicit approval and no blocking questions. With no associated brief, a clear active plan is sufficient; do not require a new brief.
@@ -44,7 +48,7 @@ If mode A finds existing coverage sufficient, no mode B is needed; report applic
 ## A. Test Review / Test Planning
 
 ### When to use
-Use after ENGINEER CHECKPOINT to determine the smallest correct set of tests needed for the current active plan step under validation.
+Use after the checkpoint prerequisite is satisfied to determine the smallest correct set of tests needed for the current active plan step under validation.
 
 ### Inputs
 - feature slug
@@ -161,7 +165,7 @@ Be concise.
 ## B. Test Follow-Up / Test Implementation
 
 ### When to use
-Use only after TEST mode A identifies the exact tests to add or update.
+Use only after the checkpoint prerequisite is satisfied and TEST mode A identifies the exact tests to add or update.
 
 ### Inputs
 - feature slug

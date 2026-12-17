@@ -85,7 +85,7 @@ B --> C[EXECUTE]
 C --> D{VERIFY}
 D -- PASS --> E{ENGINEER CHECKPOINT}
 D -- FAIL --> H[DEBUG when diagnosis is needed]
-E -- PASS --> F[TEST]
+E -- Verifiable PASS --> F[TEST]
 E -- FAIL --> J[STOP and revisit understanding or implementation]
 J -- Technical issue --> H
 J -- Retry checkpoint --> E
@@ -96,12 +96,15 @@ L -- Resolved, refresh coverage if changed --> F
 H -- Code or plan-alignment fix --> C
 H -- Test fix --> F
 G -- Yes --> K{All required gates passed?}
-K -- No --> D
+K -- Checkpoint evidence missing or stale --> E
+K -- Other gate incomplete --> D
 K -- Yes --> I[PLAN STEP UPDATE]
 I --> A
 ```
 
-DEBUG is conditional diagnosis, not an unconditional phase. Follow the diagnosed repair route and resolve all failed gates before updating the plan. Code fixes repeat VERIFY, ENGINEER CHECKPOINT, and TEST. Test fixes require fresh applicable test results; they do not remove the requirement for explicit checkpoint PASS evidence.
+Keep the first unchecked step active until PLAN STEP UPDATE. Before TEST or PLAN STEP UPDATE, apply the [checkpoint evidence rule](rules.md#checkpoint-pass-evidence) to the current step and implementation. If a new chat cannot verify the evaluated answers and PASS, repeat the checkpoint. If VERIFY evidence is also missing or stale, return to VERIFY first.
+
+DEBUG is conditional diagnosis, not an unconditional phase. Follow the diagnosed repair route and resolve all failed gates before updating the plan. Code fixes repeat VERIFY, ENGINEER CHECKPOINT, and TEST. Test fixes require fresh applicable test results and checkpoint evidence that still applies to the reviewed implementation.
 
 TEST expectations derive from the active plan and available approved requirements, not solely from observed implementation or existing test output. Associated briefs retain explicit approval safeguards; no brief is required when none is associated and the active plan is clear. Missing/inaccessible/unapproved associated briefs, unspecified expectations, and conflicting requirements block TEST completion. Report the specific blocker and request clarification/reconciliation without automatically choosing a source or rewriting requirements. Unaffected cases may proceed; refresh TEST mode A if resolution changes coverage before implementing affected cases in mode B.
 

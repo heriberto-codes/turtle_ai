@@ -129,7 +129,7 @@ The checkbox stays unchecked throughout implementation and validation. Only `$tu
 
 Implementation stops if the active step requires work outside its scope or conflicts with `architecture.md`. Update the plan to resolve the issue before continuing; do not silently expand the work.
 
-> The engineer checkpoint asks at most three questions, one at a time, about the actual change. A material gap allows one guided retry, then one multiple-choice recovery. An unresolved recovery stops the checkpoint; TEST begins only after a PASS. See the [Engineer Checkpoint skill](../../.agents/skills/turtle-engineer-checkpoint/SKILL.md) for the full interaction rules.
+> The engineer checkpoint asks at most three questions, one at a time, about the actual change. A material gap allows one guided retry, then one multiple-choice recovery. An unresolved recovery stops the checkpoint. A request to waive a question leaves it pending. TEST and PLAN STEP UPDATE require a verifiable PASS for the active step and implementation. See the [Engineer Checkpoint skill](../../.agents/skills/turtle-engineer-checkpoint/SKILL.md) for the full interaction rules.
 
 ### Review Coverage Against Requirements
 
@@ -161,13 +161,13 @@ Stop advancing the step. If the cause is unclear, use `$turtle-engineer-debug` i
 | Cause remains unclear or mixed | Continue diagnosis and report missing evidence before applying a fix. |
 | A misunderstanding at the checkpoint | Work through the checkpoint's explanation and recovery questions; investigate code if the misunderstanding exposes an implementation problem. |
 
-DEBUG is conditional recovery, not a required stop after every successful test. Code fixes return through VERIFY, ENGINEER CHECKPOINT, and TEST; test fixes require fresh applicable validation results. Resolve failed gates and retain explicit checkpoint PASS evidence before running PLAN STEP UPDATE. Never jump directly from a debug diagnosis or fix to marking the step complete.
+Use DEBUG when a failure needs diagnosis. Code fixes return through VERIFY, ENGINEER CHECKPOINT, and TEST. Test fixes require fresh applicable validation and [checkpoint evidence](../system/rules.md#checkpoint-pass-evidence) that still applies to the reviewed implementation. Resolve failed gates before running PLAN STEP UPDATE.
 
 See the [Workflow Reference](../system/workflow.md) for test/debug modes and the [State System](../system/state.md) for completion rules.
 
 ## Resume Existing Work
 
-When you return in a new chat, name the feature slug and ask Codex to read `docs/plans/<feature_slug>_plan.md`, report the active step, and identify missing gate evidence without changing files. Resume the needed phase; an unchecked item alone does not prove earlier gates passed.
+When you return in a new chat, name the feature slug and ask Codex to read `docs/plans/<feature_slug>_plan.md`, report the active step, and identify missing gate evidence without changing files. Codex can reuse a checkpoint PASS if it can independently access the original exchange and verify the answers and result for that step and implementation. If all you have is a pasted transcript or screenshot, repeat ENGINEER CHECKPOINT. Start with VERIFY if its review is missing or stale.
 
 For example, replace the feature slug and plan path with your own:
 

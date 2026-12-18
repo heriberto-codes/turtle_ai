@@ -232,6 +232,14 @@ Rejected operations stop without automatic history repair or retries. Never forc
 
 Invoke Site QA independently of the implementation loop. Use its chat results to understand the pages and checks covered during that run. [Site QA skill](../../.agents/skills/turtle-site-qa/SKILL.md).
 
+## Standalone Deployment
+
+| Skill | When useful | Purpose |
+| --- | --- | --- |
+| `$turtle-deploy` | You want to preview or perform the first Fly.io deployment of one local app. | Preview the target, prerequisites, and proposed files. Deploy after explicit approval and verify the live version and health. |
+
+Invoke Deploy independently of the implementation loop and preserve the project's applicable release checks and Turtle gates. A bare invocation or `preview` returns read-only findings in chat. A `deploy` request starts with that preview and waits for approval of the reviewed file writes, app creation, and deployment. Use the developer's existing Fly.io access. If an attempt stops partway through, reconcile the exact app and deployment state before retrying. [Deploy skill](../../.agents/skills/turtle-deploy/SKILL.md).
+
 ## Recommended Project Structure
 
 This is the recommended structure after adopting Turtle AI. It is not necessarily the literal file tree of this repository.
@@ -299,7 +307,9 @@ project-root
 |       |   `-- SKILL.md
 |       |-- turtle-engineer-pull-request/
 |       |   `-- SKILL.md
-|       `-- turtle-site-qa/
+|       |-- turtle-site-qa/
+|       |   `-- SKILL.md
+|       `-- turtle-deploy/
 |           `-- SKILL.md
 |-- docs/
 |   |-- analysis/

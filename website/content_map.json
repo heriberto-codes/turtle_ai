@@ -140,6 +140,11 @@
       "title": "Artifact formats"
     },
     {
+      "source": ".agents/skills/turtle-deploy/SKILL.md",
+      "route": "/skills/turtle-deploy/",
+      "title": "turtle-deploy"
+    },
+    {
       "source": ".agents/skills/turtle-design-audit/SKILL.md",
       "route": "/skills/turtle-design-audit/",
       "title": "turtle-design-audit"

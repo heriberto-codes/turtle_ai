@@ -379,6 +379,19 @@
         "compatibility-and-limits",
         "upgrade-from-v251"
       ]
+    },
+    {
+      "source": "docs/releases/v2_7_0.md",
+      "route": "/releases/v2_7_0/",
+      "title": "Turtle AI v2.7.0 release notes",
+      "article_sections": [
+        "summary",
+        "why-a-minor-version",
+        "first-time-flyio-deployments",
+        "verifiable-engineer-checkpoints",
+        "compatibility-and-limits",
+        "upgrade-from-v260"
+      ]
     }
   ],
   "assets": [

@@ -83,10 +83,10 @@ The expected skill set comes from the shared inventory's `.agents/skills/turtle-
 
 | Document | Current roster selected |
 | --- | --- |
-| `README.md` | Inline-code skill names in the **Skills** body column of the **Skill Catalog** table with headers **Category** and **Skills**, including the Standalone QA row. Invocation examples are outside the selected table. |
+| `README.md` | Inline-code skill names in the **Skills** body column of the **Skill Catalog** table with headers **Category** and **Skills**, including the Standalone QA and Standalone Deployment rows. Invocation examples are outside the selected table. |
 | `architecture.md` | Inline-code skill names in the **Workflow Components** table. |
 | `repo_map.md` | Full `.agents/skills/turtle-…/SKILL.md` inline-code paths in list items under **Skill Contracts**, including its subsections; later explanatory prose is excluded. |
-| `docs/system/workflow.md` | Inline-code commands in tables under **Foundation**, **Discovery**, **Optional Design**, **Planning**, **Implementation Loop**, **Hardening**, **Finalization**, and **Standalone QA**, plus the **Optional Design** paragraph beginning `Use` that declares `$turtle-design-next`. The fenced directory roster under **Recommended Project Structure** is checked separately. |
+| `docs/system/workflow.md` | Inline-code commands in tables under **Foundation**, **Discovery**, **Optional Design**, **Planning**, **Implementation Loop**, **Hardening**, **Finalization**, **Standalone QA**, and **Standalone Deployment**, plus the **Optional Design** paragraph beginning `Use` that declares `$turtle-design-next`. The fenced directory roster under **Recommended Project Structure** is checked separately. |
 
 Each named section must occur exactly once. Markdown headings and tables are selected through parser tokens, so heading-like text inside examples cannot replace a required section. Roster entries use the existing inline-code/table/list/tree conventions; an entry removed from that syntax becomes missing.
 

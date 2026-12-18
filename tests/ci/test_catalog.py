@@ -25,6 +25,7 @@ finally:
 EXAMPLE = ".agents/skills/turtle-example/SKILL.md"
 CONTROLLER = ".agents/skills/turtle-design-next/SKILL.md"
 SITE_QA = ".agents/skills/turtle-site-qa/SKILL.md"
+DEPLOY = ".agents/skills/turtle-deploy/SKILL.md"
 SUPPORT = ".agents/skills/turtle-example/references/detail.md"
 WORKFLOW = "docs/system/workflow.md"
 SYSTEM_FILES = ("workflow.md", "design-workflow.md", "state.md", "rules.md")
@@ -83,6 +84,7 @@ class CatalogFixtureCase(FixtureCase):
                 "## Planning\n\n## Implementation Loop\n\n## Hardening\n\n"
                 "## Finalization\n\n## Standalone QA\n| Role | Skills |\n| --- | --- |\n"
                 "| Browser QA | `$turtle-site-qa` |\n\n"
+                "## Standalone Deployment\n\n"
                 "## Recommended Project Structure\n```text\n"
                 "turtle-example/\nturtle-design-next/\nturtle-site-qa/\n```\n"
             ),
@@ -153,6 +155,25 @@ class CatalogRosterTests(CatalogFixtureCase):
         _, errors = catalog.check_catalog(self.fixture({WORKFLOW: changed}))
         self.assert_diagnostic(errors, WORKFLOW, "missing skill in workflow phase roles: turtle-design-next")
 
+    def test_deployment_role_requires_a_workflow_table_entry(self):
+        heading = "## Standalone Deployment\n"
+        role = "| Skill | Purpose |\n| --- | --- |\n| `$turtle-deploy` | Preview a first deployment |\n"
+        workflow = self.documents[WORKFLOW].replace("turtle-site-qa/\n", "turtle-site-qa/\nturtle-deploy/\n")
+        row = "| Standalone Deployment | `turtle-deploy` |\n"
+        readme = self.documents["README.md"].replace("3 skills\n", "4 skills\n")
+        changes = {
+            DEPLOY: "---\nname: turtle-deploy\ndescription: Deployment preview\n---\n",
+            "README.md": readme.replace("\n### Invocation examples", row + "\n### Invocation examples"),
+            "architecture.md": self.documents["architecture.md"].replace("3 skills", "4 skills") + row,
+            "repo_map.md": self.documents["repo_map.md"].replace("3 skills", "4 skills") + f"- `{DEPLOY}`\n",
+            WORKFLOW: workflow.replace(heading, heading + "\n" + role),
+        }
+        self.assertEqual(catalog.check_catalog(self.fixture(changes)), (13, []))
+
+        changes[WORKFLOW] = workflow.replace(heading, heading + "\nUse `$turtle-deploy` to preview.\n")
+        _, errors = catalog.check_catalog(self.fixture(changes))
+        self.assert_diagnostic(errors, WORKFLOW, "missing skill in workflow phase roles: turtle-deploy")
+
     def test_source_removal_and_missing_definition_are_detected(self):
         _, errors = catalog.check_catalog(self.fixture(omit=(CONTROLLER,)))
         self.assert_diagnostic(errors, "README.md", "extra skill in Skill Catalog: turtle-design-next")
@@ -180,7 +201,8 @@ class CatalogRosterTests(CatalogFixtureCase):
                             ("architecture.md", "Workflow Components"),
                             ("repo_map.md", "Skill Contracts"),
                             (WORKFLOW, "Foundation"),
-                            (WORKFLOW, "Standalone QA")):
+                            (WORKFLOW, "Standalone QA"),
+                            (WORKFLOW, "Standalone Deployment")):
             for replacement in (f"## Renamed {title}", f"```md\n## {title}\n```", f"## {title}\n\n## {title}"):
                 with self.subTest(path=path, replacement=replacement):
                     changed = self.documents[path].replace(f"## {title}", replacement, 1)

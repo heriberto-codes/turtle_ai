@@ -67,6 +67,16 @@
         "first_line": "$turtle-clarify clarify classroom membership"
       }
     },
+    "turtle-deploy": {
+      "purpose": "when-to-use",
+      "example_context": "inputs",
+      "outputs": "output",
+      "handoff": "completion",
+      "example_prompt": {
+        "section": "inputs",
+        "first_line": "$turtle-deploy preview ./apps/billing for Fly organization example-team as example-billing"
+      }
+    },
     "turtle-design-audit": {
       "purpose": "task",
       "example_context": "inputs",

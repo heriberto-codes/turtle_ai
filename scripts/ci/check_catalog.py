@@ -280,7 +280,8 @@ def check_catalog(repository: Repository) -> tuple[int, list[Diagnostic]]:
     if contents[path] is not None:
         roles = []
         for title in ("Foundation", "Discovery", "Optional Design", "Planning",
-                      "Implementation Loop", "Hardening", "Finalization", "Standalone QA"):
+                      "Implementation Loop", "Hardening", "Finalization", "Standalone QA",
+                      "Standalone Deployment"):
             selected = section(parser, contents[path], title, path, errors)
             if selected is not None:
                 roles.extend(table_entries(parser, selected))

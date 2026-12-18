@@ -217,11 +217,15 @@ Use this path for backend work, internal refactors, maintenance, or UI changes w
 
 Use `$turtle-site-qa http://localhost:3000` to check a site in a real browser. The default run samples the starting page and up to three more pages from its navigation, then summarizes what it observed and which checks were blocked. [Site QA skill](.agents/skills/turtle-site-qa/SKILL.md).
 
+### Standalone Deployment
+
+In the working source, use `$turtle-deploy preview` to review the organization, app name, proposed files, and prerequisites for one local app. Use `$turtle-deploy deploy` to request its first Fly.io deployment. After you approve the reviewed actions, the skill prepares the approved files, creates the app, deploys the selected source, and checks the live version and health. [Deploy skill](.agents/skills/turtle-deploy/SKILL.md).
+
 ## What's Included
 
 ![Turtle AI overview with 29 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-- **29 skills in v2.6.0**, including standalone browser QA.
+- **30 skills in the working source**, including standalone browser QA and first-time Fly.io deployment.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
 - **CI/CD setup requirements** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
@@ -231,7 +235,7 @@ Use `$turtle-site-qa http://localhost:3000` to check a site in a real browser. T
 
 ## Skill Catalog
 
-Turtle AI v2.6.0 includes 29 project-local skills in `.agents/skills/`.
+The working source includes 30 project-local skills in `.agents/skills/`.
 
 | Category | Skills |
 | --- | --- |
@@ -243,6 +247,7 @@ Turtle AI v2.6.0 includes 29 project-local skills in `.agents/skills/`.
 | Hardening | `turtle-engineer-security`, `turtle-engineer-performance` |
 | Finalization | `turtle-engineer-backlog-update`, `turtle-engineer-document`, `turtle-engineer-add`, `turtle-engineer-commit`, `turtle-engineer-push`, `turtle-engineer-pull-request` (optional) |
 | Standalone QA | `turtle-site-qa` |
+| Standalone Deployment | `turtle-deploy` (optional) |
 
 After feature finalization, invoke `$turtle-engineer-add` to stage reviewed files, `$turtle-engineer-commit` to create a commit, and `$turtle-engineer-push` to publish it, one at a time. Each invocation authorizes only its named action when scope is clear; `$turtle-engineer-push` authorizes pushing the current branch, including `main` or `master`, after its usual checks without another branch confirmation. **Changed behavior:** `$turtle-engineer-commit` previously prepared only a message; it now creates the commit by default. Request `$turtle-engineer-commit message only` for a draft without committing. See [Finalize the Feature](docs/guides/planning_workflow.md#finalize-the-feature) for the full sequence and checks.
 

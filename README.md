@@ -225,7 +225,7 @@ Use `$turtle-deploy preview` to review the organization, app name, proposed file
 
 ## What's Included
 
-![Turtle AI v2.6.0 overview with 29 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
+![Turtle AI overview with 30 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
 - **30 skills in v2.7.0**, including standalone browser QA and first-time Fly.io deployment.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.

@@ -124,7 +124,17 @@ The map admits the introduction at `/`, complete README at `/guides/overview/`, 
 
 ## Release Notes
 
-Published release history: [v2.5.0](docs/releases/v2_5_0.md) documentation website; [v2.4.0](docs/releases/v2_4_0.md) foundation-context reuse and repository CI; [v2.3.0](docs/releases/v2_3_0.md) CI/CD requirements and ownership. Earlier: [v2.2.0](docs/releases/v2_2_0.md) TEST safeguards; [v2.1.0](docs/releases/v2_1_0.md) tickets; [v2.0.0](docs/releases/v2_0_0.md) v1.1.0 migration. Notes retain dates, compatibility, validation limits, upgrades. Git tags/Releases are separate.
+- [v2.7.0](docs/releases/v2_7_0.md) adds first-time Fly.io deployment and verifiable engineer checkpoint evidence.
+- [v2.6.0](docs/releases/v2_6_0.md) adds standalone browser QA.
+- [v2.5.1](docs/releases/v2_5_1.md) hardens website publishing and browser security headers.
+- [v2.5.0](docs/releases/v2_5_0.md) adds the documentation website.
+- [v2.4.0](docs/releases/v2_4_0.md) covers foundation context reuse and repository CI.
+- [v2.3.0](docs/releases/v2_3_0.md) adds CI/CD requirements and ownership guidance.
+- [v2.2.0](docs/releases/v2_2_0.md) strengthens TEST safeguards.
+- [v2.1.0](docs/releases/v2_1_0.md) adds optional ticketing.
+- [v2.0.0](docs/releases/v2_0_0.md) covers migration from v1.1.0.
+
+Release notes include dates, compatibility details, validation limits, and upgrade guidance. Check Git tags and GitHub Releases for publication status.
 
 ## Shared System Documentation
 

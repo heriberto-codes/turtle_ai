@@ -12,9 +12,9 @@
 
 [Read the Turtle AI documentation](https://turtle-ai-docs.fly.dev/)
 
-**Version:** v2.7.0 — [Release notes and upgrade guide](docs/releases/v2_7_0.md)
+**Version:** v2.7.1 — [Release notes and upgrade guide](docs/releases/v2_7_1.md)
 
-Turtle AI v2.7.0 includes 30 skills, adds first-time Fly.io deployment, and requires verifiable engineer checkpoint evidence before testing or completing a plan step. Check [GitHub Releases](https://github.com/heriberto-codes/turtle_ai/releases) for published versions.
+Turtle AI v2.7.1 adds a short introduction video to the documentation homepage. The release includes 30 skills, including Turtle Deploy for first-time Fly.io deployments. Check [GitHub Releases](https://github.com/heriberto-codes/turtle_ai/releases) for published versions.
 
 > Build with AI without losing understanding.
 
@@ -40,7 +40,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Either option uses the **v2.7.0 tag with 30 skills** once published. Installation copies the workflow material. Generate your project's foundation documents afterward. Keep all skills and shared system documents on the same tagged revision.
+Either option uses the **v2.7.1 tag with 30 skills** once published. Installation copies the workflow material. Generate your project's foundation documents afterward. Keep all skills and shared system documents on the same tagged revision.
 
 ### Option A: Ask Codex to Install Turtle
 
@@ -53,7 +53,7 @@ https://github.com/heriberto-codes/turtle_ai
 Confirm the destination project path before writing files.
 If the destination is ambiguous, ask me to identify it.
 
-Download or clone the v2.7.0 tag into a temporary
+Download or clone the v2.7.1 tag into a temporary
 location outside my project. Use one source revision throughout
 and report its commit ID.
 
@@ -86,10 +86,10 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 
 ### Option B: Install Manually
 
-1. Get the [v2.7.0 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.7.0). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.7.0). Or run this in a terminal from a folder where you keep source repositories:
+1. Get the [v2.7.1 source](https://github.com/heriberto-codes/turtle_ai/tree/v2.7.1). Select **Code → Download ZIP** and extract it, or download the source archive from the [release page](https://github.com/heriberto-codes/turtle_ai/releases/tag/v2.7.1). Or run this in a terminal from a folder where you keep source repositories:
 
    ```bash
-   git clone --branch v2.7.0 --single-branch https://github.com/heriberto-codes/turtle_ai.git
+   git clone --branch v2.7.1 --single-branch https://github.com/heriberto-codes/turtle_ai.git
    ```
 
 2. Find `.agents/skills/` in the downloaded Turtle folder. Folders starting with a dot may be hidden: press **Command + Shift + .** in macOS Finder, or enable **View → Show → Hidden items** in Windows File Explorer.
@@ -101,6 +101,8 @@ This is **Codex-assisted copying**, not a built-in Turtle installer. Codex may a
 If a destination skill folder or system document already has the same name, compare it with the incoming copy before replacing anything. Preserve local customizations and resolve differences explicitly. For later Turtle updates, repeat this comparison using skills and system documents from the same source revision.
 
 ### Upgrade an Existing Installation
+
+From v2.7.0, keep your existing installation. See the [v2.7.1 upgrade guidance](docs/releases/v2_7_1.md#upgrade-from-v270) for this documentation website patch.
 
 From v2.6.0, follow the [v2.7.0 upgrade guidance](docs/releases/v2_7_0.md#upgrade-from-v260) to add Turtle Deploy and update the checkpoint, testing, and plan-step rules together.
 
@@ -126,7 +128,7 @@ The implementation, debugging, hardening, and finalization skills now use the `t
 
 After either installation option, start a fresh Codex chat in **your project** so it can discover the copied skills.
 
-The v2.7.0 installation should follow this layout. The tree shows two examples and omits the other 28 skill folders.
+The v2.7.1 installation should follow this layout. The tree shows two examples and omits the other 28 skill folders.
 
 ```text
 your-project/
@@ -227,7 +229,7 @@ Use `$turtle-deploy preview` to review the organization, app name, proposed file
 
 ![Turtle AI overview with 30 skills, an optional design workflow, 5 implementation steps with debugging when needed, and 2 state systems.](assets/turtleAI.png)
 
-- **30 skills in v2.7.0**, including standalone browser QA and first-time Fly.io deployment.
+- **30 skills in v2.7.1**, including standalone browser QA and first-time Fly.io deployment.
 - **Optional requirements clarification** with an approved feature brief, confirmed glossary terms, and architectural decision records (ADRs) for significant tradeoffs.
 - **CI/CD setup requirements** with confirmed platform, hosting, and release choices in an approved brief before separate implementation work.
 - **Optional GitHub Issue creation/linking** for one selected backlog item, with verified reuse and a read-only preview.
@@ -237,7 +239,7 @@ Use `$turtle-deploy preview` to review the organization, app name, proposed file
 
 ## Skill Catalog
 
-Turtle AI v2.7.0 includes 30 project-local skills in `.agents/skills/`.
+Turtle AI v2.7.1 includes 30 project-local skills in `.agents/skills/`.
 
 | Category | Skills |
 | --- | --- |
@@ -297,6 +299,7 @@ The README is the starting guide. These documents explain the system and its det
 - [Repository Validation](docs/guides/repository_ci.md)
 - [State System](docs/system/state.md)
 - [Global Rules](docs/system/rules.md)
+- [v2.7.1 Release Notes and Upgrade Guide](docs/releases/v2_7_1.md)
 - [v2.7.0 Release Notes and Upgrade Guide](docs/releases/v2_7_0.md)
 - [v2.6.0 Release Notes and Upgrade Guide](docs/releases/v2_6_0.md)
 - [v2.5.1 Release Notes and Upgrade Guide](docs/releases/v2_5_1.md)

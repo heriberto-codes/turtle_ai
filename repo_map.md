@@ -124,6 +124,7 @@ The map admits the introduction at `/`, complete README at `/guides/overview/`, 
 
 ## Release Notes
 
+- [v2.7.1](docs/releases/v2_7_1.md) adds the introduction video to the documentation homepage.
 - [v2.7.0](docs/releases/v2_7_0.md) adds first-time Fly.io deployment and verifiable engineer checkpoint evidence.
 - [v2.6.0](docs/releases/v2_6_0.md) adds standalone browser QA.
 - [v2.5.1](docs/releases/v2_5_1.md) hardens website publishing and browser security headers.

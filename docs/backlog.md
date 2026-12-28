@@ -17,6 +17,8 @@
   - Brief: [Approved requirements](briefs/turtle_site_qa_brief.md)
 - [x] add turtle-deploy for first-time Fly.io deployments
   - Brief: [Approved requirements](briefs/turtle_deploy_brief.md)
+- [x] add the Turtle AI introduction video to the documentation homepage
+  - Brief: [Approved requirements](briefs/turtle_homepage_video_brief.md)
 
 ## Architecture Improvements
 

@@ -25,6 +25,8 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 SCRIPT = REPOSITORY / "scripts/website/build.py"
 CHECK_SCRIPT = SCRIPT.with_name("check_site.py")
 SKILL_REFERENCE_MAP = "website/skill_reference_map.json"
+INTRO_VIDEO_POSTER = "assets/turtle_ai_youtube_thumbnail.jpg"
+INTRO_VIDEO_SCRIPT = "static/home_video.js"
 sys.path.insert(0, str(SCRIPT.parent))
 try:
     import build as website_build
@@ -199,6 +201,8 @@ class BuildFixtureCase(unittest.TestCase):
         routes = {page["route"] for page in mapping["pages"]}
         files = {"static/styles.css", "static/navigation.js", "static/search.js",
                  "search_index.json", "404.html", "build_info.json"}
+        if any(asset["source"] == INTRO_VIDEO_POSTER for asset in mapping.get("assets", [])):
+            files.add(INTRO_VIDEO_SCRIPT)
         if "/getting_started/" in routes:
             files.add("static/setup.js")
         if mapping.get("copy_prompts"):
@@ -703,6 +707,8 @@ class BuildTests(BuildFixtureCase):
         self.assertIn("<h1>Page not found</h1>", recovery[1])
         self.assertEqual([(attrs["href"], label) for attrs, label in ShellElements(recovery[1]).links],
                          [("/", "Overview"), ("/getting_started/", "Get started"), ("/skills/", "Skill catalog")])
+        poster = INTRO_VIDEO_POSTER
+        self.assertIn({"source": poster, "route": "/" + poster}, mapping["assets"])
         for asset in mapping["assets"]:
             self.assertEqual((self.output / asset["route"].lstrip("/")).read_bytes(),
                              (REPOSITORY / asset["source"]).read_bytes())
@@ -713,6 +719,14 @@ class BuildTests(BuildFixtureCase):
         self.assert_catalog_and_skill_references(mapping)
         self.assertIn(f'wrote {len(expected)} preview page(s)', result.stdout)
         html = (self.output / "index.html").read_text(encoding="utf-8")
+        self.assertEqual((self.output / INTRO_VIDEO_SCRIPT).read_bytes(),
+                         (REPOSITORY / "website" / INTRO_VIDEO_SCRIPT).read_bytes())
+        for path in sorted(expected | {"404.html"}):
+            with self.subTest(player_script=path):
+                scripts = [attrs for tag, attrs in ShellElements((self.output / path).read_text()).elements
+                           if tag == "script" and attrs.get("src") == "/" + INTRO_VIDEO_SCRIPT]
+                self.assertEqual(scripts, [{"src": "/" + INTRO_VIDEO_SCRIPT, "defer": None}]
+                                 if path == "index.html" else [])
         self.assertIn("Turtle AI", html)
         self.assertIn("Unverified preview", html)
         self.assertIn("working_tree", html)
@@ -1368,7 +1382,7 @@ class LandingTests(BuildFixtureCase):
 
     def test_missing_or_inconsistent_landing_sources_fail_before_writes(self):
         cases = ("selector", "definition", "catalog_table", "duplicate_skill", "unmapped_skill",
-                 "omitted_skill", "missing_gate", "gate_columns", "conflicting_id")
+                 "omitted_skill", "missing_gate", "gate_columns", "conflicting_id", "conflicting_video_id")
         for case in cases:
             with self.subTest(case=case):
                 source = self.make_source("invalid_landing/" + case)
@@ -1401,8 +1415,19 @@ class LandingTests(BuildFixtureCase):
                                          for line in text.splitlines()) + "\n"
                     expected = "missing turtle-engineer-test" if case == "missing_gate" else "Purpose cells"
                 else:
+                    anchor = "skills"
+                    if case == "conflicting_video_id":
+                        anchor = "intro_video"
+                        poster = INTRO_VIDEO_POSTER
+                        self.write(source / poster, (REPOSITORY / poster).read_bytes())
+                        script = "website/" + INTRO_VIDEO_SCRIPT
+                        self.write(source / script, (REPOSITORY / script).read_bytes())
+                        map_path = source / "website/content_map.json"
+                        mapping = json.loads(map_path.read_text())
+                        mapping["assets"].append({"source": poster, "route": "/" + poster})
+                        self.write(map_path, json.dumps(mapping))
                     path = source / "docs/guides/introduction.md"
-                    text = path.read_text() + '\n<span id="skills"></span>\n'
+                    text = path.read_text() + f'\n<span id="{anchor}"></span>\n'
                     expected = "anchor conflicts with an authored section"
                 self.write(path, text)
                 self.assert_rejected_without_writes(source=source, expected=expected)

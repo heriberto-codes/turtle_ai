@@ -15,9 +15,20 @@ import struct
 from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
+from urllib.parse import urlsplit
 
 from test_build import BuildFixtureCase, REPOSITORY, website_build
 from test_container import WAKATIME_BADGE, stage_checked_site, start_website_container
+
+
+INTRO_VIDEO_URL = "https://youtu.be/3rYF_gZH8mE"
+INTRO_PLAYER_URL = "https://www.youtube-nocookie.com/embed/3rYF_gZH8mE?autoplay=1&playsinline=1"
+YOUTUBE_DOMAINS = ("youtu.be", "youtube.com", "youtube-nocookie.com", "ytimg.com", "googlevideo.com")
+
+
+def is_youtube_request(request):
+    host = urlsplit(request.url).hostname or ""
+    return any(host == domain or host.endswith("." + domain) for domain in YOUTUBE_DOMAINS)
 
 
 def release_reading_expectations(source):
@@ -216,6 +227,8 @@ class BrowserTests(unittest.TestCase):
                   const box=s=>document.querySelector(s).getBoundingClientRect().toJSON();
                   const columns=s=>getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;
                   return {welcome:box('.home-welcome'), workflow:box('.home-step-card'),
+                    intro:box('#home_intro'), poster:box('.home-video-poster'),
+                    videoLink:box('.home-video-actions a'),
                     stageColumns:columns('.home-stages'), cardColumns:columns('#guides .home-cards'),
                     overflow:document.documentElement.scrollWidth-innerWidth,
                     highlight:getComputedStyle(document.querySelector('.home-understanding')).backgroundColor};
@@ -228,6 +241,19 @@ class BrowserTests(unittest.TestCase):
                 self.assertEqual(layout["highlight"], "rgb(192, 237, 102)")
                 self.assertEqual(layout["stageColumns"], 2 if 760 < width <= 1080 else 1)
                 self.assertEqual(layout["cardColumns"], 2 if width > 1080 else 1)
+                poster = self.page.locator(".home-video-poster")
+                self.assertEqual(poster.get_attribute("src"), "/assets/turtle_ai_youtube_thumbnail.jpg")
+                self.assertIn("understand every change", (poster.get_attribute("alt") or "").lower())
+                self.assertEqual(poster.evaluate("img => [img.naturalWidth, img.naturalHeight]"), [1280, 720])
+                poster_box, intro_box, video_link = layout["poster"], layout["intro"], layout["videoLink"]
+                self.assertAlmostEqual(poster_box["width"], intro_box["width"], delta=2)
+                self.assertAlmostEqual(poster_box["width"] / poster_box["height"], 16 / 9, delta=.01)
+                self.assertGreaterEqual(poster_box["left"], intro_box["left"])
+                self.assertLessEqual(poster_box["right"], intro_box["right"])
+                self.assertGreaterEqual(video_link["top"], poster_box["bottom"])
+                self.assertGreaterEqual(video_link["left"], intro_box["left"])
+                self.assertLessEqual(video_link["right"], intro_box["right"])
+                self.assertGreaterEqual(video_link["height"], 44)
                 if width > 1080:
                     self.assertGreaterEqual(layout["workflow"]["x"], layout["welcome"]["right"])
                     self.assertAlmostEqual(layout["workflow"]["y"], layout["welcome"]["y"], delta=1)
@@ -235,9 +261,20 @@ class BrowserTests(unittest.TestCase):
                     self.assertGreaterEqual(layout["workflow"]["y"], layout["welcome"]["bottom"])
 
     def test_landing_links_support_keyboard_and_native_no_javascript_reading(self):
+        from playwright.sync_api import expect
+
+        youtube_requests = []
+
+        def record_youtube_request(request):
+            if is_youtube_request(request):
+                youtube_requests.append(request.url)
+
+        self.page.on("request", record_youtube_request)
+        jump = '.home-primary-actions a[href="#intro_video"]'
         destinations = (
-            (".home-actions a:first-child", "/#get_started", "#get_started"),
-            (".home-actions a:last-child", "/#guides", "#guides"),
+            ('.home-primary-actions a[href="#get_started"]', "/#get_started", "#get_started"),
+            (jump, "/#intro_video", "#intro_video"),
+            ('.home-actions a[href="#guides"]', "/#guides", "#guides"),
             (".home-understanding-link", "/guides/overview/#why-understanding-is-a-gate", "#why-understanding-is-a-gate"),
             ("#guides .home-card:first-child > a", "/guides/design/", "main h1"),
             ("#guides .home-card:last-child > a", "/guides/engineering/", "main h1"),
@@ -247,6 +284,11 @@ class BrowserTests(unittest.TestCase):
         for selector, destination, target in destinations:
             with self.subTest(selector=selector):
                 self.goto()
+                if selector == jump:
+                    self.assertEqual(youtube_requests, [])
+                    self.assertEqual(self.page.get_by_role("link", name="Watch intro (2:20)", exact=True)
+                                     .get_attribute("href"), "#intro_video")
+                    self.assertGreaterEqual(self.page.locator(jump).bounding_box()["height"], 44)
                 self.page.locator(selector).focus()
                 self.assert_visible_focus(selector)
                 self.page.keyboard.press("Enter")
@@ -254,17 +296,36 @@ class BrowserTests(unittest.TestCase):
                 self.assertTrue(self.page.locator(target).is_visible())
                 if "#" in destination:
                     self.assert_focus(target)
+                if selector == jump:
+                    heading = self.page.get_by_role("heading", name="Watch the Turtle AI introduction", exact=True)
+                    expect(heading).to_be_in_viewport()
+                    self.assert_visible_focus(target)
+                    self.assertEqual(youtube_requests, [])
         for width, label, path in ((320, "Existing project", "existing"), (1440, "New repository", "new")):
             with self.subTest(no_javascript=width, path=path):
                 context = self.browser.new_context(java_script_enabled=False, viewport={"width": width, "height": 900})
                 try:
+                    context.route("https://**/*", lambda route: route.fulfill(status=200, body="External destination"))
                     page = context.new_page()
                     page.goto(self.corpus_origin)
                     self.assertEqual(page.locator("main h1").count(), 1)
                     self.assertEqual(page.locator(".home-stages strong").all_text_contents(),
                                      ["Execute", "Verify", "Engineer checkpoint", "Test"])
                     self.assertTrue(page.locator("#site_navigation").is_visible())
-                    page.locator(".home-actions a:first-child").click()
+                    poster = page.locator(".home-video-poster")
+                    self.assertTrue(poster.is_visible())
+                    self.assertEqual(poster.evaluate("img => img.naturalWidth"), 1280)
+                    expect(page.get_by_role("button", name="Play intro (2:20)", exact=True)).to_be_hidden()
+                    expect(page.locator(".home-video iframe")).to_have_count(0)
+                    page.locator(jump).click()
+                    page.wait_for_url(self.corpus_origin + "/#intro_video")
+                    fallback = page.get_by_role("link", name="Watch on YouTube", exact=True)
+                    self.assertTrue(fallback.is_visible())
+                    self.assertEqual(fallback.get_attribute("href"), INTRO_VIDEO_URL)
+                    fallback.click()
+                    page.wait_for_url(INTRO_VIDEO_URL)
+                    page.go_back()
+                    page.locator('.home-primary-actions a[href="#get_started"]').click()
                     page.wait_for_url(self.corpus_origin + "/#get_started")
                     self.assertTrue(page.locator("#get_started").is_visible())
                     self.assertFalse(page.locator("#get_started .setup-form").is_visible())
@@ -275,6 +336,92 @@ class BrowserTests(unittest.TestCase):
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-innerWidth"), 1)
                 finally:
                     context.close()
+
+    def test_intro_player_loads_on_pointer_touch_and_keyboard_activation(self):
+        from playwright.sync_api import expect
+
+        for activation, width in (("pointer", 1440), ("touch", 320), ("keyboard", 390)):
+            with self.subTest(activation=activation), self.browser.new_context(
+                viewport={"width": width, "height": 900}, has_touch=activation == "touch",
+            ) as context:
+                context.set_default_timeout(5000)
+                context.route("https://**/*", lambda route: route.abort())
+                context.route(INTRO_PLAYER_URL, lambda route: route.fulfill(
+                    content_type="text/html", body="<button>Player control</button>",
+                ))
+                page = context.new_page()
+                requests = []
+                page.on("request", lambda request: requests.append(request.url) if is_youtube_request(request) else None)
+                page.goto(self.corpus_origin)
+                self.assertEqual(requests, [])
+                page.get_by_role("link", name="Watch intro (2:20)", exact=True).click()
+                page.wait_for_url(self.corpus_origin + "/#intro_video")
+                section = page.locator(".home-video")
+                heading = section.get_by_role("heading")
+                player = section.locator("iframe")
+                play = section.get_by_role("button", name="Play intro (2:20)", exact=True)
+                fallback = section.get_by_role("link", name="Watch on YouTube", exact=True)
+                expect(player).to_have_count(0)
+                self.assertEqual(requests, [])
+                self.assertGreaterEqual(play.bounding_box()["height"], 44)
+
+                with page.expect_request(INTRO_PLAYER_URL):
+                    if activation == "touch":
+                        play.tap()
+                    elif activation == "keyboard":
+                        page.keyboard.press("Tab")
+                        expect(play).to_be_focused()
+                        page.keyboard.press("Enter")
+                    else:
+                        play.click()
+
+                expect(player).to_have_count(1)
+                expect(player).to_have_attribute("title", "Turtle AI introduction video")
+                expect(player).to_have_attribute("src", INTRO_PLAYER_URL)
+                expect(section.locator(".home-video-poster")).to_have_count(0)
+                expect(play).to_be_hidden()
+                expect(heading).to_be_focused()
+                expect(fallback).to_be_visible()
+                expect(fallback).to_have_attribute("href", INTRO_VIDEO_URL)
+                self.assertEqual(requests, [INTRO_PLAYER_URL])
+
+                card = section.locator(".home-video-card").bounding_box()
+                bounds = player.bounding_box()
+                self.assertGreaterEqual(bounds["width"], 200)
+                self.assertGreaterEqual(bounds["height"], 200)
+                self.assertGreaterEqual(bounds["x"], card["x"])
+                self.assertLessEqual(bounds["x"] + bounds["width"], card["x"] + card["width"])
+                self.assertGreaterEqual(fallback.bounding_box()["height"], 44)
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"))
+
+                control = section.frame_locator("iframe").get_by_role("button", name="Player control")
+                expect(control).to_be_visible()
+                if activation == "keyboard":
+                    page.keyboard.press("Tab")
+                    expect(control).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(fallback).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(control).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(fallback).to_be_focused()
+                    for shortcut in ("Control+k", "Meta+k"):
+                        fallback.focus()
+                        page.keyboard.press(shortcut)
+                        expect(page.get_by_role("searchbox", name="Search the documentation")).to_be_focused()
+
+    def test_intro_video_link_works_when_player_request_is_blocked(self):
+        from playwright.sync_api import expect
+
+        self.page.route(INTRO_PLAYER_URL, lambda route: route.abort("blockedbyclient"))
+        self.goto()
+        play = self.page.get_by_role("button", name="Play intro (2:20)", exact=True)
+        with self.page.expect_event("requestfailed", predicate=lambda request: request.url == INTRO_PLAYER_URL):
+            play.click()
+        fallback = self.page.get_by_role("link", name="Watch on YouTube", exact=True)
+        expect(fallback).to_be_visible()
+        fallback.click()
+        self.page.wait_for_url(INTRO_VIDEO_URL)
 
     def test_setup_choosers_require_a_choice_and_preview_both_paths(self):
         choices = (
@@ -736,13 +883,16 @@ class BrowserTests(unittest.TestCase):
         status = pane.get_by_role("status")
         results = pane.get_by_role("list", name="Search results")
         for width, route, previous, following, shortcut in (
-            (390, "/", "#home_intro", "#get_started", "Control+k"),
+            (390, "/", ".home-video", "#get_started", "Control+k"),
+            (1440, "/", ".home-video", "#get_started", "Meta+k"),
             (1440, "/guides/engineering/", "article.workflow-article", None, "Meta+k"),
         ):
             with self.subTest(route=route, width=width):
                 self.page.set_viewport_size({"width": width, "height": 900})
                 self.goto(route)
                 self.assertEqual(pane.count(), 1)
+                if route == "/":
+                    expect(self.page.locator("#home_intro + .home-video")).to_have_count(1)
                 self.assertTrue(pane.evaluate(
                     "(pane, [before, after]) => pane.previousElementSibling?.matches(before) && "
                     "(after ? pane.nextElementSibling?.matches(after) : !pane.nextElementSibling)",
@@ -923,10 +1073,15 @@ class NginxBrowserTests(unittest.TestCase):
         self.context.route(WAKATIME_BADGE, lambda route: route.fulfill(
             content_type="image/svg+xml", body=badge_svg,
         ))
+        self.context.route(INTRO_PLAYER_URL, lambda route: route.fulfill(
+            content_type="text/html", body="<button>Player control</button>",
+        ))
         self.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.origin)
 
         self.page.goto(self.origin + "/")
         expect(self.page.locator(".site-layout")).to_have_css("display", "grid")
+        self.page.get_by_role("button", name="Play intro (2:20)", exact=True).click()
+        expect(self.page.frame_locator(".home-video iframe").get_by_role("button", name="Player control")).to_be_visible()
         self.assert_no_csp_violations()
         self.page.get_by_role("link", name=re.compile("Read the engineering guide")).click()
         self.page.wait_for_url(self.origin + "/guides/engineering/")

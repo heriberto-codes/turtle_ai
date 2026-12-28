@@ -402,6 +402,10 @@
     {
       "source": "assets/turtleAI.png",
       "route": "/assets/turtleAI.png"
+    },
+    {
+      "source": "assets/turtle_ai_youtube_thumbnail.jpg",
+      "route": "/assets/turtle_ai_youtube_thumbnail.jpg"
     }
   ],
   "external_sources": [

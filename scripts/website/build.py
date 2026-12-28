@@ -54,6 +54,7 @@ UPGRADES_ROUTE = "/upgrades/"
 NOT_FOUND_ROUTE = "/404.html"
 SEARCH_INDEX_ROUTE = "/search_index.json"
 BUILD_INFO_ROUTE = "/build_info.json"
+HOME_VIDEO_POSTER = "assets/turtle_ai_youtube_thumbnail.jpg"
 
 SETUP_ROUTE = "/getting_started/"
 SETUP_PATHS = {
@@ -557,11 +558,28 @@ def home_content(content: Content, renderer: Renderer, links: dict, page: dict,
               "workflow_finish", "prerequisites", "setup_chooser", "categories",
               "skill_count", "category_count", "catalog_action", "design_summary", "design_link",
               "engineering_summary", "engineering_link", "workflow_jumps", "release_context",
-              "release_listing", "readme_link"}
+              "release_listing", "readme_link", "video_shortcut", "video_section"}
     if not template.is_valid() or set(template.get_identifiers()) != fields:
         raise BuildError("home template requires the exact landing placeholders")
     reserved = {"home_intro", "step_title", "get_started", "skills", "guides", "releases",
                 "home_setup_title", "home_catalog_title", "home_guides_title", "home_releases_title"}
+    poster_route = content.assets.get(HOME_VIDEO_POSTER)
+    video_shortcut = video_section = ""
+    if poster_route:
+        reserved.add("intro_video")
+        video_shortcut = ('<a href="#intro_video" class="home-video-shortcut">'
+                          '<span aria-hidden="true">▸</span> Watch intro (2:20)</a>')
+        video_section = f'''<section class="home-video" aria-labelledby="intro_video">
+  <h2 id="intro_video" tabindex="-1">Watch the Turtle AI introduction</h2>
+  <div class="home-video-card">
+    <img class="home-video-poster" src="{escape(poster_route, quote=True)}" width="1280" height="720"
+         alt="Build with AI. Understand every change. A lime-green turtle beside the Turtle AI logo.">
+    <div class="home-video-actions">
+      <button class="home-video-play" type="button" hidden><span aria-hidden="true">▸</span> Play intro (2:20)</button>
+      <a href="https://youtu.be/3rYF_gZH8mE">Watch on YouTube <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>'''
     if renderer.pages["/"][2] & reserved:
         raise BuildError("landing source anchor conflicts with an authored section")
     introduction = source_section(renderer, source, "small-steps-clear-understanding")
@@ -623,6 +641,7 @@ def home_content(content: Content, renderer: Renderer, links: dict, page: dict,
     return template.substitute(
         introduction=renderer.render_tokens(source, introduction),
         definition=renderer.render_tokens(readme, definition),
+        video_shortcut=video_shortcut, video_section=video_section,
         understanding_link=('<a class="home-understanding-link" href="'
                             + escape(renderer.resolve(readme, "#why-understanding-is-a-gate"), quote=True)
                             + '">Why understanding is a gate</a>'),
@@ -882,6 +901,8 @@ def prepare_site(source: Path, release: str, source_commit: str | None, *,
     # Read only the named authored files and explicitly admitted raster
     # assets. Never copy a directory, follow symlinks, or include mockup code.
     static_files = ["styles.css", "navigation.js", "search.js"]
+    if HOME_VIDEO_POSTER in content.assets:
+        static_files.append("home_video.js")
     if setup_entry:
         static_files.append("setup.js")
     copy_routes = set()
@@ -915,6 +936,8 @@ def prepare_site(source: Path, release: str, source_commit: str | None, *,
         if route == NOT_FOUND_ROUTE:
             body = not_found.substitute(recovery_links=recovery_links)
         elif route == "/":
+            if HOME_VIDEO_POSTER in content.assets:
+                resources += '\n  <script src="/static/home_video.js" defer></script>'
             releases = (release_listing(releases_template, entries, current_release, landing=True)
                         if current_release else preview_release_listing(content, renderer))
             body = home_content(content, renderer, links, page, chooser, inventory, jumps, releases)

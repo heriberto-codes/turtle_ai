@@ -81,9 +81,11 @@ button { font: inherit; cursor: pointer; }
 .home-welcome > p { font-size: 18px; line-height: 1.6; }
 .home-definition { font-size: 14px; color: var(--muted); }
 .home-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 24px; }
+.home-primary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .home-actions a, .home-understanding-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
 .home-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 18px; border-radius: 8px; background: var(--green); color: white; font-size: 14px; font-weight: 700; text-decoration: none; }
 .home-primary:hover { text-decoration: underline; }
+.home-video-shortcut { font-weight: 600; }
 .home-understanding-link { margin-top: 12px; }
 .home-step-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--mint); }
 .home-step-card h2 { margin: 0 0 20px; font-size: 21px; }
@@ -98,6 +100,17 @@ button { font: inherit; cursor: pointer; }
 .home-step-finish { margin-top: 16px; font-size: 12px; }
 .home-step-finish p { margin: 8px 0 0; }
 .home-step-finish a { font-weight: 700; }
+.home-video { margin-top: 32px; }
+.home-video h2 { width: fit-content; margin: 0 0 14px; font-size: clamp(20px, 3.8vw, 24px); }
+.home-video-card { border: 1px solid var(--line); border-radius: 14px; background: var(--mint); }
+.home-video-poster { display: block; width: 100%; border-radius: 13px 13px 0 0; }
+.home-video-player { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 13px 13px 0 0; background: var(--ink); }
+.home-video-player:focus-visible { outline-offset: -4px; }
+.home-video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 14px; }
+.home-video-actions a, .home-video-play { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; font-weight: 700; }
+.home-video-actions a { margin-inline-start: auto; }
+.home-video-play { padding: 8px 13px; border: 1px solid var(--green); border-radius: 8px; color: white; background: var(--green); }
+.home-video-play:hover { background: var(--rail); }
 .home-unit { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); }
 .home-unit > h2 { margin: 0 0 20px; font-size: 30px; }
 .home-inventory, .home-count { font-size: 13px; color: var(--muted); }

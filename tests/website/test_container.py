@@ -144,6 +144,7 @@ class ContainerTests(unittest.TestCase):
             ("/guides/engineering/", 200, {"text/html"}, "guides/engineering/index.html"),
             ("/static/styles.css", 200, {"text/css"}, "static/styles.css"),
             ("/static/search.js", 200, {"text/javascript", "application/javascript"}, "static/search.js"),
+            ("/static/home_video.js", 200, {"text/javascript", "application/javascript"}, "static/home_video.js"),
             ("/assets/turtleAI.png", 200, {"image/png"}, "assets/turtleAI.png"),
             ("/search_index.json", 200, {"application/json"}, "search_index.json"),
             ("/build_info.json", 200, {"application/json"}, "build_info.json"),
@@ -179,6 +180,7 @@ class ContainerTests(unittest.TestCase):
             "worker-src": {"'none'"},
             "base-uri": {"'none'"},
             "form-action": {"'self'"},
+            "frame-src": {"https://www.youtube-nocookie.com"},
             "frame-ancestors": {"'none'"},
         })
 

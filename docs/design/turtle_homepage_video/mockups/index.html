@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turtle AI · Homepage video mockup</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#site_content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark mobile-brand" href="index.html">
+      <img src="assets/turtle_wordmark.png" alt="Turtle AI documentation home">
+    </a>
+    <p class="release-context"><strong>Stable release</strong><span>v2.7.0</span><span>Current documentation</span></p>
+    <a class="repository-link" href="https://github.com/heriberto-codes/turtle_ai">GitHub <span aria-hidden="true">↗</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site_navigation" hidden>Menu</button>
+  </header>
+
+  <aside class="site-sidebar" id="site_navigation">
+    <a class="desktop-brand" href="index.html">
+      <span class="wordmark"><img src="assets/turtle_wordmark.png" alt="Turtle AI documentation home"></span>
+    </a>
+    <p class="sidebar-label">Documentation</p>
+    <nav class="topic-links" aria-label="Documentation topics">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="#get_started">Get started</a>
+      <a href="https://turtle-ai-docs.fly.dev/skills/">Skill catalog</a>
+      <a href="https://turtle-ai-docs.fly.dev/#guides">Workflow guides</a>
+      <a href="https://turtle-ai-docs.fly.dev/releases/">Releases</a>
+    </nav>
+    <div class="sidebar-note">
+      <strong>Build with AI.<br>Keep understanding.</strong>
+      <p>Small steps. Explicit gates.</p>
+      <a href="#get_started">Get started →</a>
+    </div>
+  </aside>
+
+  <main class="reading-content" id="site_content" tabindex="-1">
+    <p class="home-eyebrow">Turtle AI / Overview</p>
+    <section class="home-intro" aria-label="Welcome and workflow">
+      <div class="home-welcome">
+        <h1>Small steps. Clear understanding.</h1>
+        <p class="home-lead">Build software with AI while staying able to explain the result.</p>
+        <p class="home-definition">Turtle AI is a collection of Codex <strong>skills</strong>—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's <strong>repository</strong> (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.</p>
+        <div class="home-actions">
+          <div class="home-main-actions">
+            <a class="home-primary" href="#get_started">Get started <span aria-hidden="true">→</span></a>
+            <a class="video-shortcut" href="#intro_video">
+              <span class="play-icon" aria-hidden="true"></span> Watch intro (2:20)
+            </a>
+          </div>
+          <a href="https://turtle-ai-docs.fly.dev/#guides">How the workflow works <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="home-understanding-link" href="https://turtle-ai-docs.fly.dev/guides/overview/#why-understanding-is-a-gate">Why understanding is a gate</a>
+      </div>
+
+      <aside class="home-step-card" aria-labelledby="step_title">
+        <h2 id="step_title">Inside one plan step</h2>
+        <ol class="home-stages" role="list">
+          <li><span class="step-number" aria-hidden="true">01</span><div><strong>Execute</strong><p>Implement only the first unchecked plan step.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">02</span><div><strong>Verify</strong><p>Review correctness, scope, and plan alignment.</p></div></li>
+          <li class="checkpoint"><span class="step-number" aria-hidden="true">03</span><div><strong>Engineer checkpoint</strong><p>Confirm the engineer can explain the change.</p></div></li>
+          <li><span class="step-number" aria-hidden="true">04</span><div><strong>Test</strong><p>Review requirement-grounded coverage, implement needed tests, and report actual validation and blockers.</p></div></li>
+        </ol>
+        <div class="home-step-finish">
+          <p><strong>Debug if needed.</strong> Diagnose failures, then apply the minimal correct fix when needed.</p>
+          <p><strong>Plan step update.</strong> Mark the step complete only after all checks pass.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="intro-video" aria-labelledby="intro_video">
+      <h2 id="intro_video" tabindex="-1">Watch the Turtle AI introduction</h2>
+      <div class="video-card">
+        <img class="video-poster" src="assets/intro_thumbnail.jpg" width="1280" height="720"
+             alt="Build with AI. Understand every change. A lime-green turtle beside the Turtle AI logo.">
+        <div class="player-preview" tabindex="-1" aria-labelledby="player_title" aria-describedby="player_description" role="group" hidden>
+          <strong id="player_title">Player preview</strong>
+          <p id="player_description">The live site would play the introduction here.</p>
+        </div>
+        <div class="video-controls">
+          <button class="play-button" type="button" hidden>
+            <span class="play-icon" aria-hidden="true"></span> Play intro <span class="video-duration">(2:20)</span>
+          </button>
+          <button class="reset-button" type="button" hidden>Back to thumbnail</button>
+          <a class="video-fallback" href="https://youtu.be/3rYF_gZH8mE">Watch on YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-pane" aria-labelledby="search_heading">
+      <h2 id="search_heading">Search the documentation</h2>
+      <div role="search" aria-label="Documentation">
+        <input id="search_input" type="search" aria-labelledby="search_heading" aria-keyshortcuts="Control+k Meta+k"
+               placeholder="Skills, commands, topics…" autocomplete="off">
+      </div>
+      <nav class="search-topics" aria-label="Suggested pages">
+        <p>Suggested pages</p>
+        <a href="#get_started">Get started</a>
+        <a href="https://turtle-ai-docs.fly.dev/skills/">Skill catalog</a>
+        <a href="https://turtle-ai-docs.fly.dev/guides/design/">Design guide</a>
+        <a href="https://turtle-ai-docs.fly.dev/guides/engineering/">Engineering guide</a>
+      </nav>
+    </section>
+
+    <section class="home-unit" id="get_started" tabindex="-1" aria-labelledby="home_setup_title">
+      <p class="home-eyebrow">Getting started</p>
+      <h2 id="home_setup_title">Find your path</h2>
+      <div class="setup-choices">
+        <article>
+          <h3>Existing project</h3>
+          <p>Add Turtle AI to a project you already work in.</p>
+          <a href="https://turtle-ai-docs.fly.dev/getting_started/existing/">Open the existing project guide →</a>
+        </article>
+        <article>
+          <h3>New repository</h3>
+          <p>Set up a repository and establish its foundation.</p>
+          <a href="https://turtle-ai-docs.fly.dev/getting_started/new/">Open the new repository guide →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

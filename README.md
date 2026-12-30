@@ -10,17 +10,19 @@
 
 # Turtle AI
 
+> Build with AI without losing understanding.
+
+Turtle AI is a collection of Codex **skills**—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's **repository** (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.
+
+**[Start here →](https://turtle-ai-docs.fly.dev/getting_started/)** Choose a setup guide for an existing project or a new repository.
+
+You bring the project, development tools, and testing environment. Turtle provides the workflow: AI helps with the work, and you stay responsible for understanding the result.
+
 [Read the Turtle AI documentation](https://turtle-ai-docs.fly.dev/)
 
 **Version:** v2.7.1 — [Release notes and upgrade guide](docs/releases/v2_7_1.md)
 
 Turtle AI v2.7.1 adds a short introduction video to the documentation homepage. The release includes 30 skills, including Turtle Deploy for first-time Fly.io deployments. Check [GitHub Releases](https://github.com/heriberto-codes/turtle_ai/releases) for published versions.
-
-> Build with AI without losing understanding.
-
-Turtle AI is a collection of Codex **skills**—reusable instructions for specific tasks—and Markdown workflow rules that help you build software in small, reviewable steps. You add Turtle to your project's **repository** (the project folder and its Git history), then use its skills in Codex chat to plan, design, implement, and review changes.
-
-You bring the project, development tools, and testing environment. Turtle provides the workflow: AI helps with the work, and you stay responsible for understanding the result.
 
 ## Why Understanding Is a Gate
 
@@ -40,7 +42,7 @@ Follow [installation](#install-turtle-in-your-project), [foundation setup](#set-
 
 ## Install Turtle in Your Project
 
-Either option uses the **v2.7.1 tag with 30 skills** once published. Installation copies the workflow material. Generate your project's foundation documents afterward. Keep all skills and shared system documents on the same tagged revision.
+Both options use the published **v2.7.1 tag with 30 skills**. Installation copies the workflow material. Generate your project's foundation documents afterward. Keep all skills and shared system documents on the same tagged revision.
 
 ### Option A: Ask Codex to Install Turtle
 

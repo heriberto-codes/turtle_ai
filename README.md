@@ -18,8 +18,6 @@ Turtle AI is a collection of Codex **skills**—reusable instructions for specif
 
 You bring the project, development tools, and testing environment. Turtle provides the workflow: AI helps with the work, and you stay responsible for understanding the result.
 
-[Read the Turtle AI documentation](https://turtle-ai-docs.fly.dev/)
-
 **Version:** v2.7.1 — [Release notes and upgrade guide](docs/releases/v2_7_1.md)
 
 Turtle AI v2.7.1 adds a short introduction video to the documentation homepage. The release includes 30 skills, including Turtle Deploy for first-time Fly.io deployments. Check [GitHub Releases](https://github.com/heriberto-codes/turtle_ai/releases) for published versions.

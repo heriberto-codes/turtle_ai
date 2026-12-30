@@ -19,6 +19,8 @@
   - Brief: [Approved requirements](briefs/turtle_deploy_brief.md)
 - [x] add the Turtle AI introduction video to the documentation homepage
   - Brief: [Approved requirements](briefs/turtle_homepage_video_brief.md)
+- [x] improve README onboarding and add a shared first-change tutorial
+  - Brief: [Approved requirements](briefs/readme_onboarding_brief.md)
 
 ## Architecture Improvements
 

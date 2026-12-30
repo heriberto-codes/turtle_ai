@@ -10,4 +10,6 @@ Add Turtle to the Git repository where you already work. Keep your project’s c
 
 ## Start your first workflow
 
+After foundation setup, [walk through your first change with Turtle](first_change.md).
+
 Choose one small improvement you can explain and validate. For an idea that still needs requirements, start with the [requirements handoff](../system/workflow.md#requirements-handoff). For work that needs design exploration, start with the [Design Workflow](../system/design-workflow.md). For a scoped change with a clear direction, follow the [Engineering Workflow](planning_workflow.md).

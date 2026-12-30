@@ -56,6 +56,21 @@
       ]
     },
     {
+      "source": "docs/guides/first_change.md",
+      "route": "/guides/first_change/",
+      "title": "Make your first change with Turtle",
+      "article_sections": [
+        "before-you-start",
+        "choose-a-backlog-item",
+        "review-the-plan",
+        "implement-the-active-step",
+        "verify-the-change",
+        "explain-the-change",
+        "test-the-behavior",
+        "mark-the-step-complete"
+      ]
+    },
+    {
       "source": "docs/guides/repository_ci.md",
       "route": "/guides/repository_ci/",
       "title": "Repository Validation"

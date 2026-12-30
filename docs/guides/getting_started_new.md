@@ -14,4 +14,6 @@ Open that project folder in Codex. Bring any decisions you have made about the p
 
 ## Start your first workflow
 
+Once you have project code you can run, [walk through your first change with Turtle](first_change.md).
+
 Pick a small first outcome, such as a page visitors can use or a command that solves one task. If you still need to settle what it should do, follow the [requirements handoff](../system/workflow.md#requirements-handoff). If you want to explore a user flow first, follow the [Design Workflow](../system/design-workflow.md). If the change and its expected behavior are clear, follow the [Engineering Workflow](planning_workflow.md).
